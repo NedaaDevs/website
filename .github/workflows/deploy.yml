@@ -43,7 +43,3 @@ jobs:
           push: true
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
-          build-args: |
-            CROWDIN_PROJECT_ID=${{ vars.CROWDIN_PROJECT_ID }}
-          secrets: |
-            crowdin_token=${{ secrets.CROWDIN_API_TOKEN }}

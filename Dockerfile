@@ -13,17 +13,11 @@ WORKDIR /app
 ENV NODE_ENV=production
 # Public config is injected at container start (docker/runtime-env.sh), not baked.
 # Build with sentinel tokens the entrypoint swaps for real values per environment.
-ENV PUBLIC_NEDAA_API=%%PUBLIC_NEDAA_API%% \
-    PUBLIC_STATS_URL=%%PUBLIC_STATS_URL%% \
-    PUBLIC_RYBBIT_HOST=%%PUBLIC_RYBBIT_HOST%% \
+ENV PUBLIC_RYBBIT_HOST=%%PUBLIC_RYBBIT_HOST%% \
     PUBLIC_RYBBIT_SITE_ID=%%PUBLIC_RYBBIT_SITE_ID%%
-ARG CROWDIN_PROJECT_ID
-ENV CROWDIN_PROJECT_ID=$CROWDIN_PROJECT_ID
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
-RUN --mount=type=secret,id=crowdin_token \
-    CROWDIN_API_TOKEN="$(cat /run/secrets/crowdin_token 2>/dev/null)" \
-    bun run build
+RUN bun run build
 
 # ---- runtime ------------------------------------------------------------
 FROM nginx:1.27-alpine AS runtime
