@@ -4,12 +4,12 @@ locale: ar
 published: true
 last_updated: 2026-08-25
 description: لماذا تعرض تطبيقات المصحف صور صفحاتٍ لا نصًّا مُنضَّدًا، ومسألة الرسم العثماني والإملائي، وكسر السطر العربي على الجوّال، والقرارات الطباعية المستترة في كلّ تطبيق إسلامي. كتبها فريق نداء، وكوده مفتوح المصدر.
-canonical: https://nedaa.dev/ar/docs/islamic-typography
+canonical: https://nedaa.app/ar/docs/islamic-typography
 hreflang:
   - lang: ar
-    href: https://nedaa.dev/ar/docs/islamic-typography
+    href: https://nedaa.app/ar/docs/islamic-typography
   - lang: en
-    href: https://nedaa.dev/docs/islamic-typography
+    href: https://nedaa.app/docs/islamic-typography
 ---
 
 # لماذا تبدو تطبيقات المصحف على هذه الهيئة

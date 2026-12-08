@@ -4,12 +4,12 @@ locale: ar
 published: true
 last_updated: 2026-05-15
 description: ميزة الأذكار في نداء تعتمد على كتاب حصن المسلم لأذكار الصباح والمساء، مع تلاوة صوتية، ووضع تركيز، وإمكانية إضافة أذكارٍ خاصّة، ومتابعة لطيفة للالتزام. ونداء مجاني ومفتوح المصدر، ويعمل دون إنترنت.
-canonical: https://nedaa.dev/ar/docs/athkar
+canonical: https://nedaa.app/ar/docs/athkar
 hreflang:
   - lang: ar
-    href: https://nedaa.dev/ar/docs/athkar
+    href: https://nedaa.app/ar/docs/athkar
   - lang: en
-    href: https://nedaa.dev/docs/athkar
+    href: https://nedaa.app/docs/athkar
 ---
 
 # الأذكار اليومية — الصباح والمساء وأذكارك الخاصة
@@ -94,7 +94,7 @@ hreflang:
 - **أندرويد (Google Play):** `dev.nedaa.android`
 - **أندرويد (Huawei AppGallery):** نفس الحزمة بنسخة `production-hms` مستقلّة بلا اعتمادٍ على خدمات قوقل
 - **الكود المصدري:** github.com/NedaaDevs/nedaa
-- **الدعم:** support [at] nedaa.dev
+- **الدعم:** support [at] nedaa.app
 
 ## شكر وتقدير
 

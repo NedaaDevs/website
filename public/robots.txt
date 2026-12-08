@@ -3,4 +3,4 @@ Allow: /
 # Content usage preferences — https://contentsignals.org/
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 
-Sitemap: https://nedaa.dev/sitemap-index.xml
+Sitemap: https://nedaa.app/sitemap-index.xml

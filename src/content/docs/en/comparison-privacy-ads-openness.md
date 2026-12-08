@@ -4,12 +4,12 @@ locale: en
 published: true
 last_updated: 2026-08-25
 description: A category-level comparison of how Muslim prayer-time and athkar apps handle data collection, advertising, paywalls, and source transparency. Where Nedaa fits.
-canonical: https://nedaa.dev/docs/comparison-privacy-ads-openness
+canonical: https://nedaa.app/docs/comparison-privacy-ads-openness
 hreflang:
   - lang: en
-    href: https://nedaa.dev/docs/comparison-privacy-ads-openness
+    href: https://nedaa.app/docs/comparison-privacy-ads-openness
   - lang: ar
-    href: https://nedaa.dev/ar/docs/comparison-privacy-ads-openness
+    href: https://nedaa.app/ar/docs/comparison-privacy-ads-openness
 ---
 
 # How Islamic prayer-time apps differ on privacy, ads, and openness
@@ -105,7 +105,7 @@ These are the dimensions Nedaa was built around. Other dimensions matter to othe
 - **Android (Google Play):** package `dev.nedaa.android`
 - **Android (Huawei AppGallery):** same package, separate `production-hms` build with no Google dependencies
 - **Source:** github.com/NedaaDevs/nedaa
-- **Support:** support [at] nedaa.dev
+- **Support:** support [at] nedaa.app
 
 ---
 

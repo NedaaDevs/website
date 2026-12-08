@@ -4,12 +4,12 @@ locale: ar
 published: true
 last_updated: 2026-08-25
 description: مصحف نداء يضمّ ثلاث طبعات من مصحف المدينة من إصدار مجمّع الملك فهد، ووضع نصّ قابل لتكبير الخطّ، وتلاوة تتابع الآية أو الكلمة، وفواصل ملوّنة، وتمييزًا للآيات، وأداة للمتشابهات، ودليلًا للتجويد. وهو مجاني ومفتوح المصدر، ويعمل دون إنترنت بعد التحميل.
-canonical: https://nedaa.dev/ar/docs/quran-reader
+canonical: https://nedaa.app/ar/docs/quran-reader
 hreflang:
   - lang: ar
-    href: https://nedaa.dev/ar/docs/quran-reader
+    href: https://nedaa.app/ar/docs/quran-reader
   - lang: en
-    href: https://nedaa.dev/docs/quran-reader
+    href: https://nedaa.app/docs/quran-reader
 ---
 
 # المصحف — مصحف المدينة، مع التلاوة والمتابعة
@@ -158,7 +158,7 @@ hreflang:
 - **أندرويد (Google Play):** `dev.nedaa.android`
 - **أندرويد (Huawei AppGallery):** نفس الحزمة بنسخة `production-hms` مستقلّة بلا اعتمادٍ على خدمات قوقل
 - **المصدر:** github.com/NedaaDevs/nedaa
-- **الدعم:** support [at] nedaa.dev
+- **الدعم:** support [at] nedaa.app
 
 ## شكر وتقدير
 

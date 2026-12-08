@@ -4,12 +4,12 @@ locale: en
 published: true
 last_updated: 2026-05-10
 description: Nedaa's Qada tracker counts down your missed Ramadan fasts and reminds you to make them up before next Ramadan. Free, open source, no data collection, no selling.
-canonical: https://nedaa.dev/docs/qada-tracker
+canonical: https://nedaa.app/docs/qada-tracker
 hreflang:
   - lang: en
-    href: https://nedaa.dev/docs/qada-tracker
+    href: https://nedaa.app/docs/qada-tracker
   - lang: ar
-    href: https://nedaa.dev/ar/docs/qada-tracker
+    href: https://nedaa.app/ar/docs/qada-tracker
 ---
 
 # Qada Fasting Tracker — count down your missed Ramadan fasts
@@ -99,7 +99,7 @@ Yes. Free, no ads, no paywalls, no subscriptions, no premium tier. Open source o
 - **Android (Google Play):** package `dev.nedaa.android`
 - **Android (Huawei AppGallery):** same package, separate `production-hms` build with no Google dependencies
 - **Source:** github.com/NedaaDevs/nedaa
-- **Support:** support [at] nedaa.dev
+- **Support:** support [at] nedaa.app
 
 ---
 

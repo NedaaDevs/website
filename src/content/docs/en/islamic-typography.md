@@ -4,12 +4,12 @@ locale: en
 published: true
 last_updated: 2026-08-25
 description: Why Quran apps use page images instead of rendered text, the Uthmani/Imlaei script question, Arabic line-breaking on mobile, and the typography decisions hiding inside every Islamic app. Written from inside Nedaa's open-source codebase.
-canonical: https://nedaa.dev/docs/islamic-typography
+canonical: https://nedaa.app/docs/islamic-typography
 hreflang:
   - lang: en
-    href: https://nedaa.dev/docs/islamic-typography
+    href: https://nedaa.app/docs/islamic-typography
   - lang: ar
-    href: https://nedaa.dev/ar/docs/islamic-typography
+    href: https://nedaa.app/ar/docs/islamic-typography
 ---
 
 # Why digital Quran apps look the way they do

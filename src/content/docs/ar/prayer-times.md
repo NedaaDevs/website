@@ -4,12 +4,12 @@ locale: ar
 published: true
 last_updated: 2026-05-15
 description: نداء يحسب مواقيت الصلاة في أي مكان في العالم باستخدام ٢٣ طريقة حساب يتيحها Aladhan (رابطة العالم الإسلامي، أم القرى، ISNA، كراتشي، المصرية، ديانت، JAKIM، Kemenag، وغيرها)، مع خيار مخصّص لزوايا الفجر والعشاء. مجاني، مفتوح المصدر، يعمل دون إنترنت.
-canonical: https://nedaa.dev/ar/docs/prayer-times
+canonical: https://nedaa.app/ar/docs/prayer-times
 hreflang:
   - lang: ar
-    href: https://nedaa.dev/ar/docs/prayer-times
+    href: https://nedaa.app/ar/docs/prayer-times
   - lang: en
-    href: https://nedaa.dev/docs/prayer-times
+    href: https://nedaa.app/docs/prayer-times
 ---
 
 # مواقيت صلاة دقيقة، في أيّ مكان
@@ -133,7 +133,7 @@ hreflang:
 - **أندرويد (Google Play):** `dev.nedaa.android`
 - **أندرويد (Huawei AppGallery):** الحزمة نفسها، في إصدار `production-hms` مستقلّ لا يعتمد على خدمات قوقل
 - **الكود المصدري:** github.com/NedaaDevs/nedaa
-- **الدعم:** support [at] nedaa.dev
+- **الدعم:** support [at] nedaa.app
 
 ## شكر وتقدير
 

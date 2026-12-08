@@ -4,12 +4,12 @@ locale: ar
 published: true
 last_updated: 2026-05-15
 description: منبّها الفجر والجمعة في نداء يستخدمان منبّهات حقيقية على مستوى النظام — Apple AlarmKit على آيفون iOS 26 ومنبّه أصلي على أندرويد — لا مجرّد إشعارات. مع تحدّيات إيقاظ، وصوت أذانٍ مخصّص، ونسخةٍ لأجهزة هواوي بلا خدمات قوقل.
-canonical: https://nedaa.dev/ar/docs/prayer-alarm
+canonical: https://nedaa.app/ar/docs/prayer-alarm
 hreflang:
   - lang: ar
-    href: https://nedaa.dev/ar/docs/prayer-alarm
+    href: https://nedaa.app/ar/docs/prayer-alarm
   - lang: en
-    href: https://nedaa.dev/docs/prayer-alarm
+    href: https://nedaa.app/docs/prayer-alarm
 ---
 
 # منبّه صلاة يوقظك حقًّا
@@ -126,7 +126,7 @@ AlarmKit إطار عمل في iOS، **أُطلق في iOS 26**، يتيح للت
 - **أندرويد (Google Play):** `dev.nedaa.android`
 - **أندرويد (Huawei AppGallery):** الحزمة نفسها في إصدار `production-hms` مستقلّ بلا اعتمادٍ على خدمات قوقل
 - **الكود المصدري:** github.com/NedaaDevs/nedaa
-- **الدعم:** support [at] nedaa.dev
+- **الدعم:** support [at] nedaa.app
 
 ---
 

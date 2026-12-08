@@ -4,12 +4,12 @@ locale: ar
 published: true
 last_updated: 2026-08-25
 description: مقارنة موثّقة ومؤرّخة بين نداء وMuslim Pro في الإعلانات والتسعير وبيانات الخصوصية المعلنة في App Store وشفافية المصدر — كل ادّعاء فيها قابل للتحقّق.
-canonical: https://nedaa.dev/ar/docs/muslim-pro-alternative
+canonical: https://nedaa.app/ar/docs/muslim-pro-alternative
 hreflang:
   - lang: ar
-    href: https://nedaa.dev/ar/docs/muslim-pro-alternative
+    href: https://nedaa.app/ar/docs/muslim-pro-alternative
   - lang: en
-    href: https://nedaa.dev/docs/muslim-pro-alternative
+    href: https://nedaa.app/docs/muslim-pro-alternative
 ---
 
 # نداء بديلًا عن Muslim Pro؟ إليك المقارنة كاملةً بمصادرها
