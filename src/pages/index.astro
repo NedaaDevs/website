@@ -5,6 +5,7 @@ import Skyline from '@/components/home/Skyline.astro';
 import Stars from '@/components/home/Stars.astro';
 import Feature from '@/components/home/Feature.astro';
 import release from '@/data/release.json';
+import homeJsonLd from '@/data/jsonld/home';
 import { getLangFromUrl, useTranslations, useTranslatedPath } from '@/i18n/utils';
 
 const lang = getLangFromUrl(Astro.url);
@@ -25,7 +26,7 @@ const stores = [
 ];
 ---
 
-<Layout title={t('site.title')} locale={lang} home>
+<Layout title={t('site.title')} locale={lang} home jsonLd={homeJsonLd[lang]}>
   <Sky slot="sky" />
   <main id="main">
     <section class="nedaa-screen nedaa-horizon" aria-labelledby="h-hero" data-hour="0" data-night>
