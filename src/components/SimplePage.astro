@@ -1,0 +1,21 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import { getLangFromUrl, useTranslations, useTranslatedPath } from '@/i18n/utils';
+
+type Props = { name: string; title: string; body: string; noindex?: boolean };
+const { name, title, body, noindex } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const path = useTranslatedPath(lang);
+---
+
+<Layout title={`${name} · Nedaa`} locale={lang} noindex={noindex}>
+  <main id="main" class="site-page">
+    <h1 class="site-page__title">{title}</h1>
+    <p class="site-page__lead">{body}</p>
+    <div class="site-page__actions">
+      <slot />
+      <a class="nedaa-link" href={path('/')}>{t('stub.back')}</a>
+    </div>
+  </main>
+</Layout>

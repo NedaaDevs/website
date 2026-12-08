@@ -1,21 +1,16 @@
 ---
-import StubPage from '@/components/StubPage.astro';
+import SimplePage from '@/components/SimplePage.astro';
 import gh from '@/data/github.json';
 import { getLangFromUrl, useTranslations } from '@/i18n/utils';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
+const repo = `https://github.com/${gh.fullName}`;
 ---
 
-<StubPage
-  eyebrow={t('nav.open')}
-  title={t('stub.open.title')}
-  body={t('stub.open.body')}
-  links={[
-    { label: gh.fullName, href: `https://github.com/${gh.fullName}`, primary: true },
-    {
-      label: t('os.contrib'),
-      href: `https://github.com/${gh.fullName}/blob/${gh.branch}/CONTRIBUTING.md`,
-    },
-  ]}
-/>
+<SimplePage name={t('nav.open')} title={t('stub.open.title')} body={t('stub.open.body')}>
+  <a class="nedaa-button" href={repo} rel="noopener noreferrer">{gh.fullName}</a>
+  <a class="nedaa-button nedaa-button--outline" href={`${repo}/blob/${gh.branch}/CONTRIBUTING.md`} rel="noopener noreferrer">
+    {t('os.contrib')}
+  </a>
+</SimplePage>

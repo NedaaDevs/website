@@ -4,7 +4,7 @@ export const prerender = true;
 // boots `astro dev`, navigates here, screenshots the `.og` element, and
 // saves to public/og/. Production `astro build` skips these.
 import { OG_MANIFEST, type OgEntry } from '@/lib/og-manifest';
-import { Font } from 'astro:assets';
+import '@/styles/site.css';
 
 export const getStaticPaths = () => {
   if (import.meta.env.PROD) return [];
@@ -28,8 +28,6 @@ const logoSrc = isDark ? '/logo-dark.png' : '/logo.png';
   <head>
     <meta charset="utf-8" />
     <title>OG {entry.slug}</title>
-    <Font cssVariable="--f-sans" preload />
-    <Font cssVariable="--f-arabic" preload />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -64,11 +62,11 @@ const logoSrc = isDark ? '/logo-dark.png' : '/logo.png';
         height: 630px;
         overflow: hidden;
         background: var(--bg);
-        font-family: var(--f-sans), system-ui, sans-serif;
+        font-family: 'IBM Plex Sans', system-ui, sans-serif;
         color: var(--ink);
       }
       body[dir='rtl'] {
-        font-family: var(--f-arabic), var(--f-sans), system-ui, sans-serif;
+        font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif;
       }
       astro-dev-toolbar { display: none !important; }
 
@@ -135,7 +133,7 @@ const logoSrc = isDark ? '/logo-dark.png' : '/logo.png';
         background: var(--primary);
       }
       body[dir='rtl'] .eyebrow {
-        font-family: var(--f-arabic), ui-monospace, monospace;
+        font-family: 'IBM Plex Sans Arabic', ui-monospace, monospace;
         letter-spacing: 0;
       }
 
@@ -175,7 +173,7 @@ const logoSrc = isDark ? '/logo-dark.png' : '/logo.png';
         letter-spacing: -0.005em;
       }
       body[dir='rtl'] .headline em {
-        font-family: var(--f-arabic);
+        font-family: 'IBM Plex Sans Arabic', sans-serif;
         font-style: normal;
       }
       body[dir='rtl'] .headline {
@@ -215,7 +213,7 @@ const logoSrc = isDark ? '/logo-dark.png' : '/logo.png';
       }
       .foot-row .url { color: var(--ink); font-weight: 600; }
       body[dir='rtl'] .foot-row .tagline {
-        font-family: var(--f-arabic);
+        font-family: 'IBM Plex Sans Arabic', sans-serif;
         letter-spacing: 0;
         text-transform: none;
         font-size: 16px;
