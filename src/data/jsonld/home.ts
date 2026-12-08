@@ -1,7 +1,5 @@
 import release from '@/data/release.json';
-import { useTranslations } from '@/i18n/utils';
-
-type HomeLocale = 'en' | 'ar';
+import { siteLocales, useTranslations, type SiteLocale } from '@/i18n/utils';
 
 const SITE = 'https://nedaa.dev';
 const REPO = 'https://github.com/NedaaDevs/nedaa';
@@ -10,10 +8,10 @@ const NAMES = { en: 'Nedaa', ar: 'نِداء' } as const;
 // The store URL without the region and query the iTunes lookup adds.
 const appStore = `https://apps.apple.com/app/id${release.trackId}`;
 
-const build = (lang: HomeLocale) => {
+const build = (lang: SiteLocale) => {
   const t = useTranslations(lang);
-  const url = lang === 'en' ? `${SITE}/` : `${SITE}/ar/`;
-  const other = lang === 'en' ? 'ar' : 'en';
+  const url = lang === 'en' ? `${SITE}/` : `${SITE}/${lang}/`;
+  const name = lang === 'ar' ? NAMES.ar : NAMES.en;
 
   return {
     '@context': 'https://schema.org',
@@ -33,14 +31,14 @@ const build = (lang: HomeLocale) => {
         url: `${SITE}/`,
         name: NAMES.en,
         alternateName: NAMES.ar,
-        inLanguage: ['en', 'ar'],
+        inLanguage: siteLocales,
         publisher: { '@id': `${SITE}/#organization` },
       },
       {
         '@type': 'MobileApplication',
         '@id': `${SITE}/#app`,
-        name: NAMES[lang],
-        alternateName: NAMES[other],
+        name,
+        alternateName: lang === 'ar' ? NAMES.en : NAMES.ar,
         description: t('site.description'),
         url,
         applicationCategory: 'LifestyleApplication',
@@ -76,4 +74,4 @@ const build = (lang: HomeLocale) => {
   };
 };
 
-export default { en: build('en'), ar: build('ar') } satisfies Record<HomeLocale, unknown>;
+export default Object.fromEntries(siteLocales.map((l) => [l, build(l)])) as Record<SiteLocale, unknown>;

@@ -1,26 +1,36 @@
-import { ui, defaultLang, showDefaultLang, type UIKey } from '@/i18n/ui';
+import { ui, defaultLang, showDefaultLang, localesFor, type SiteLocale, type UIKey } from '@/i18n/ui';
 import { isRTL, type Locale } from '@/i18n/types';
 
 export { isRTL, type Locale } from '@/i18n/types';
-export { defaultLang, languages } from '@/i18n/ui';
+export { defaultLang, languages, localesFor, siteLocales, type SiteLocale } from '@/i18n/ui';
 
-export const getLangFromUrl = (url: URL): keyof typeof ui => {
+export const getLangFromUrl = (url: URL): SiteLocale => {
   const [, lang] = url.pathname.split('/');
-  return lang in ui ? (lang as keyof typeof ui) : defaultLang;
+  return lang in ui ? (lang as SiteLocale) : defaultLang;
+};
+
+/** The path without its language prefix. */
+export const stripLocale = (pathname: string): string => {
+  const [, first, ...rest] = pathname.split('/');
+  return first !== defaultLang && first in ui ? `/${rest.join('/')}` : pathname;
 };
 
 export const useTranslations =
-  (lang: keyof typeof ui) =>
+  (lang: SiteLocale) =>
   (key: UIKey): string =>
     ui[lang][key] ?? ui[defaultLang][key];
 
-/** Internal links end in a slash, as the built routes and canonicals do. */
+/**
+ * Internal links end in a slash, as the built routes and canonicals do.
+ * A page the language does not have links to the English one.
+ */
 export const useTranslatedPath =
-  (lang: Locale) =>
-  (path: string, l: Locale = lang): string => {
+  (lang: SiteLocale) =>
+  (path: string, l: SiteLocale = lang): string => {
     const [route, hash = ''] = path.split('#');
     const clean = route.replace(/^\/+|\/+$/g, '');
-    const base = !showDefaultLang && l === defaultLang ? '' : `/${l}`;
+    const target = localesFor(`/${clean}`).includes(l) ? l : defaultLang;
+    const base = !showDefaultLang && target === defaultLang ? '' : `/${target}`;
     return `${base}/${clean ? `${clean}/` : ''}${hash ? `#${hash}` : ''}`;
   };
 

@@ -1,6 +1,6 @@
 ---
 import '@/styles/site.css';
-import { type Locale, dirFor, useTranslations, useTranslatedPath } from '@/i18n/utils';
+import { type SiteLocale, dirFor, localesFor, siteLocales, stripLocale, useTranslations, useTranslatedPath } from '@/i18n/utils';
 import { ogPathFor } from '@/lib/og-manifest';
 import Analytics from '@/components/Analytics.astro';
 import Header from '@/components/Header.astro';
@@ -13,7 +13,7 @@ import arabic700 from '@/assets/fonts/plex-sans-arabic-700.woff2?url';
 type Props = {
   title: string;
   description?: string;
-  locale?: Locale;
+  locale?: SiteLocale;
   jsonLd?: unknown;
   ogSlug?: string;
   /** The home page: the header carries the name and the two switches only. */
@@ -24,22 +24,23 @@ type Props = {
 
 const { title, description, locale = 'en', jsonLd, ogSlug, home = false, noindex = false } = Astro.props;
 const dir = dirFor(locale);
-const tLang = locale === 'ar' ? 'ar' : 'en';
-const t = useTranslations(tLang);
+const t = useTranslations(locale);
 const resolvedDescription = description ?? t('site.description');
 
 const pathname = Astro.url.pathname.replace(/\/$/, '');
-const route = pathname.replace(/^\/ar(?=\/|$)/, '');
+const route = stripLocale(pathname) || '/';
 const ogPath = ogSlug ? `/og/${ogSlug}.png` : ogPathFor(pathname, locale);
 const abs = (p: string) => new URL(p, Astro.site).toString();
 const canonical = abs(`${pathname}/`);
 const alternates = [
-  { hreflang: 'en', href: abs(useTranslatedPath('en')(route)) },
-  { hreflang: 'ar', href: abs(useTranslatedPath('ar')(route)) },
+  ...localesFor(route).map((l) => ({ hreflang: l, href: abs(useTranslatedPath(l)(route)) })),
   { hreflang: 'x-default', href: abs(useTranslatedPath('en')(route)) },
 ];
 const mdHref = `${pathname}/index.md`;
 const ogImage = abs(ogPath);
+const ogLocale = { en: 'en_US', ar: 'ar_SA', ms: 'ms_MY' }[locale];
+// Languages the home page sends a browser to; English stays where it is.
+const nudged = siteLocales.filter((l) => l !== 'en');
 const preloads = dir === 'rtl' ? [arabic700, arabic400] : [latin700, latin400];
 ---
 
@@ -58,13 +59,13 @@ const preloads = dir === 'rtl' ? [arabic700, arabic400] : [latin700, latin400];
         if (!matchMedia('(prefers-reduced-motion: reduce)').matches) d.dataset.motion = '';
       } catch (e) {}
     </script>
-    {/* navigator.languages can differ from Accept-Language; nudge home → /ar/. */}
-    <script is:inline>
+    {/* navigator.languages can differ from Accept-Language; nudge home to the reader's language. */}
+    <script is:inline define:vars={{ nudged }}>
       try {
         if (location.pathname === '/' && !/(?:^|;\s*)nedaa_locale=/.test(document.cookie)) {
           const langs = navigator.languages?.length ? navigator.languages : [navigator.language || ''];
-          const pref = langs.map((l) => l.toLowerCase().split('-')[0]).find((t) => t === 'ar' || t === 'en');
-          if (pref === 'ar') location.replace('/ar/');
+          const pref = langs.map((l) => l.toLowerCase().split('-')[0]).find((t) => t === 'en' || nudged.includes(t));
+          if (pref && pref !== 'en') location.replace(`/${pref}/`);
         }
       } catch (e) {}
     </script>
@@ -90,7 +91,7 @@ const preloads = dir === 'rtl' ? [arabic700, arabic400] : [latin700, latin400];
     }
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Nedaa" />
-    <meta property="og:locale" content={locale === 'ar' ? 'ar_SA' : 'en_US'} />
+    <meta property="og:locale" content={ogLocale} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={resolvedDescription} />
     <meta property="og:url" content={canonical} />
