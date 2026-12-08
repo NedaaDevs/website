@@ -1,5 +1,6 @@
 import { animate } from 'motion/mini';
 import { inView, stagger } from 'motion';
+import { ms, token } from './tokens';
 
 const root = document.documentElement;
 const moving = 'motion' in root.dataset;
@@ -55,8 +56,7 @@ if (store) {
 
 // Content is visible until this runs, so a failed script hides nothing.
 if (moving) {
-  const token = (name: string) => getComputedStyle(root).getPropertyValue(name).trim();
-  const seconds = (name: string) => parseFloat(token(name)) / 1000;
+  const seconds = (name: string) => ms(name) / 1000;
   const ease = (token('--nedaa-motion-ease-sheet').match(/[\d.]+/g) ?? []).map(Number) as [number, number, number, number];
   const lift = parseFloat(token('--nedaa-space-section'));
   const from = (el: HTMLElement) =>

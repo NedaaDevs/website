@@ -1,3 +1,5 @@
+import { ms } from './tokens';
+
 // With timelapse layers on the page the change plays the hours between day
 // and night; without them, or with reduced motion, it is instant.
 type Theme = 'light' | 'dark';
@@ -28,7 +30,7 @@ const hide = (id: string, how?: string) => {
 };
 
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
-const step = () => parseFloat(getComputedStyle(root).getPropertyValue('--nedaa-motion-sky')) * 0.75;
+const step = () => ms('--nedaa-motion-sky') * 0.75;
 
 // Night falls again over every horizon that was already lit.
 const replay = () => {
