@@ -8,7 +8,9 @@ const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const path = useTranslatedPath(lang);
 const other = lang === 'ar' ? 'en' : 'ar';
-const route = Astro.url.pathname.replace(/^\/ar(?=\/|$)/, '');
+// The 404 page has one URL, so its language link goes home.
+const bare = Astro.url.pathname.replace(/^\/ar(?=\/|$)/, '');
+const route = bare.startsWith('/404') ? '/' : bare;
 const otherHref = useTranslatedPath(other)(route);
 const current = Astro.url.pathname;
 
