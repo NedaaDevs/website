@@ -14,7 +14,9 @@ The app is open source at https://github.com/NedaaDevs/nedaa under [its license]
 - [Qada fasting tracker](https://nedaa.dev/docs/qada-tracker/): counts down missed Ramadan fasts with a Ramadan-anchored reminder for the canonical "make up before next Ramadan" deadline. Privacy-mode hide. For fasting qada only — does not track missed prayers.
 - [Quran reader](https://nedaa.dev/docs/quran-reader/): three Madinah Mushaf editions from the King Fahd Glorious Qur'an Printing Complex — 1405 (QCF v1), 1420 (QCF v2), 1439 (QCF v4 with tajweed colour) — on the standard 604-page layout, plus a text mode that needs no edition download at all, rendering the Tanzil Uthmani text at 20–48pt. Read-along recitation highlighting the whole verse or the individual word, in Murattal/Mujawwad/Tajweed styles, with per-surah offline audio download. A separate Listen surface carries the sleep timer, the continue/repeat/stop choice at the end of a surah, and whole-reciter download. Bookmarks, highlights with user-named colours, mutashabihat (similar-verse) comparison with user memory aids, and a built-in reference for tajweed colours, waqf stop signs, and prostration verses. Optional Friday Surah Al-Kahf reminder. Offline once downloaded.
 
-## Bilingual (Arabic) versions
+## Arabic versions
+
+Every page has an Arabic version under `/ar/`, written for Arabic readers.
 
 - [مواقيت الصلاة](https://nedaa.dev/ar/docs/prayer-times/): النسخة العربية لصفحة مواقيت الصلاة.
 - [منبه الصلاة](https://nedaa.dev/ar/docs/prayer-alarm/): النسخة العربية لصفحة منبه صلاة الفجر.
@@ -24,9 +26,23 @@ The app is open source at https://github.com/NedaaDevs/nedaa under [its license]
 
 ## Comparison and research
 
-- [How Islamic prayer-time apps differ on privacy, ads, and openness](https://nedaa.dev/docs/comparison-privacy-ads-openness/): category-level comparison framework — four dimensions (data collection, advertising, pricing, source transparency) with "questions to ask of any app you're considering." Brand-voice safe; no head-to-head.
+- [How Islamic prayer-time apps differ on privacy, ads, and openness](https://nedaa.dev/docs/comparison-privacy-ads-openness/): category-level comparison framework — four dimensions (data collection, advertising, pricing, source transparency) with "questions to ask of any app you're considering." ([AR](https://nedaa.dev/ar/docs/comparison-privacy-ads-openness/))
+- [Nedaa vs Muslim Pro](https://nedaa.dev/docs/muslim-pro-alternative/) ([AR](https://nedaa.dev/ar/docs/muslim-pro-alternative/)): a sourced, date-stamped comparison of Nedaa and Muslim Pro on ads, pricing, App Store privacy labels, and source transparency.
+- [How to measure whether a Fajr alarm wakes you](https://nedaa.dev/docs/alarm-reliability-methodology/) ([AR](https://nedaa.dev/ar/docs/alarm-reliability-methodology/)): a reproducible protocol for testing prayer-app alarms, and the technical difference between AlarmKit, critical notifications, and Android exact alarms.
+- [How complete is your athkar app?](https://nedaa.dev/docs/athkar-dataset-benchmark/) ([AR](https://nedaa.dev/ar/docs/athkar-dataset-benchmark/)): a method for measuring how much of Hisn al-Muslim an app covers, with Nedaa's counts (267 supplications, 132 categories).
 - [Building a Quran app: start with images, not fonts](https://nedaa.dev/docs/building-a-quran-app/) ([AR](https://nedaa.dev/ar/docs/building-a-quran-app/)): a practical intro for developers writing their first mushaf reader. Why the page ships as an image rather than rendered text, the three layers (page images, a per-edition glyph-bounds database, the verse text), why ayah markers are drawn at runtime rather than baked into the pixels, diacritic-insensitive FTS5 search, the upstream data sources and their licences, and the download cost of line-mode images. Links the open-source quran-image-generator.
 - [Why digital Quran apps look the way they do](https://nedaa.dev/docs/islamic-typography/) ([AR](https://nedaa.dev/ar/docs/islamic-typography/)): a guide to Islamic typography on small screens — why mushaf pages ship as images rather than rendered text, the Uthmani vs Imlaei rasm question, hybrid rendering with a per-edition glyph-bounds database, diacritic-insensitive FTS5 search, and Arabic/Latin typeface pairing. Written from inside the codebase.
+
+## Site pages
+
+- [Download](https://nedaa.dev/download/) ([AR](https://nedaa.dev/ar/download/)): the App Store, Google Play and Huawei AppGallery links, with the current version.
+- [Privacy policy](https://nedaa.dev/privacy/) ([AR](https://nedaa.dev/ar/privacy/)): what the app stores on the device, what may reach the servers and when.
+- [Privacy stance](https://nedaa.dev/privacy-stance/) ([AR](https://nedaa.dev/ar/privacy-stance/)): each permission the app asks for, why, and what happens if you decline.
+- [Open source](https://nedaa.dev/open/) ([AR](https://nedaa.dev/ar/open/)): the repository, the license and how to contribute or translate.
+- [Support](https://nedaa.dev/support/) ([AR](https://nedaa.dev/ar/support/)): how to reach the developers.
+- [All docs](https://nedaa.dev/docs/) ([AR](https://nedaa.dev/ar/docs/)).
+
+Every page is also served as Markdown: add `index.md` to its URL (for example `https://nedaa.dev/docs/prayer-times/index.md`), or request the page with `Accept: text/markdown`.
 
 ## Upstream data sources
 
