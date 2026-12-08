@@ -44,6 +44,8 @@ const build = (lang: SiteLocale) => {
         applicationCategory: 'LifestyleApplication',
         operatingSystem: 'iOS, Android',
         isAccessibleForFree: true,
+        accessibilityFeature: ['alternativeText', 'displayTransformability/font-size'],
+        accessibilitySummary: t('home.also.a11y.note'),
         offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
         license: 'https://www.gnu.org/licenses/gpl-3.0.html',
         publisher: { '@id': `${SITE}/#organization` },

@@ -3,7 +3,7 @@ export default {
   "site.brand": "Nedaa",
   "site.title": "Nedaa — Private prayer times, real Fajr alarm, Quran reader",
   "site.description":
-    "A quiet, private, free, open-source Islamic companion: accurate prayer times, a real Fajr alarm, the Madinah Mushaf with read-along recitation, daily athkar, Qibla, and Hijri date — no ads, accounts, or trackers.",
+    "A quiet, private, free, open-source Islamic companion: accurate prayer times, a real Fajr alarm, the Madinah Mushaf with read-along recitation, daily athkar, Qibla, and Hijri date. No ads, accounts, or trackers.",
   // PLACEHOLDER: marketing owns the headline; these two lines are not copy.
   "home.hero.line1": "Headline line one.",
   "home.hero.line2": "Then line two.",
@@ -57,6 +57,9 @@ export default {
     "The four rites in order. Each step shows its dua and the source.",
   "home.also.hijri": "Hijri calendar",
   "home.also.hijri.note": "The Hijri months, with a date converter inside.",
+  "home.also.a11y": "Accessibility",
+  "home.also.a11y.note":
+    "Works with VoiceOver and TalkBack, with four text sizes and reduced motion.",
   "home.get.title": "Get Nedaa.",
   "home.get.facts": "Free · no ads · no account · open source",
   "nav.skip": "Skip to content",
@@ -98,7 +101,7 @@ export default {
   "dl.title": "Three stores.",
   "dl.title2": "No wrong answer.",
   "dl.lead":
-    "Pick your platform. We treat all three as first-class — including Huawei devices that can’t use Google Services.",
+    "Pick your platform. We treat all three as first-class, including Huawei devices that can’t use Google Services.",
   "dl.ios.name": "App Store",
   "dl.ios.req": "iPhone, iPad",
   "dl.ios.b1": "Real AlarmKit Fajr alarm",
@@ -116,7 +119,7 @@ export default {
   "dl.hw.b3": "Same features, same code",
   "dl.hwx.title": "Why Nedaa runs on a Mate 60.",
   "dl.hwx.body":
-    "Nedaa ships a separate production-hms Android build — wired into Huawei Mobile Services for push, location, and the Qibla sensor stack. If you’ve been making do with a sideloaded APK that breaks on every update, you don’t have to anymore.",
+    "Nedaa ships a separate production-hms Android build, wired into Huawei Mobile Services for push, location, and the Qibla sensor stack. If you’ve been making do with a sideloaded APK that breaks on every update, you don’t have to anymore.",
   // privacy page
   "pp.last": "Last updated",
   "pp.title": "We don’t want your data.",
@@ -130,11 +133,11 @@ export default {
     "No advertising SDKs, no analytics ad networks, no third-party fingerprinting.",
   "pp.c3.t": "No cloud sync",
   "pp.c3.b":
-    "Your settings, custom Athkar, and Qada counts live on your phone — and stay there.",
+    "Your settings, custom Athkar, and Qada counts live on your phone and stay there.",
   "pp.collect.title": "What we collect, and what we don’t.",
   "pp.does": "What Nedaa does",
   "pp.do.1":
-    "Requests low-accuracy location to compute your prayer times — only if you grant it.",
+    "Requests low-accuracy location to compute your prayer times, and only if you grant it.",
   "pp.do.2":
     "Stores your settings, custom Athkar, and Qada counts locally, on your device.",
   "pp.do.3":
@@ -142,7 +145,7 @@ export default {
   "pp.do.4":
     "Fetches a year of prayer times on first launch, and downloads a mushaf or a reciter when you ask for one. Everything you have downloaded then works offline.",
   "pp.do.5":
-    "The only exception is crash data: automatic reports from your app store (like any app), and in-app diagnostic logs — which stay on your device unless you choose to send them to support.",
+    "The only exception is crash data: automatic reports from your app store (like any app), and in-app diagnostic logs, which stay on your device unless you choose to send them to support.",
   "pp.doesnot": "What Nedaa does not",
   "pp.dont.1":
     "No advertising. No ad SDKs. No revenue from showing you anything.",
@@ -167,7 +170,7 @@ export default {
   "pp.perm.notif.no":
     "No reminders. The app still shows times on the home screen.",
   "pp.perm.alarm": "Alarms (iOS AlarmKit)",
-  "pp.perm.alarm.why": "A real Fajr alarm — louder than a notification.",
+  "pp.perm.alarm.why": "A real Fajr alarm, louder than a notification.",
   "pp.perm.alarm.no": "You’ll get a regular notification instead.",
   "pp.perm.compass": "Compass / heading sensor",
   "pp.perm.compass.why": "Point to the Qibla.",
@@ -177,13 +180,13 @@ export default {
   "pp.perm.storage.no": "The default Athan plays.",
   "pp.foot1.t": "Your rights",
   "pp.foot1.b":
-    "There’s nothing for us to delete — we never collected anything. If you want your data gone, just delete the app. For any other privacy question, email us; we reply within five working days.",
+    "There’s nothing for us to delete. We never collected anything. If you want your data gone, delete the app. For any other privacy question, email us; we reply within five working days.",
   "pp.foot2.t": "Children",
   "pp.foot2.b":
-    "Nedaa is suitable for any age. We don’t knowingly collect personal information from anyone — adult or child.",
+    "Nedaa is suitable for any age. We don’t knowingly collect personal information from anyone, adult or child.",
   "pp.foot3.t": "Changes",
   "pp.foot3.b":
-    "If we change anything material, we’ll show a one-time, dismissible notice in the app — never a wall of text you have to accept to continue praying.",
+    "If we change anything material, we’ll show a one-time, dismissible notice in the app, never a wall of text you have to accept to continue praying.",
   "pp.contact": "Questions?",
   "pp.gov": "Governed under GPLv3 · code at github.com/NedaaDevs/nedaa",
   "pp.exodus": "Scanned independently by Exodus Privacy · no trackers found",
@@ -198,6 +201,6 @@ export default {
     "Nedaa lives openly on GitHub. The repository, contribution guide, and issue tracker are linked below.",
   "stub.support.title": "Email us. We answer.",
   "stub.support.body":
-    "For questions about prayer-time calculation, alarms, translations, or anything else — reach out by email or open an issue on GitHub.",
+    "For questions about prayer-time calculation, alarms, translations, or anything else, reach out by email or open an issue on GitHub.",
   "stub.back": "Back to home",
 } as const;
