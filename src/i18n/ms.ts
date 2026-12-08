@@ -149,8 +149,6 @@ export default {
     "Tiada penyegerakan awan, tiada profil di pelayan, tiada sebarang “akaun Nedaa”.",
   "pp.dont.4":
     "Tiada analitik pihak ketiga yang memprofil, mengelompokkan atau mengecam individu.",
-  "pp.dont.5":
-    "Lokasi anda tidak digunakan untuk iklan atau penjejakan. Permintaan waktu solat hanya membawa lokasi anggaran, dan kami tidak menyimpannya.",
   "pp.perm.title":
     "Setiap kebenaran, sebab kami memintanya, dan apa yang berlaku jika anda menolak.",
   "pp.perm.col.what": "Kebenaran",

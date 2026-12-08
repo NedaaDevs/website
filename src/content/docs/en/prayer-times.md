@@ -16,7 +16,7 @@ hreflang:
 
 Nedaa is a free, open-source prayer-times app for iOS and Android. It computes the five daily prayers (Fajr, Dhuhr, Asr, Maghrib, Isha) anywhere in the world, with 23 named calculation methods plus a Custom option so you can match what your local mosque publishes.
 
-Times work offline after the first sync. Location stays on your device at low accuracy, and you can skip the permission by choosing your city. No ads, no account, no paywall.
+Times work offline after the first sync. Nedaa asks for low-accuracy location only, and you can skip the permission by choosing your city. No ads, no account, no paywall.
 
 ## Why calculation method matters
 
