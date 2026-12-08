@@ -1,0 +1,15 @@
+---
+const stars = [
+  [68, 14],
+  [82, 27],
+  [92, 9],
+  [60, 36],
+  [76, 47],
+  [29, 6],
+  [46, 19],
+];
+---
+
+<svg class="nedaa-stars" aria-hidden="true">
+  {stars.map(([x, y]) => <circle cx={`${x}%`} cy={`${y}%`} r="1.5" />)}
+</svg>

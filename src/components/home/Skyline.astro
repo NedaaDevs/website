@@ -1,0 +1,21 @@
+---
+// The design system's assets/skyline.svg, inline. Windows are lit at night.
+type Props = { windows?: boolean };
+const { windows = true } = Astro.props;
+const lights = [
+  { x: 120, y: 162 },
+  { x: 262, y: 146 },
+  { x: 590, y: 156 },
+  { x: 1060, y: 164 },
+  { x: 1206, y: 140 },
+];
+---
+
+<svg class="nedaa-skyline" viewBox="0 0 1440 230" aria-hidden="true">
+  <path
+    class="nedaa-skyline__shape"
+    d="M0 190H1440V230H0ZM80 150h120v41h-120zM230 130h90v61h-90zM360 160h150v31h-150zM560 140h80v51h-80zM1010 150h130v41h-130zM1180 125h70v66h-70zM1280 160h120v31h-120zM760 191V150a70 70 0 0 1 140 0V191ZM930 40h22v151h-22zM925 40L941 6L957 40zM922 96h38v8h-38zM700 70h18v121h-18zM696 70L709 42L722 70zM693 112h32v7h-32z"
+  ></path>
+  {windows && lights.map((l, i) => <rect class="nedaa-skyline__window" x={l.x} y={l.y} width="6" height="8" style={`--i:${i}`} />)}
+  {windows && <rect class="nedaa-skyline__window" x="823" y="148" width="14" height="22" rx="7" style="--i:5" />}
+</svg>

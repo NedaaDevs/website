@@ -1,0 +1,57 @@
+---
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+type Props = {
+  id: string;
+  hour: number;
+  flip?: boolean;
+  headline: string;
+  text: string;
+  facts: string[];
+  link: { href: string; label: string };
+  /** The screenshot's name in src/assets/screenshots, between `frame-` and `-ios`. */
+  shot: string;
+  alt: string;
+  locale: 'en' | 'ar';
+};
+
+const { id, hour, flip = false, headline, text, facts, link, shot, alt, locale } = Astro.props;
+
+const shots = import.meta.glob<{ default: ImageMetadata }>('@/assets/screenshots/frame-*.png', { eager: true });
+const find = (theme: 'light' | 'dark') => {
+  const hit = Object.entries(shots).find(([p]) => p.endsWith(`/frame-${shot}-ios-${locale}-${theme}.png`));
+  if (!hit) throw new Error(`No screenshot for ${shot} (${locale}, ${theme})`);
+  return hit[1].default;
+};
+---
+
+<section class="nedaa-screen" aria-labelledby={`h-${id}`} data-hour={hour}>
+  <div class:list={['nedaa-feature nedaa-feature--screen', flip && 'nedaa-feature--flip']}>
+    <div class="nedaa-feature__text">
+      <h2 class="nedaa-feature__headline" id={`h-${id}`} data-rise>{headline}</h2>
+      <p class="nedaa-feature__explanation" data-rise>{text}</p>
+      <ul class="nedaa-feature__facts" data-rise>
+        {facts.map((f) => <li class="nedaa-feature__fact">{f}</li>)}
+      </ul>
+      <a class="nedaa-link" href={link.href} data-rise="fade">{link.label}</a>
+    </div>
+    {/* Still screenshots for now. A short silent loop can replace the pictures inside this figure. */}
+    <figure class="nedaa-feature__shot nedaa-feature__shot--framed" data-rise="shot">
+      {
+        (['dark', 'light'] as const).map((theme) => (
+          <Picture
+            src={find(theme)}
+            alt={alt}
+            widths={[360, 540, 720]}
+            sizes="(min-width: 35rem) 360px, 72vw"
+            formats={['avif', 'webp']}
+            loading="lazy"
+            decoding="async"
+            data-shot={theme}
+          />
+        ))
+      }
+    </figure>
+  </div>
+</section>

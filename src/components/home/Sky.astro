@@ -1,0 +1,27 @@
+---
+// The sky pieces of the home page. A day passes as the page scrolls: each
+// hour layer stays on once its hour has come, so one layer fades at a time.
+// The lapse layers and the sun belong to the theme button's timelapse.
+const hours = [
+  { hour: 1, phase: 'dawn' },
+  { hour: 2, phase: undefined },
+  { hour: 3, phase: 'asr' },
+  { hour: 4, phase: 'maghrib' },
+  { hour: 5, phase: undefined },
+];
+const lapse = [
+  { id: 'l-asr', theme: 'light', phase: 'asr' },
+  { id: 'l-maghrib', theme: 'light', phase: 'maghrib' },
+  { id: 'l-dawn', theme: 'light', phase: 'dawn' },
+  { id: 'd-maghrib', theme: 'dark', phase: 'maghrib' },
+  { id: 'd-dawn', theme: 'dark', phase: 'dawn' },
+];
+---
+
+{hours.map((h) => <div class="nedaa-ground__next" data-hour={h.hour} data-sky="wide" data-phase={h.phase} aria-hidden="true" />)}
+{
+  lapse.map((l) => (
+    <div class="nedaa-lapse" data-lapse-layer={l.id} data-theme={l.theme} data-sky="wide" data-phase={l.phase} aria-hidden="true" />
+  ))
+}
+<div class="nedaa-sun-track" aria-hidden="true"><div class="nedaa-sun"></div></div>

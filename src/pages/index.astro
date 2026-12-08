@@ -1,42 +1,152 @@
 ---
 import Layout from '@/layouts/Layout.astro';
-import TopNav from '@/components/TopNav.astro';
-import Footer from '@/components/Footer.astro';
-import Hero from '@/components/home/Hero.astro';
-import HonestLine from '@/components/home/HonestLine.astro';
-import Capabilities from '@/components/home/Capabilities.astro';
-import AppShowcase from '@/components/home/AppShowcase.astro';
-import AlarmDepth from '@/components/home/AlarmDepth.astro';
-import QuranDepth from '@/components/home/QuranDepth.astro';
-import CalcMethods from '@/components/home/CalcMethods.astro';
-import PrivacyStance from '@/components/home/PrivacyStance.astro';
-import LanguagesPreview from '@/components/home/LanguagesPreview.astro';
-import LocalizationModule from '@/components/home/LocalizationModule.astro';
-import HuaweiCallout from '@/components/home/HuaweiCallout.astro';
-import OpenSourceProof from '@/components/home/OpenSourceProof.astro';
-import OperationalLedger from '@/components/home/OperationalLedger.astro';
-import { getLangFromUrl, useTranslations } from '@/i18n/utils';
+import Sky from '@/components/home/Sky.astro';
+import Skyline from '@/components/home/Skyline.astro';
+import Stars from '@/components/home/Stars.astro';
+import Feature from '@/components/home/Feature.astro';
+import release from '@/data/release.json';
+import { getLangFromUrl, useTranslations, useTranslatedPath } from '@/i18n/utils';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
+const path = useTranslatedPath(lang);
+
+const also = [
+  { name: t('home.also.qibla'), note: t('home.also.qibla.note') },
+  { name: t('home.also.qada'), note: t('home.also.qada.note'), href: path('/docs/qada-tracker') },
+  { name: t('home.also.umrah'), note: t('home.also.umrah.note') },
+  { name: t('home.also.hijri'), note: t('home.also.hijri.note') },
+];
+
+const stores = [
+  { id: 'ios', label: 'App Store', href: release.iosUrl },
+  { id: 'android', label: 'Google Play', href: release.androidUrl },
+  { id: 'huawei', label: 'AppGallery', href: release.huaweiUrl },
+];
 ---
 
-<Layout title={t('site.title')} locale={lang}>
-  <TopNav />
-  <main>
-    <Hero />
-    <HonestLine />
-    <Capabilities />
-    <AppShowcase />
-    <AlarmDepth />
-    <QuranDepth />
-    <CalcMethods />
-    <PrivacyStance />
-    <LanguagesPreview />
-    <LocalizationModule />
-    <HuaweiCallout />
-    <OpenSourceProof />
-    <OperationalLedger />
+<Layout title={t('site.title')} locale={lang} home>
+  <Sky slot="sky" />
+  <main id="main">
+    <section class="nedaa-screen nedaa-horizon" aria-labelledby="h-hero" data-hour="0" data-night>
+      <svg class="nedaa-moon" viewBox="-12 -12 24 24" aria-hidden="true">
+        <circle class="nedaa-moon__disc" r="10"></circle>
+        <path class="nedaa-moon__lit" d=""></path>
+      </svg>
+      <Stars />
+      <div class="nedaa-horizon__copy">
+        {/* PLACEHOLDER: the headline is not written. Marketing owns it. */}
+        <h1 class="nedaa-horizon__headline" id="h-hero" data-rise-now>
+          {t('home.hero.line1')}<br />{t('home.hero.line2')}
+        </h1>
+        <div class="nedaa-horizon__row" data-rise-now style="--i:2">
+          <a class="nedaa-button nedaa-button--lg" href="#get">{t('home.cta')}</a>
+          <span class="nedaa-horizon__facts">{t('home.hero.facts')}</span>
+        </div>
+      </div>
+      <Skyline />
+    </section>
+
+    <Feature
+      id="alarm"
+      hour={1}
+      flip
+      headline={t('home.alarm.title')}
+      text={t('home.alarm.text')}
+      facts={[t('home.alarm.f1'), t('home.alarm.f2'), t('home.alarm.f3')]}
+      link={{ href: path('/docs/prayer-alarm'), label: t('home.alarm.link') }}
+      shot="reliable-alarms"
+      alt={t('home.alarm.alt')}
+      locale={lang}
+    />
+    <Feature
+      id="times"
+      hour={2}
+      headline={t('home.times.title')}
+      text={t('home.times.text')}
+      facts={[t('home.times.f1'), t('home.times.f2'), t('home.times.f3')]}
+      link={{ href: path('/docs/prayer-times'), label: t('home.times.link') }}
+      shot="prayer-times"
+      alt={t('home.times.alt')}
+      locale={lang}
+    />
+    <Feature
+      id="quran"
+      hour={3}
+      flip
+      headline={t('home.quran.title')}
+      text={t('home.quran.text')}
+      facts={[t('home.quran.f1'), t('home.quran.f2'), t('home.quran.f3')]}
+      link={{ href: path('/docs/quran-reader'), label: t('home.quran.link') }}
+      shot="quran"
+      alt={t('home.quran.alt')}
+      locale={lang}
+    />
+    <Feature
+      id="athkar"
+      hour={4}
+      headline={t('home.athkar.title')}
+      text={t('home.athkar.text')}
+      facts={[t('home.athkar.f1'), t('home.athkar.f2')]}
+      link={{ href: path('/docs/athkar'), label: t('home.athkar.link') }}
+      shot="athkar-with-audio"
+      alt={t('home.athkar.alt')}
+      locale={lang}
+    />
+
+    <section class="nedaa-screen" aria-labelledby="h-also" data-hour="4">
+      <div class="nedaa-feature nedaa-feature--screen home-also">
+        <h2 class="nedaa-feature__headline" id="h-also" data-rise>{t('home.also.title')}</h2>
+        <ul class="nedaa-linklist">
+          {
+            also.map((a) => (
+              <li class="nedaa-linklist__row" data-rise>
+                {a.href ? (
+                  <a class="nedaa-linklist__name" href={a.href}>{a.name}</a>
+                ) : (
+                  <span class="nedaa-linklist__name">{a.name}</span>
+                )}
+                <p class="nedaa-linklist__note">{a.note}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <section class="nedaa-screen nedaa-horizon" id="get" aria-labelledby="h-get" data-hour="5" data-night>
+      <Stars />
+      <div class="nedaa-horizon__copy">
+        <h2 class="nedaa-horizon__headline" id="h-get" data-rise>{t('home.get.title')}</h2>
+        <div class="nedaa-horizon__row" data-rise>
+          {
+            stores.map((s, i) => (
+              <a
+                class:list={['nedaa-button nedaa-button--lg', i > 0 && 'nedaa-button--outline']}
+                href={s.href}
+                rel="noopener noreferrer"
+                data-store={s.id}
+              >
+                {s.label}
+              </a>
+            ))
+          }
+        </div>
+        <p class="nedaa-horizon__facts" data-rise="fade">{t('home.get.facts')}</p>
+      </div>
+      <Skyline />
+    </section>
   </main>
-  <Footer />
 </Layout>
+
+<style>
+  /* The list sits under its heading in one column of the page width. */
+  .home-also {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--nedaa-feature-screen-gap);
+  }
+</style>
+
+<script>
+  import '@/scripts/home';
+</script>
