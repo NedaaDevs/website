@@ -59,6 +59,9 @@ export default {
   "home.also.hijri": "Kalendar Hijrah",
   "home.also.hijri.note":
     "Bulan-bulan Hijrah, dengan penukar tarikh di dalamnya.",
+  "home.also.a11y": "Kebolehcapaian",
+  "home.also.a11y.note":
+    "Berfungsi dengan VoiceOver dan TalkBack, dengan empat saiz teks dan gerakan yang dikurangkan.",
   "home.get.title": "Dapatkan Nedaa.",
   "home.get.facts": "Percuma · tanpa iklan · tanpa akaun · sumber terbuka",
   "nav.skip": "Langkau ke kandungan",

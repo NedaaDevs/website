@@ -9,6 +9,7 @@ import athkarBenchmark from './athkar-dataset-benchmark';
 import quranReader from './quran-reader';
 import islamicTypography from './islamic-typography';
 import buildingAQuranApp from './building-a-quran-app';
+import accessibility from './accessibility';
 
 export const jsonLdBySlug: Record<string, unknown> = {
   'prayer-times': prayerTimes,
@@ -22,4 +23,5 @@ export const jsonLdBySlug: Record<string, unknown> = {
   'quran-reader': quranReader,
   'islamic-typography': islamicTypography,
   'building-a-quran-app': buildingAQuranApp,
+  accessibility,
 };
