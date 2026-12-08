@@ -1,8 +1,7 @@
 ---
-import { render } from 'astro:content';
 import Layout from '@/layouts/Layout.astro';
 import { getLangFromUrl, useTranslations, useTranslatedPath } from '@/i18n/utils';
-import { getPublishedDocs, docMeta } from '@/lib/docs';
+import { getPublishedDocs, docMeta, docBody } from '@/lib/docs';
 import { gregorianShort } from '@/lib/format';
 import { jsonLdBySlug } from '@/data/jsonld';
 
@@ -15,7 +14,6 @@ export const getStaticPaths = async () => {
 };
 
 const { entry } = Astro.props;
-const { Content } = await render(entry);
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
@@ -31,7 +29,7 @@ const jsonLd = jsonLdBySlug[docMeta(entry).slug];
       <h1 class="site-page__title">{entry.data.title}</h1>
       {entry.data.description && <p class="site-page__lead">{entry.data.description}</p>}
       <hr />
-      <Content />
+      <Fragment set:html={docBody(entry)} />
     </article>
   </main>
 </Layout>
