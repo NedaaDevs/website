@@ -1,0 +1,94 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import { getLangFromUrl, useTranslations, useTranslatedPath } from '@/i18n/utils';
+import { docMeta, docBody, docSections, type Doc } from '@/lib/docs';
+import { gregorianShort } from '@/lib/format';
+import { jsonLdBySlug } from '@/data/jsonld';
+
+type Props = { entry: Doc };
+const { entry } = Astro.props;
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const path = useTranslatedPath(lang);
+const jsonLd = jsonLdBySlug[docMeta(entry).slug];
+const sections = docSections(entry);
+const hasContents = sections.length > 2;
+---
+
+<Layout title={entry.data.title} description={entry.data.description} locale={lang} jsonLd={jsonLd}>
+  <main id="main" class="site-page">
+    <a class="nedaa-link site-back" href={path('/docs')}>{t('docs.back')}</a>
+    <div class="site-read">
+      <article class="nedaa-prose">
+        {entry.data.last_updated && <p class="site-page__meta">{gregorianShort(lang, entry.data.last_updated)}</p>}
+        <h1 class="site-page__title">{entry.data.title}</h1>
+        {entry.data.description && <p class="site-page__lead">{entry.data.description}</p>}
+        {
+          hasContents && (
+            <details class="site-contents site-contents--inline">
+              <summary>
+                {t('docs.contents')}
+                <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+                  <path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </summary>
+              <ol>
+                {sections.map((s) => (
+                  <li>
+                    <a href={`#${s.slug}`}>{s.text}</a>
+                  </li>
+                ))}
+              </ol>
+            </details>
+          )
+        }
+        <hr />
+        <Fragment set:html={docBody(entry)} />
+      </article>
+      {
+        hasContents && (
+          <nav class="site-contents site-contents--side" aria-labelledby="contents-title" data-contents>
+            <p class="site-contents__title" id="contents-title">
+              {t('docs.contents')}
+            </p>
+            <ol>
+              {sections.map((s) => (
+                <li>
+                  <a href={`#${s.slug}`}>{s.text}</a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        )
+      }
+    </div>
+  </main>
+</Layout>
+
+<script>
+  // Marks the section being read in the side list.
+  const nav = document.querySelector<HTMLElement>('[data-contents]');
+  const links = nav ? [...nav.querySelectorAll<HTMLAnchorElement>('a')] : [];
+  const heads = links.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1))));
+
+  if (links.length) {
+    let queued = false;
+    const mark = () => {
+      queued = false;
+      const line = window.innerHeight * 0.3;
+      const at = heads.findLastIndex((h) => h !== null && h.getBoundingClientRect().top <= line);
+      links.forEach((a, i) => (i === at ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current')));
+    };
+    addEventListener(
+      'scroll',
+      () => {
+        if (queued) return;
+        queued = true;
+        requestAnimationFrame(mark);
+      },
+      { passive: true },
+    );
+    mark();
+  }
+</script>
