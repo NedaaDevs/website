@@ -1,5 +1,4 @@
 import { defineConfig } from 'astro/config';
-import { fileURLToPath } from 'node:url';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
@@ -21,11 +20,4 @@ export default defineConfig({
   // into the preceding word.
   compressHTML: true,
   devToolbar: { enabled: true },
-  vite: {
-    resolve: {
-      alias: {
-        '@': fileURLToPath(new URL('./src', import.meta.url)),
-      },
-    },
-  },
 });
