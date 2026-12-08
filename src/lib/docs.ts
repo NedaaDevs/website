@@ -24,3 +24,7 @@ export const getPublishedDocs = async (locale: Locale): Promise<Doc[]> => {
   const all = await getCollection('docs', ({ data }) => data.published);
   return all.filter((d) => docMeta(d).locale === locale);
 };
+
+// The page prints the title from frontmatter; the doc's own `# title` would
+// be a second h1.
+export const docBody = (doc: Doc): string => (doc.rendered?.html ?? '').replace(/<h1[\s\S]*?<\/h1>/, '');
