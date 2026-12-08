@@ -6,7 +6,7 @@ export default {
       headline: 'Why digital Quran apps look the way they do — a guide to Islamic typography on small screens',
       description:
         'Why Quran apps render page images instead of text, the Uthmani/Imlaei rasm question, hybrid glyph-bounds rendering, diacritic-insensitive search, and Arabic/Latin typeface pairing — written from inside an open-source Quran reader.',
-      url: 'https://nedaa.dev/docs/islamic-typography',
+      url: 'https://nedaa.app/docs/islamic-typography',
       inLanguage: 'en',
       author: {
         '@type': 'Organization',
@@ -16,11 +16,11 @@ export default {
       publisher: {
         '@type': 'Organization',
         name: 'NedaaDevs',
-        url: 'https://nedaa.dev',
+        url: 'https://nedaa.app',
       },
       mainEntityOfPage: {
         '@type': 'WebPage',
-        '@id': 'https://nedaa.dev/docs/islamic-typography',
+        '@id': 'https://nedaa.app/docs/islamic-typography',
       },
       about: [
         { '@type': 'Thing', name: 'Arabic typography' },
@@ -38,7 +38,7 @@ export default {
       applicationCategory: 'LifestyleApplication',
       operatingSystem: 'iOS, Android',
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-      url: 'https://nedaa.dev',
+      url: 'https://nedaa.app',
       sameAs: [
         'https://github.com/NedaaDevs/nedaa',
         'https://apps.apple.com/app/id6740703900',

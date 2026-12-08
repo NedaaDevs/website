@@ -4,12 +4,12 @@ locale: en
 published: true
 last_updated: 2026-05-10
 description: Nedaa computes accurate prayer times anywhere in the world using the 23 named calculation methods exposed by the Aladhan API (Muslim World League, ISNA, Umm al-Qura, Karachi, Egyptian, Diyanet, JAKIM, Kemenag, and more), plus a Custom option for community-specific angles. Free, open source, works offline.
-canonical: https://nedaa.dev/docs/prayer-times
+canonical: https://nedaa.app/docs/prayer-times
 hreflang:
   - lang: en
-    href: https://nedaa.dev/docs/prayer-times
+    href: https://nedaa.app/docs/prayer-times
   - lang: ar
-    href: https://nedaa.dev/ar/docs/prayer-times
+    href: https://nedaa.app/ar/docs/prayer-times
 ---
 
 # Accurate prayer times — anywhere in the world
@@ -135,7 +135,7 @@ Yes. Free, no ads, no paywalls, no subscriptions, no premium tier.
 - **Android (Google Play):** package `dev.nedaa.android`
 - **Android (Huawei AppGallery):** same package, separate `production-hms` build with no Google dependencies
 - **Source:** github.com/NedaaDevs/nedaa
-- **Support:** support [at] nedaa.dev
+- **Support:** support [at] nedaa.app
 
 ## Credit
 

@@ -6,7 +6,7 @@ export default {
       headline: 'How to actually measure whether a Fajr alarm wakes you — a methodology',
       description:
         'A reproducible protocol for measuring whether prayer-time apps actually wake you up. Why most "alarm" features in Islamic apps are notifications. The technical difference between AlarmKit, critical notifications, and Android exact alarms.',
-      url: 'https://nedaa.dev/docs/alarm-reliability-methodology',
+      url: 'https://nedaa.app/docs/alarm-reliability-methodology',
       inLanguage: 'en',
       author: {
         '@type': 'Organization',
@@ -16,11 +16,11 @@ export default {
       publisher: {
         '@type': 'Organization',
         name: 'NedaaDevs',
-        url: 'https://nedaa.dev',
+        url: 'https://nedaa.app',
       },
       mainEntityOfPage: {
         '@type': 'WebPage',
-        '@id': 'https://nedaa.dev/docs/alarm-reliability-methodology',
+        '@id': 'https://nedaa.app/docs/alarm-reliability-methodology',
       },
       about: [
         { '@type': 'Thing', name: 'Apple AlarmKit' },
@@ -38,7 +38,7 @@ export default {
       applicationCategory: 'LifestyleApplication',
       operatingSystem: 'iOS, Android',
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-      url: 'https://nedaa.dev',
+      url: 'https://nedaa.app',
       sameAs: [
         'https://github.com/NedaaDevs/nedaa',
         'https://apps.apple.com/app/id6740703900',

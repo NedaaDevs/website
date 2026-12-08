@@ -6,7 +6,7 @@ export default {
       headline: 'Nedaa vs Muslim Pro: a free, ad-free, open-source alternative',
       description:
         'A sourced, date-stamped comparison of Nedaa and Muslim Pro on ads, pricing, App Store privacy labels, and source transparency — with every claim citable.',
-      url: 'https://nedaa.dev/docs/muslim-pro-alternative',
+      url: 'https://nedaa.app/docs/muslim-pro-alternative',
       inLanguage: 'en',
       author: {
         '@type': 'Organization',
@@ -16,11 +16,11 @@ export default {
       publisher: {
         '@type': 'Organization',
         name: 'NedaaDevs',
-        url: 'https://nedaa.dev',
+        url: 'https://nedaa.app',
       },
       mainEntityOfPage: {
         '@type': 'WebPage',
-        '@id': 'https://nedaa.dev/docs/muslim-pro-alternative',
+        '@id': 'https://nedaa.app/docs/muslim-pro-alternative',
       },
       about: [
         { '@type': 'Thing', name: 'Data privacy' },
@@ -37,7 +37,7 @@ export default {
       applicationCategory: 'LifestyleApplication',
       operatingSystem: 'iOS, Android',
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-      url: 'https://nedaa.dev',
+      url: 'https://nedaa.app',
       sameAs: [
         'https://github.com/NedaaDevs/nedaa',
         'https://apps.apple.com/app/id6740703900',

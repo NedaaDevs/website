@@ -4,12 +4,12 @@ locale: en
 published: true
 last_updated: 2026-08-25
 description: Nedaa's Quran reader ships three Madinah Mushaf editions from the King Fahd Complex, a reflowable text mode, verse and word-level read-along audio, bookmarks, highlights, similar-verse tools, and a tajweed reference. Free, open source, offline after download.
-canonical: https://nedaa.dev/docs/quran-reader
+canonical: https://nedaa.app/docs/quran-reader
 hreflang:
   - lang: en
-    href: https://nedaa.dev/docs/quran-reader
+    href: https://nedaa.app/docs/quran-reader
   - lang: ar
-    href: https://nedaa.dev/ar/docs/quran-reader
+    href: https://nedaa.app/ar/docs/quran-reader
 ---
 
 # Quran reader — the Madinah Mushaf, with audio and read-along
@@ -158,7 +158,7 @@ Yes. Free, no ads, no paywalls, no subscriptions, no premium tier. The Quran rea
 - **Android (Google Play):** package `dev.nedaa.android`
 - **Android (Huawei AppGallery):** same package, separate `production-hms` build with no Google dependencies
 - **Source:** github.com/NedaaDevs/nedaa
-- **Support:** support [at] nedaa.dev
+- **Support:** support [at] nedaa.app
 
 ## Credit
 

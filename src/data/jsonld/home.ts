@@ -1,7 +1,7 @@
 import release from '@/data/release.json';
 import { siteLocales, useTranslations, type SiteLocale } from '@/i18n/utils';
 
-const SITE = 'https://nedaa.dev';
+const SITE = 'https://nedaa.app';
 const REPO = 'https://github.com/NedaaDevs/nedaa';
 const NAMES = { en: 'Nedaa', ar: 'نِداء' } as const;
 
@@ -22,7 +22,7 @@ const build = (lang: SiteLocale) => {
         name: 'NedaaDevs',
         url: `${SITE}/`,
         logo: `${SITE}/logo.png`,
-        email: 'support@nedaa.dev',
+        email: 'support@nedaa.app',
         sameAs: ['https://github.com/NedaaDevs'],
       },
       {

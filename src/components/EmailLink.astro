@@ -1,7 +1,7 @@
 ---
 // The address is assembled on click so it is not in the page for scrapers.
 type Props = { user: string; domain?: string; class?: string };
-const { user, domain = 'nedaa.dev', class: className } = Astro.props;
+const { user, domain = 'nedaa.app', class: className } = Astro.props;
 const userB64 = Buffer.from(user).toString('base64');
 ---
 

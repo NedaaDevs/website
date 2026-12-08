@@ -9,7 +9,7 @@ export default
       "applicationCategory": "LifestyleApplication",
       "operatingSystem": "iOS, Android",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-      "url": "https://nedaa.dev",
+      "url": "https://nedaa.app",
       "sameAs": [
         "https://github.com/NedaaDevs/nedaa",
         "https://apps.apple.com/app/id6740703900",

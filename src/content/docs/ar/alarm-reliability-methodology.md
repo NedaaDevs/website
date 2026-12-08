@@ -4,12 +4,12 @@ locale: ar
 published: true
 last_updated: 2026-05-15
 description: بروتوكول قابل للتكرار لقياس ما إذا كانت تطبيقات مواقيت الصلاة توقظ المستخدم فعلًا. لماذا أكثر ميزات «المنبّه» في التطبيقات الإسلامية مجرّد إشعارات. الفرق التقني بين AlarmKit، والإشعارات الحرجة، والمنبّهات الدقيقة على أندرويد. منهجيّة + تطبيق نداء كمرجع.
-canonical: https://nedaa.dev/ar/docs/alarm-reliability-methodology
+canonical: https://nedaa.app/ar/docs/alarm-reliability-methodology
 hreflang:
   - lang: ar
-    href: https://nedaa.dev/ar/docs/alarm-reliability-methodology
+    href: https://nedaa.app/ar/docs/alarm-reliability-methodology
   - lang: en
-    href: https://nedaa.dev/docs/alarm-reliability-methodology
+    href: https://nedaa.app/docs/alarm-reliability-methodology
 ---
 
 # كيف نقيس فعلًا قدرة منبّه الفجر على الإيقاظ

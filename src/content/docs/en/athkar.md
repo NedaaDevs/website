@@ -4,12 +4,12 @@ locale: en
 published: true
 last_updated: 2026-05-10
 description: Nedaa's Athkar feature uses the Hisn al-Muslim dataset for morning and evening remembrances, with reciter audio, a focus-mode reader, custom user-added athkar, and gentle habit tracking. Free, open source, offline.
-canonical: https://nedaa.dev/docs/athkar
+canonical: https://nedaa.app/docs/athkar
 hreflang:
   - lang: en
-    href: https://nedaa.dev/docs/athkar
+    href: https://nedaa.app/docs/athkar
   - lang: ar
-    href: https://nedaa.dev/ar/docs/athkar
+    href: https://nedaa.app/ar/docs/athkar
 ---
 
 # Daily Athkar — morning, evening, and your own
@@ -96,7 +96,7 @@ Yes. Free, no ads, no paywalls, no subscriptions, no premium tier.
 - **Android (Google Play):** package `dev.nedaa.android`
 - **Android (Huawei AppGallery):** same package, separate `production-hms` build with no Google dependencies
 - **Source:** github.com/NedaaDevs/nedaa
-- **Support:** support [at] nedaa.dev
+- **Support:** support [at] nedaa.app
 
 ## Credit
 

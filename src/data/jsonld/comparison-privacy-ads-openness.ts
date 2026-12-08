@@ -6,7 +6,7 @@ export default {
       headline: 'How Islamic prayer-time apps differ on privacy, ads, and openness',
       description:
         'A category-level comparison of how Muslim prayer-time and athkar apps handle data collection, advertising, paywalls, and source transparency. Where Nedaa fits.',
-      url: 'https://nedaa.dev/docs/comparison-privacy-ads-openness',
+      url: 'https://nedaa.app/docs/comparison-privacy-ads-openness',
       inLanguage: 'en',
       author: {
         '@type': 'Organization',
@@ -16,11 +16,11 @@ export default {
       publisher: {
         '@type': 'Organization',
         name: 'NedaaDevs',
-        url: 'https://nedaa.dev',
+        url: 'https://nedaa.app',
       },
       mainEntityOfPage: {
         '@type': 'WebPage',
-        '@id': 'https://nedaa.dev/docs/comparison-privacy-ads-openness',
+        '@id': 'https://nedaa.app/docs/comparison-privacy-ads-openness',
       },
       about: [
         { '@type': 'Thing', name: 'Data privacy' },
@@ -37,7 +37,7 @@ export default {
       applicationCategory: 'LifestyleApplication',
       operatingSystem: 'iOS, Android',
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-      url: 'https://nedaa.dev',
+      url: 'https://nedaa.app',
       sameAs: [
         'https://github.com/NedaaDevs/nedaa',
         'https://apps.apple.com/app/id6740703900',

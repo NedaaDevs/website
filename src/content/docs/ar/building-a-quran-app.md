@@ -4,12 +4,12 @@ locale: ar
 published: true
 last_updated: 2026-08-25
 description: أكثر تطبيقات المصحف المتخصّصة تعرض الصفحة صورةً لا نصًّا، وقلّ أن تجد ذلك مكتوبًا قبل أن تبدأ. هنا ما أخطأنا فيه أوّل مرّة، والطبقات الثلاث التي يقوم عليها المصحف الرقميّ، والأداة المفتوحة التي تُخرج صفحاته.
-canonical: https://nedaa.dev/ar/docs/building-a-quran-app
+canonical: https://nedaa.app/ar/docs/building-a-quran-app
 hreflang:
   - lang: ar
-    href: https://nedaa.dev/ar/docs/building-a-quran-app
+    href: https://nedaa.app/ar/docs/building-a-quran-app
   - lang: en
-    href: https://nedaa.dev/docs/building-a-quran-app
+    href: https://nedaa.app/docs/building-a-quran-app
 ---
 
 # قبل أن تبني قارئ مصحف — لماذا الصورة لا الخطّ

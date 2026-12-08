@@ -4,12 +4,12 @@ locale: ar
 published: true
 last_updated: 2026-05-15
 description: منهجيّةٌ قابلة للتكرار لقياس مدى تغطية أيّ تطبيقٍ إسلاميّ لمجموعة أذكار حصن المسلم. تتضمّن أرقام نداء المحقَّقة (٢٦٧ ذكرًا، ١٣٢ بابًا) وقالبًا لمساهمات المجتمع.
-canonical: https://nedaa.dev/ar/docs/athkar-dataset-benchmark
+canonical: https://nedaa.app/ar/docs/athkar-dataset-benchmark
 hreflang:
   - lang: ar
-    href: https://nedaa.dev/ar/docs/athkar-dataset-benchmark
+    href: https://nedaa.app/ar/docs/athkar-dataset-benchmark
   - lang: en
-    href: https://nedaa.dev/docs/athkar-dataset-benchmark
+    href: https://nedaa.app/docs/athkar-dataset-benchmark
 ---
 
 # ما مدى اكتمال تطبيق الأذكار عندك؟

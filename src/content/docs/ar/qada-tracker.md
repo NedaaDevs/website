@@ -4,12 +4,12 @@ locale: ar
 published: true
 last_updated: 2026-05-15
 description: متتبّع القضاء في نداء يحسب أيام صيام رمضان الفائتة ويذكّر بقضائها قبل دخول رمضان القادم. مجاني، مفتوح المصدر، بلا جمعٍ للبيانات ولا بيع.
-canonical: https://nedaa.dev/ar/docs/qada-tracker
+canonical: https://nedaa.app/ar/docs/qada-tracker
 hreflang:
   - lang: ar
-    href: https://nedaa.dev/ar/docs/qada-tracker
+    href: https://nedaa.app/ar/docs/qada-tracker
   - lang: en
-    href: https://nedaa.dev/docs/qada-tracker
+    href: https://nedaa.app/docs/qada-tracker
 ---
 
 # متتبّع قضاء صيام رمضان — احسب ما تبقّى من أيام
@@ -99,7 +99,7 @@ hreflang:
 - **أندرويد (Google Play):** `dev.nedaa.android`
 - **أندرويد (Huawei AppGallery):** نفس الحزمة بنسخة `production-hms` مستقلّة بلا اعتمادٍ على خدمات قوقل
 - **الكود المصدري:** github.com/NedaaDevs/nedaa
-- **الدعم:** support [at] nedaa.dev
+- **الدعم:** support [at] nedaa.app
 
 ---
 

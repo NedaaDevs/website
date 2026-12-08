@@ -3,7 +3,7 @@
 
 # nedaa-website
 
-Site for [Nedaa](https://nedaa.dev).
+Site for [Nedaa](https://nedaa.app).
 
 ```sh
 bun install

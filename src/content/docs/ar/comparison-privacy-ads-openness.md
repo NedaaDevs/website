@@ -4,12 +4,12 @@ locale: ar
 published: true
 last_updated: 2026-08-25
 description: مقارنة على مستوى الفئة لكيفية تعامل تطبيقات الصلاة والأذكار الإسلامية مع جمع البيانات والإعلانات والاشتراكات وشفافية المصادر، وموقع نداء من ذلك.
-canonical: https://nedaa.dev/ar/docs/comparison-privacy-ads-openness
+canonical: https://nedaa.app/ar/docs/comparison-privacy-ads-openness
 hreflang:
   - lang: ar
-    href: https://nedaa.dev/ar/docs/comparison-privacy-ads-openness
+    href: https://nedaa.app/ar/docs/comparison-privacy-ads-openness
   - lang: en
-    href: https://nedaa.dev/docs/comparison-privacy-ads-openness
+    href: https://nedaa.app/docs/comparison-privacy-ads-openness
 ---
 
 # كيف تختلف تطبيقات الصلاة والأذكار الإسلامية؟
@@ -103,7 +103,7 @@ hreflang:
 - **أندرويد (Google Play):** `dev.nedaa.android`
 - **أندرويد (Huawei AppGallery):** نفس الحزمة بنسخة `production-hms` مستقلّة بلا اعتمادٍ على خدمات قوقل
 - **الكود المصدري:** github.com/NedaaDevs/nedaa
-- **الدعم:** support [at] nedaa.dev
+- **الدعم:** support [at] nedaa.app
 
 ---
 

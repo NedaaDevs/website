@@ -6,7 +6,7 @@ export default {
       headline: 'How complete is your athkar app? A benchmark methodology against Hisn al-Muslim',
       description:
         'A reproducible methodology for measuring how completely an Islamic app covers the Hisn al-Muslim dataset of supplications. Includes Nedaa\'s verified counts (267 supplications, 132 categories) and a template for community contributions.',
-      url: 'https://nedaa.dev/docs/athkar-dataset-benchmark',
+      url: 'https://nedaa.app/docs/athkar-dataset-benchmark',
       inLanguage: 'en',
       author: {
         '@type': 'Organization',
@@ -16,11 +16,11 @@ export default {
       publisher: {
         '@type': 'Organization',
         name: 'NedaaDevs',
-        url: 'https://nedaa.dev',
+        url: 'https://nedaa.app',
       },
       mainEntityOfPage: {
         '@type': 'WebPage',
-        '@id': 'https://nedaa.dev/docs/athkar-dataset-benchmark',
+        '@id': 'https://nedaa.app/docs/athkar-dataset-benchmark',
       },
       about: [
         { '@type': 'Thing', name: 'Hisn al-Muslim' },
@@ -53,7 +53,7 @@ export default {
       applicationCategory: 'LifestyleApplication',
       operatingSystem: 'iOS, Android',
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-      url: 'https://nedaa.dev',
+      url: 'https://nedaa.app',
       sameAs: [
         'https://github.com/NedaaDevs/nedaa',
         'https://apps.apple.com/app/id6740703900',
