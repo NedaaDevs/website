@@ -1,11 +1,11 @@
 /*
  * Everything visual comes from the design system: tokens.css and
- * components.css are copies made by `bun run ds:sync`. This file adds the
- * font files, the page base, and plain styling for pages that have no design
- * of their own yet. Every value is a --nedaa-* token.
+ * components.css are read from the @nedaa/design-system package. This file
+ * adds the font files, the page base, and plain styling for pages that have
+ * no design of their own yet. Every value is a --nedaa-* token.
  */
-@import '../design-system/tokens.css';
-@import '../design-system/components.css';
+@import '@nedaa/design-system/tokens.css';
+@import '@nedaa/design-system/components.css';
 
 /* The Latin files cover Latin only, so an Arabic word on an English page
    falls through to the Arabic family. The Arabic files carry ASCII too. */
