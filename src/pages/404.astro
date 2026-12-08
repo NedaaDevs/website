@@ -1,0 +1,11 @@
+---
+import SimplePage from '@/components/SimplePage.astro';
+import { useTranslations } from '@/i18n/utils';
+
+const t = useTranslations('en');
+const ar = useTranslations('ar');
+---
+
+<SimplePage name={t('notfound.title')} title={t('notfound.title')} body={t('notfound.body')} noindex>
+  <a class="nedaa-button nedaa-button--outline" href="/ar/" lang="ar" dir="rtl">{ar('notfound.home')}</a>
+</SimplePage>

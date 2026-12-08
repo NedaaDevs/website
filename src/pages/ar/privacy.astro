@@ -1,12 +1,9 @@
 ---
 import Layout from '@/layouts/Layout.astro';
-import TopNav from '@/components/TopNav.astro';
-import Footer from '@/components/Footer.astro';
 import { getLangFromUrl, useTranslatedPath } from '@/i18n/utils';
 import release from '@/data/release.json';
 import { gregorianShort } from '@/lib/format';
 import EmailLink from '@/components/EmailLink.astro';
-import '@/styles/doc-page.css';
 
 const lang = getLangFromUrl(Astro.url);
 const path = useTranslatedPath(lang);
@@ -18,19 +15,17 @@ const lastUpdated = gregorianShort(lang, new Date(release.releaseDate));
   description="كيف يتعامل نداء مع بياناتك. بكلامٍ صريح، بلا حروفٍ صغيرة."
   locale={lang}
 >
-  <TopNav />
-  <main class="section doc">
-    <div class="shell-narrow">
-      <article class="prose">
-        <header class="doc-head">
-          <span class="marginalia">آخر تحديث · {lastUpdated}</span>
-          <h1 class="h-display doc-h1">سياسة الخصوصية</h1>
-          <p class="lead doc-desc">
+  <main id="main" class="site-page">
+      <article class="nedaa-prose">
+        <header>
+          <p class="site-page__meta">آخر تحديث · {lastUpdated}</p>
+          <h1 class="site-page__title">سياسة الخصوصية</h1>
+          <p class="site-page__lead">
             نداء تطبيقٌ للهاتف، يبنيه ويُصدره NedaaDev — مجتمعٌ من المساهمين. هذه السياسة تشرح ما يفعله نداء،
             وما لا يفعله، ببياناتك. بكلامٍ صريح، بلا حروفٍ صغيرة.
           </p>
         </header>
-        <hr class="rule doc-rule" />
+        <hr />
 
         <h2>الخلاصة</h2>
         <ul>
@@ -172,15 +167,13 @@ const lastUpdated = gregorianShort(lang, new Date(release.releaseDate));
         <h2>التواصل</h2>
         <p>لأيّ سؤالٍ أو شكوى بخصوص الخصوصية، راسلنا على <EmailLink user="support" />.</p>
 
-        <hr class="rule" />
+        <hr />
         <p>
           <em>نداء مفتوح المصدر. كودنا — بما فيه كلّ ما يلامس بياناتك — على
-          <a href="https://github.com/NedaaDevs/nedaa" target="_blank" rel="noopener noreferrer">github.com/NedaaDevs/nedaa</a>.</em>
+          <a href="https://github.com/NedaaDevs/nedaa" rel="noopener noreferrer">github.com/NedaaDevs/nedaa</a>.</em>
         </p>
 
-        <p><a class="back" href={path('/privacy-stance')}>اقرأ موقفنا من الخصوصية ←</a></p>
+        <p><a href={path('/privacy-stance')}>اقرأ موقفنا من الخصوصية ←</a></p>
       </article>
-    </div>
   </main>
-  <Footer />
 </Layout>

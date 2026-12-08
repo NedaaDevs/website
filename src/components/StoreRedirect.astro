@@ -1,0 +1,51 @@
+---
+import release from '@/data/release.json';
+import { getLangFromUrl, useTranslations } from '@/i18n/utils';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+---
+
+<div
+  id="store-redirect"
+  class="site-redirect"
+  role="status"
+  hidden
+  data-ios-url={release.iosUrl}
+  data-android-url={release.androidUrl}
+  data-huawei-url={release.huaweiUrl}
+  data-label-ios={t('dl.redirect.ios')}
+  data-label-android={t('dl.redirect.android')}
+  data-label-huawei={t('dl.redirect.huawei')}
+  data-notice={t('dl.redirect.notice')}
+>
+  <span data-role="msg"></span>
+  <button type="button" class="nedaa-button nedaa-button--outline" data-role="cancel">{t('dl.redirect.cancel')}</button>
+</div>
+
+<script>
+  const el = document.getElementById('store-redirect');
+  if (el) {
+    const ua = navigator.userAgent;
+    const isIOS = /iPad|iPhone|iPod/.test(ua) || (ua.includes('Mac') && 'ontouchend' in document);
+    const isHuawei = /HuaweiBrowser|HMSCore|HONOR/i.test(ua) || ua.includes('; HMS');
+    const store = isIOS ? 'ios' : isHuawei ? 'huawei' : /Android/i.test(ua) ? 'android' : null;
+
+    const url = store && el.dataset[`${store}Url`];
+    const msg = el.querySelector<HTMLElement>('[data-role="msg"]');
+    const btn = el.querySelector<HTMLButtonElement>('[data-role="cancel"]');
+
+    if (store && url && msg && btn) {
+      const label = el.dataset[`label${store[0].toUpperCase()}${store.slice(1)}`] ?? '';
+      msg.textContent = (el.dataset.notice ?? '').replace('{store}', label);
+      el.hidden = false;
+      const timer = window.setTimeout(() => {
+        window.location.href = url;
+      }, 1000);
+      btn.addEventListener('click', () => {
+        window.clearTimeout(timer);
+        el.hidden = true;
+      });
+    }
+  }
+</script>
