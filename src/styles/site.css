@@ -4,62 +4,70 @@
  * adds the font files, the page base, and plain styling for pages that have
  * no design of their own yet. Every value is a --nedaa-* token.
  */
-@import '@nedaa/design-system/tokens.css';
-@import '@nedaa/design-system/components.css';
+@import "@nedaa/design-system/tokens.css";
+@import "@nedaa/design-system/components.css";
 
 /* The Latin files cover Latin only, so an Arabic word on an English page
    falls through to the Arabic family. The Arabic files carry ASCII too. */
 @font-face {
-  font-family: 'IBM Plex Sans';
+  font-family: "IBM Plex Sans";
   font-weight: 400;
   font-display: swap;
-  src: url('../assets/fonts/plex-sans-400.woff2') format('woff2');
-  unicode-range: U+0020-007E, U+00A0-017F, U+02BB-02BF, U+1E00-1EFF, U+2010-2026, U+2190-2194, U+2212, U+2260;
+  src: url("../assets/fonts/plex-sans-400.woff2") format("woff2");
+  unicode-range:
+    U+0020-007E, U+00A0-017F, U+02BB-02BF, U+1E00-1EFF, U+2010-2026,
+    U+2190-2194, U+2212, U+2260;
 }
 @font-face {
-  font-family: 'IBM Plex Sans';
+  font-family: "IBM Plex Sans";
   font-weight: 500;
   font-display: swap;
-  src: url('../assets/fonts/plex-sans-500.woff2') format('woff2');
-  unicode-range: U+0020-007E, U+00A0-017F, U+02BB-02BF, U+1E00-1EFF, U+2010-2026, U+2190-2194, U+2212, U+2260;
+  src: url("../assets/fonts/plex-sans-500.woff2") format("woff2");
+  unicode-range:
+    U+0020-007E, U+00A0-017F, U+02BB-02BF, U+1E00-1EFF, U+2010-2026,
+    U+2190-2194, U+2212, U+2260;
 }
 @font-face {
-  font-family: 'IBM Plex Sans';
+  font-family: "IBM Plex Sans";
   font-weight: 600;
   font-display: swap;
-  src: url('../assets/fonts/plex-sans-600.woff2') format('woff2');
-  unicode-range: U+0020-007E, U+00A0-017F, U+02BB-02BF, U+1E00-1EFF, U+2010-2026, U+2190-2194, U+2212, U+2260;
+  src: url("../assets/fonts/plex-sans-600.woff2") format("woff2");
+  unicode-range:
+    U+0020-007E, U+00A0-017F, U+02BB-02BF, U+1E00-1EFF, U+2010-2026,
+    U+2190-2194, U+2212, U+2260;
 }
 @font-face {
-  font-family: 'IBM Plex Sans';
+  font-family: "IBM Plex Sans";
   font-weight: 700;
   font-display: swap;
-  src: url('../assets/fonts/plex-sans-700.woff2') format('woff2');
-  unicode-range: U+0020-007E, U+00A0-017F, U+02BB-02BF, U+1E00-1EFF, U+2010-2026, U+2190-2194, U+2212, U+2260;
+  src: url("../assets/fonts/plex-sans-700.woff2") format("woff2");
+  unicode-range:
+    U+0020-007E, U+00A0-017F, U+02BB-02BF, U+1E00-1EFF, U+2010-2026,
+    U+2190-2194, U+2212, U+2260;
 }
 @font-face {
-  font-family: 'IBM Plex Sans Arabic';
+  font-family: "IBM Plex Sans Arabic";
   font-weight: 400;
   font-display: swap;
-  src: url('../assets/fonts/plex-sans-arabic-400.woff2') format('woff2');
+  src: url("../assets/fonts/plex-sans-arabic-400.woff2") format("woff2");
 }
 @font-face {
-  font-family: 'IBM Plex Sans Arabic';
+  font-family: "IBM Plex Sans Arabic";
   font-weight: 500;
   font-display: swap;
-  src: url('../assets/fonts/plex-sans-arabic-500.woff2') format('woff2');
+  src: url("../assets/fonts/plex-sans-arabic-500.woff2") format("woff2");
 }
 @font-face {
-  font-family: 'IBM Plex Sans Arabic';
+  font-family: "IBM Plex Sans Arabic";
   font-weight: 600;
   font-display: swap;
-  src: url('../assets/fonts/plex-sans-arabic-600.woff2') format('woff2');
+  src: url("../assets/fonts/plex-sans-arabic-600.woff2") format("woff2");
 }
 @font-face {
-  font-family: 'IBM Plex Sans Arabic';
+  font-family: "IBM Plex Sans Arabic";
   font-weight: 700;
   font-display: swap;
-  src: url('../assets/fonts/plex-sans-arabic-700.woff2') format('woff2');
+  src: url("../assets/fonts/plex-sans-arabic-700.woff2") format("woff2");
 }
 
 *,
@@ -99,8 +107,8 @@ html {
 }
 
 /* The theme button shows the sun at night and the moon by day. */
-[data-theme='light'] [data-icon='sun'],
-[data-theme='dark'] [data-icon='moon'] {
+[data-theme="light"] [data-icon="sun"],
+[data-theme="dark"] [data-icon="moon"] {
   display: none;
 }
 
@@ -126,7 +134,8 @@ html {
 
 @media (prefers-reduced-motion: no-preference) {
   [data-motion] [data-rise-now] {
-    animation: site-rise var(--nedaa-motion-sky) var(--nedaa-motion-ease-sheet) both;
+    animation: site-rise var(--nedaa-motion-sky) var(--nedaa-motion-ease-sheet)
+      both;
     animation-delay: calc(var(--i, 0) * var(--nedaa-motion-press));
   }
 }
@@ -179,7 +188,10 @@ html {
   inline-size: min(100% - 2 * var(--nedaa-page-gutter), var(--nedaa-size-page));
   min-block-size: 80svh;
   margin-inline: auto;
-  padding-block: calc(var(--nedaa-space-screen-block) + var(--nedaa-size-control)) var(--nedaa-space-screen-block);
+  padding-block: calc(
+      var(--nedaa-space-screen-block) + var(--nedaa-size-control)
+    )
+    var(--nedaa-space-screen-block);
 }
 
 .site-page > * {
@@ -188,7 +200,11 @@ html {
 
 .site-page__title {
   margin: 0;
-  font-size: clamp(var(--nedaa-type-heading-size), 1rem + 3vw, var(--nedaa-type-display-size));
+  font-size: clamp(
+    var(--nedaa-type-heading-size),
+    1rem + 3vw,
+    var(--nedaa-type-display-size)
+  );
   font-weight: var(--nedaa-type-heading-weight);
   line-height: 1.3;
   text-wrap: balance;
@@ -346,7 +362,8 @@ html {
 .site-table td,
 .nedaa-prose th,
 .nedaa-prose td {
-  padding: var(--nedaa-space-inset-row-block) var(--nedaa-space-inset-row-inline);
+  padding: var(--nedaa-space-inset-row-block)
+    var(--nedaa-space-inset-row-inline);
   border-block-end: 1px solid var(--nedaa-color-hairline);
   text-align: start;
   vertical-align: top;
@@ -355,6 +372,203 @@ html {
 .site-table th,
 .nedaa-prose th {
   font-weight: var(--nedaa-type-label-weight);
+}
+
+/*
+ * A doc is read from top to bottom, so it gets a reading layout of its own:
+ * larger text on a shorter line, with the contents beside it where the
+ * window has room. Tables and code keep the full column.
+ * The design system has no reading type role yet; these three values stand
+ * in for one.
+ */
+.site-read {
+  --site-read-size: 1.0625rem;
+  --site-read-leading: 1.7;
+  --site-read-measure: 36rem;
+  display: grid;
+  gap: var(--nedaa-space-section) var(--nedaa-space-gutter-wide);
+}
+
+.site-read:lang(ar),
+.site-read:lang(ur) {
+  --site-read-size: 1.125rem;
+  --site-read-leading: var(--nedaa-line-height-vowelled);
+}
+
+.site-page > .site-read {
+  max-inline-size: none;
+}
+
+.site-read > .nedaa-prose {
+  min-inline-size: 0;
+  max-inline-size: 42rem;
+  font-size: var(--site-read-size);
+}
+
+.site-read .nedaa-prose > :is(p, ul, ol, h2, h3, h4, blockquote) {
+  max-inline-size: var(--site-read-measure);
+}
+
+.site-read .nedaa-prose :is(p, li):not([class]) {
+  line-height: var(--site-read-leading);
+}
+
+.site-read .nedaa-prose > p {
+  margin-block-end: var(--nedaa-space-section);
+}
+
+.site-read .nedaa-prose :is(ul, ol):not([class]) {
+  margin-block-end: var(--nedaa-space-section);
+}
+
+.site-read .nedaa-prose li {
+  margin-block-end: var(--nedaa-space-inline);
+}
+
+.site-read .nedaa-prose li::marker {
+  color: var(--nedaa-color-ink-muted-on-sky);
+}
+
+.site-read .nedaa-prose h2 {
+  margin-block: var(--nedaa-space-gutter-wide) var(--nedaa-space-group);
+}
+
+.site-read .nedaa-prose h3 {
+  margin-block: calc(var(--nedaa-space-section) + var(--nedaa-space-stack))
+    var(--nedaa-space-stack);
+}
+
+.site-read .nedaa-prose :is(h2, h3) {
+  scroll-margin-block-start: var(--nedaa-space-section);
+}
+
+.site-read .site-page__lead {
+  margin-block: var(--nedaa-space-group) 0;
+}
+
+.site-read .nedaa-prose table {
+  font-size: var(--nedaa-type-label-size);
+  line-height: var(--nedaa-line-height-body);
+  font-variant-numeric: tabular-nums;
+}
+
+.site-read .nedaa-prose > hr:last-of-type {
+  margin-block-start: var(--nedaa-space-gutter-wide);
+}
+
+/* The contents: a side list on a wide window, a closed panel on a narrow one. */
+.site-contents ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-contents li {
+  margin: 0;
+}
+
+.site-contents a {
+  display: block;
+  padding-block: var(--nedaa-space-inline);
+  color: var(--nedaa-color-ink-muted-on-sky);
+  font-size: var(--nedaa-type-label-size);
+  line-height: var(--nedaa-line-height-label);
+  text-decoration: none;
+}
+
+.site-contents a:hover,
+.site-contents a[aria-current] {
+  color: var(--nedaa-color-ink);
+}
+
+.site-contents a[aria-current] {
+  font-weight: var(--nedaa-type-label-weight);
+}
+
+.site-contents a:focus-visible {
+  outline: var(--nedaa-link-focus-width) solid var(--nedaa-link-focus-ring);
+  border-radius: var(--nedaa-radius-chip);
+}
+
+.site-contents__title {
+  margin-block: 0 var(--nedaa-space-inline);
+  font-size: var(--nedaa-type-helper-size);
+  font-weight: var(--nedaa-type-helper-weight);
+  line-height: var(--nedaa-line-height-helper);
+}
+
+.site-contents--side {
+  display: none;
+}
+
+.site-contents--inline {
+  margin-block-start: var(--nedaa-space-section);
+  border-block-start: 1px solid var(--nedaa-color-hairline);
+}
+
+.site-contents--inline > summary {
+  display: flex;
+  align-items: center;
+  min-block-size: var(--nedaa-size-control);
+  font-size: var(--nedaa-type-label-size);
+  font-weight: var(--nedaa-type-label-weight);
+  justify-content: space-between;
+  gap: var(--nedaa-space-group);
+  list-style: none;
+  cursor: pointer;
+}
+
+.site-contents--inline > summary::-webkit-details-marker {
+  display: none;
+}
+
+.site-contents--inline > summary > svg {
+  flex: none;
+  color: var(--nedaa-color-ink-muted-on-sky);
+  transition: rotate 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.site-contents--inline[open] > summary > svg {
+  rotate: 180deg;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-contents--inline > summary > svg {
+    transition: none;
+  }
+}
+
+.site-contents--inline > summary:focus-visible {
+  outline: var(--nedaa-link-focus-width) solid var(--nedaa-link-focus-ring);
+  border-radius: var(--nedaa-radius-chip);
+}
+
+.site-contents--inline > ol {
+  padding-block-end: var(--nedaa-space-stack);
+}
+
+.site-contents--inline + hr {
+  margin-block-start: 0;
+}
+
+@media (min-width: 64rem) {
+  .site-read {
+    grid-template-columns: minmax(0, 42rem) minmax(0, 15rem);
+    justify-content: space-between;
+    align-items: start;
+  }
+
+  .site-contents--inline {
+    display: none;
+  }
+
+  .site-contents--side {
+    position: sticky;
+    inset-block-start: var(--nedaa-space-section);
+    display: block;
+    max-block-size: calc(100svh - 2 * var(--nedaa-space-section));
+    overflow-y: auto;
+  }
 }
 
 /* A list of pages or stores: a name, then a line about it. */
@@ -402,7 +616,7 @@ html {
   margin-block-start: var(--nedaa-space-stack);
 }
 
-.site-email[data-state='hidden'] .site-email__local {
+.site-email[data-state="hidden"] .site-email__local {
   user-select: none;
 }
 

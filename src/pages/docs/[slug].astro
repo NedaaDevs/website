@@ -1,9 +1,6 @@
 ---
-import Layout from '@/layouts/Layout.astro';
-import { getLangFromUrl, useTranslations, useTranslatedPath } from '@/i18n/utils';
-import { getPublishedDocs, docMeta, docBody } from '@/lib/docs';
-import { gregorianShort } from '@/lib/format';
-import { jsonLdBySlug } from '@/data/jsonld';
+import DocArticle from '@/components/DocArticle.astro';
+import { getPublishedDocs, docMeta } from '@/lib/docs';
 
 export const getStaticPaths = async () => {
   const all = await getPublishedDocs('en');
@@ -14,22 +11,6 @@ export const getStaticPaths = async () => {
 };
 
 const { entry } = Astro.props;
-
-const lang = getLangFromUrl(Astro.url);
-const t = useTranslations(lang);
-const path = useTranslatedPath(lang);
-const jsonLd = jsonLdBySlug[docMeta(entry).slug];
 ---
 
-<Layout title={entry.data.title} description={entry.data.description} locale={lang} jsonLd={jsonLd}>
-  <main id="main" class="site-page">
-    <a class="nedaa-link site-back" href={path('/docs')}>{t('docs.back')}</a>
-    <article class="nedaa-prose">
-      {entry.data.last_updated && <p class="site-page__meta">{gregorianShort(lang, entry.data.last_updated)}</p>}
-      <h1 class="site-page__title">{entry.data.title}</h1>
-      {entry.data.description && <p class="site-page__lead">{entry.data.description}</p>}
-      <hr />
-      <Fragment set:html={docBody(entry)} />
-    </article>
-  </main>
-</Layout>
+<DocArticle entry={entry} />
