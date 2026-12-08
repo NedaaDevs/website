@@ -1,5 +1,5 @@
 ---
-title: Quran reader — the Madinah Mushaf, with audio and read-along
+title: "Quran reader: the Madinah Mushaf, with audio and read-along"
 locale: en
 published: true
 last_updated: 2026-08-25
@@ -12,7 +12,7 @@ hreflang:
     href: https://nedaa.app/ar/docs/quran-reader
 ---
 
-# Quran reader — the Madinah Mushaf, with audio and read-along
+# Quran reader: the Madinah Mushaf, with audio and read-along
 
 Nedaa is a free, open-source prayer-times and Islamic-companion app for iOS and Android. The Quran reader is the largest feature in the app: the printed Madinah Mushaf on your screen, recitation that follows the page word by word, and the reading tools you keep using years later.
 
@@ -31,7 +31,7 @@ The reader ships three editions of the Madinah Mushaf, produced by the **King Fa
 | Edition | In the app | Character |
 | --- | --- | --- |
 | QCF v1 | Madinah Mushaf 1405 | The classic black-and-white Madinah print |
-| QCF v2 | Madinah Mushaf 1420 | Refined letterforms — the everyday standard |
+| QCF v2 | Madinah Mushaf 1420 | Refined letterforms, the everyday standard |
 | QCF v4 | Madinah Mushaf 1439 | Full-colour tajweed for recitation rules |
 
 All three keep the standard 604-page layout, so page numbers, juz boundaries, and line positions match the printed copy you already own. You pick an edition, download it, and can switch or delete editions later.
@@ -154,7 +154,7 @@ Yes. Free, no ads, no paywalls, no subscriptions, no premium tier. The Quran rea
 
 ## Get Nedaa
 
-- **iOS:** App Store — bundle id `dev.nedaa.app`
+- **iOS:** App Store, bundle id `dev.nedaa.app`
 - **Android (Google Play):** package `dev.nedaa.android`
 - **Android (Huawei AppGallery):** same package, separate `production-hms` build with no Google dependencies
 - **Source:** github.com/NedaaDevs/nedaa
@@ -162,10 +162,10 @@ Yes. Free, no ads, no paywalls, no subscriptions, no premium tier. The Quran rea
 
 ## Credit
 
-- **Tanzil Project** (`tanzil.net`) — Quran text in Uthmani script, CC-BY 3.0.
-- **King Fahd Glorious Qur'an Printing Complex** (`qurancomplex.gov.sa`) — the UthmanicHafs font and the Madinah Mushaf page layout.
-- **Quranic Universal Library (QUL)** by **Tarteel** (`qul.tarteel.ai`) — verse divisions and recitation timing.
-- **QuranicAudio** (`quranicaudio.com`) and **quran.com** — recitation audio, mirrored via QUL.
+- **Tanzil Project** (`tanzil.net`): Quran text in Uthmani script, CC-BY 3.0.
+- **King Fahd Glorious Qur'an Printing Complex** (`qurancomplex.gov.sa`): the UthmanicHafs font and the Madinah Mushaf page layout.
+- **Quranic Universal Library (QUL)** by **Tarteel** (`qul.tarteel.ai`): verse divisions and recitation timing.
+- **QuranicAudio** (`quranicaudio.com`) and **quran.com**: recitation audio, mirrored via QUL.
 
 The tool we wrote to render the mushaf page images is open source too, at [NedaaDevs/quran-image-generator](https://github.com/NedaaDevs/quran-image-generator). It takes the King Fahd Complex fonts and the layout database and writes out the page images, which is the slow part of building a mushaf reader. If you are building one, take it. We took the idea from [quran/quran.com-images](https://github.com/quran/quran.com-images).
 

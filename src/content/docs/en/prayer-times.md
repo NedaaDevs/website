@@ -1,5 +1,5 @@
 ---
-title: Accurate prayer times — 23 calculation methods + Custom, offline, no ads
+title: "Accurate prayer times: 23 calculation methods + Custom, offline, no ads"
 locale: en
 published: true
 last_updated: 2026-05-10
@@ -12,19 +12,19 @@ hreflang:
     href: https://nedaa.app/ar/docs/prayer-times
 ---
 
-# Accurate prayer times — anywhere in the world
+# Accurate prayer times, anywhere in the world
 
 Nedaa is a free, open-source prayer-times app for iOS and Android. It computes the five daily prayers (Fajr, Dhuhr, Asr, Maghrib, Isha) anywhere in the world, with 23 named calculation methods plus a Custom option so you can match what your local mosque publishes.
 
-Times work offline after the first sync. Location stays on your device at low accuracy, and you can skip the permission entirely by choosing your city. No ads, no account, no paywall.
+Times work offline after the first sync. Location stays on your device at low accuracy, and you can skip the permission by choosing your city. No ads, no account, no paywall.
 
 ## Why calculation method matters
 
-Prayer times are not a single global truth. The exact moment of Fajr or Isha depends on conventions about how far the sun must be below the horizon — angles that different scholarly bodies have set differently for valid juristic reasons.
+Prayer times are not a single global truth. The exact moment of Fajr or Isha depends on conventions about how far the sun must be below the horizon. Different scholarly bodies have set those angles differently, for valid juristic reasons.
 
-A mosque in Riyadh and a mosque in Kuala Lumpur will publish different Fajr times for the same date, not because one is wrong but because they follow different methods.
+A mosque in Riyadh and a mosque in Kuala Lumpur publish different Fajr times for the same date because they follow different methods. Neither is wrong.
 
-Apps that hardcode one method everywhere end up out of sync with most local mosques. Nedaa relies on the provider to select a method appropriate to your country and surfaces that choice — you can override it if your mosque follows a different one.
+Apps that hardcode one method everywhere end up out of sync with most local mosques. Nedaa relies on the provider to select a method appropriate to your country and shows you that choice. You can override it if your mosque follows a different one.
 
 ## The 23 calculation methods Nedaa supports
 
@@ -64,8 +64,8 @@ If your community uses a method not listed, Nedaa also supports a **Custom** met
 
 Asr time depends on shadow length, and the two classical conventions are:
 
-- **Standard (Shafi'i, Maliki, Hanbali)** — Asr begins when an object's shadow equals its height plus the shadow length at solar noon.
-- **Hanafi** — Asr begins when an object's shadow equals twice its height plus the shadow length at solar noon. This is later in the day than the standard method.
+- **Standard (Shafi'i, Maliki, Hanbali).** Asr begins when an object's shadow equals its height plus the shadow length at solar noon.
+- **Hanafi.** Asr begins when an object's shadow equals twice its height plus the shadow length at solar noon. This is later in the day than the standard method.
 
 Nedaa lets you select either, independent of the calculation method above.
 
@@ -75,7 +75,7 @@ In northern Europe, Canada, parts of Russia, and other high-latitude locations, 
 
 ## Offline behaviour
 
-On first run for your location, Nedaa fetches the rest of the current year (from the current month through December) and stores it in a local SQLite cache. The app works fully offline against that cache.
+On first run for your location, Nedaa fetches the rest of the current year (from the current month through December) and stores it in a local SQLite cache. The app works offline against that cache.
 
 Around December, the next year's data is fetched ahead of the rollover so the new year arrives without interruption. Background refresh (where the OS allows it) keeps the cache up to date without you opening the app.
 
@@ -85,9 +85,9 @@ Nedaa ships native widgets for both iOS (lock screen and home screen) and Androi
 
 ## How Nedaa handles your data
 
-The short version: Nedaa doesn't have a server profile of you. No account, no cloud sync, no advertising, no third-party tracking SDKs. Location is used at low accuracy on the device only, just enough to compute your prayer times.
+Nedaa doesn't have a server profile of you. No account, no cloud sync, no advertising, no third-party tracking SDKs. Location is used at low accuracy on the device only, just enough to compute your prayer times.
 
-Deny the permission and you can pick a city or enter coordinates instead, in which case the app never reads your device location at all. There is no crash-reporting SDK; diagnostic logs stay on your device and reach us only if you share them. The source is at [github.com/NedaaDevs/nedaa](https://github.com/NedaaDevs/nedaa).
+Deny the permission and you can pick a city or enter coordinates instead, in which case the app never reads your device location. There is no crash-reporting SDK; diagnostic logs stay on your device and reach us only if you share them. The source is at [github.com/NedaaDevs/nedaa](https://github.com/NedaaDevs/nedaa).
 
 The full position is on the [Privacy page](/privacy).
 
@@ -97,17 +97,17 @@ The full position is on the [Privacy page](/privacy).
 
 You probably don't have to. The provider (currently Aladhan) selects a method appropriate to your country: Umm al-Qura in Saudi Arabia, ISNA in North America, JAKIM in Malaysia, Diyanet in Turkey, Karachi in South Asia, and so on. Nedaa surfaces that default to you.
 
-Only change it if the times don't match what your local mosque publishes. If you do override, pick the institution your mosque actually follows. Muslim World League is a reasonable neutral fallback when nothing else fits.
+Only change it if the times don't match what your local mosque publishes. If you do override, pick the institution your mosque follows. Muslim World League is a reasonable neutral fallback when nothing else fits.
 
 ### Does Nedaa work offline?
 
-Yes. On first run, Nedaa caches the rest of the year (current month through December) in a local SQLite database. The next year's data is fetched ahead of the rollover so you don't get a gap on January 1. After the initial sync, the app works fully offline.
+Yes. On first run, Nedaa caches the rest of the year (current month through December) in a local SQLite database. The next year's data is fetched ahead of the rollover so you don't get a gap on January 1. After the initial sync, the app works offline.
 
 ### How accurate are the prayer times?
 
-Each calculation method applies the published angles defined by its institution, so accuracy depends on which method you're using and how precise your location is. The location precision is intentionally low (city-level), which is enough for any of the methods above.
+Each calculation method applies the published angles defined by its institution, so accuracy depends on which method you're using and how precise your location is. We keep location precision low (city-level), which is enough for any of the methods above.
 
-If your local mosque consistently differs by a fixed offset, Nedaa supports per-prayer minute adjustments. Bump Fajr by +2, Maghrib by −1, etc. — independent of the calculation method. The provider exposes this adjustment range; Nedaa lets you set it per prayer.
+If your local mosque differs by a fixed offset, Nedaa supports per-prayer minute adjustments. Bump Fajr by +2 or Maghrib by −1, whatever the calculation method. The provider exposes this adjustment range; Nedaa lets you set it per prayer.
 
 ### What's the calculation provider?
 
@@ -131,7 +131,7 @@ Yes. Free, no ads, no paywalls, no subscriptions, no premium tier.
 
 ## Get Nedaa
 
-- **iOS:** App Store — bundle id `dev.nedaa.app`
+- **iOS:** App Store, bundle id `dev.nedaa.app`
 - **Android (Google Play):** package `dev.nedaa.android`
 - **Android (Huawei AppGallery):** same package, separate `production-hms` build with no Google dependencies
 - **Source:** github.com/NedaaDevs/nedaa

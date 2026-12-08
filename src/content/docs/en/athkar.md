@@ -1,5 +1,5 @@
 ---
-title: Daily Athkar — morning, evening, and your own
+title: "Daily Athkar: morning, evening, and your own"
 locale: en
 published: true
 last_updated: 2026-05-10
@@ -12,15 +12,15 @@ hreflang:
     href: https://nedaa.app/ar/docs/athkar
 ---
 
-# Daily Athkar — morning, evening, and your own
+# Daily Athkar: morning, evening, and your own
 
-Nedaa is a free, open-source prayer-times and Islamic-companion app for iOS and Android. The Athkar feature keeps your daily remembrances in one focused, audio-supported place — and lets you add your own.
+Nedaa is a free, open-source prayer-times and Islamic-companion app for iOS and Android. The Athkar feature keeps your daily remembrances in one place with audio, and lets you add your own.
 
 ## What's an athkar feature for
 
-The morning and evening **adhkar** (singular *dhikr*, plural *adhkar*, and "athkar" in common usage) are the supplications, Qur'anic verses, and prophetic remembrances most Muslims aim to read once after Fajr and once before Maghrib each day. They are short, repetitive on purpose, and easy to either build into a daily rhythm or completely forget for weeks.
+The morning and evening **adhkar** (singular *dhikr*, plural *adhkar*, and "athkar" in common usage) are the supplications, Qur'anic verses, and prophetic remembrances most Muslims aim to read once after Fajr and once before Maghrib each day. They are short, repetitive on purpose, and easy to build into a daily rhythm, or to forget for weeks.
 
-The job a good athkar app does is small but specific: keep the right text in front of you, with the option to listen rather than read, and remove every other reason your phone is in your hand at that moment.
+A good athkar app has a small job: keep the right text in front of you, with the option to listen rather than read, and remove every other reason your phone is in your hand at that moment.
 
 ## What Nedaa's Athkar feature includes
 
@@ -32,23 +32,23 @@ The text ships inside the app, so **you need no internet to read athkar.**
 
 ### Reciter audio
 
-Each athkar entry has audio recitation available. One reciter ships today; more are being added. Audio files download on demand from `cdn.nedaa.dev` and cache locally — once a voice is downloaded, it works offline.
+Each athkar entry has audio recitation available. One reciter ships today; more are being added. Audio files download on demand and cache locally. Once you download a voice, it works offline.
 
-Playback uses native media controls: lock screen, AirPods, Bluetooth. It runs on the same engine your podcast app uses, not a webview hack.
+Playback uses native media controls: lock screen, AirPods, Bluetooth. It runs on the same engine your podcast app uses.
 
 ### Focus mode
 
-A full-screen reader strips away the rest of the app: just the current dhikr, large legible text, and audio controls if you want them. Designed for phone-down, eyes-on-text reading without notifications competing for attention.
+A full-screen reader hides the rest of the app and leaves the current dhikr, large legible text, and audio controls if you want them. It is built for reading with your eyes on the text, without notifications competing for attention.
 
-### Custom athkar — add your own
+### Custom athkar: add your own
 
 Your routine may include athkar that Hisn al-Muslim does not carry: a personal dua, a verse you read every morning, a prayer your teacher gave you. You can **add custom athkar** and they appear alongside the built-in ones. Custom athkar live locally on your device.
 
 ### Habit tracking, gently
 
-Nedaa tracks your daily completion as a streak, current and longest. The streak exists to **support a habit, not to gamify worship.** You can pause and resume streaks (illness, travel, post-natal recovery, anything), and validation is forgiving rather than punishing.
+Nedaa tracks your daily completion as a streak, current and longest. The streak exists to **support a habit.** It does not turn worship into a game. You can pause and resume streaks (illness, travel, post-natal recovery, anything), and validation is forgiving.
 
-There are no badges, no leaderboards, and no "level up" framing. The streak is a quiet number that's there if it helps you and out of the way if it doesn't.
+There are no badges, no leaderboards, and no "level up" framing. The streak is a number you can use or ignore.
 
 ### Per-prayer reminders
 
@@ -56,7 +56,7 @@ Optional notifications can prompt you for morning athkar after Fajr and evening 
 
 ## How Nedaa handles your data
 
-The short version: no account, no cloud sync, no advertising, no third-party tracking SDKs. Athkar progress, custom athkar, downloaded audio, and habit streaks live in a local SQLite database on your device. There is no crash-reporting SDK; diagnostic logs stay on your device and reach us only if you share them. Source at [github.com/NedaaDevs/nedaa](https://github.com/NedaaDevs/nedaa).
+No account, no cloud sync, no advertising, no third-party tracking SDKs. Athkar progress, custom athkar, downloaded audio, and habit streaks live in a local SQLite database on your device. There is no crash-reporting SDK; diagnostic logs stay on your device and reach us only if you share them. Source at [github.com/NedaaDevs/nedaa](https://github.com/NedaaDevs/nedaa).
 
 The full position is on the [Privacy page](/privacy).
 
@@ -92,7 +92,7 @@ Yes. Free, no ads, no paywalls, no subscriptions, no premium tier.
 
 ## Get Nedaa
 
-- **iOS:** App Store — bundle id `dev.nedaa.app`
+- **iOS:** App Store, bundle id `dev.nedaa.app`
 - **Android (Google Play):** package `dev.nedaa.android`
 - **Android (Huawei AppGallery):** same package, separate `production-hms` build with no Google dependencies
 - **Source:** github.com/NedaaDevs/nedaa

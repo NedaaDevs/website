@@ -16,7 +16,7 @@ hreflang:
 
 Most discussion of Islamic apps treats them as interchangeable: same prayer times, similar Athan, same Hijri calendar. The differences underneath are what matter: what they do with your data, whether they show ads, what they charge, and whether you can audit any of it. This page lays out the dimensions, explains why each one matters, and shows where Nedaa sits.
 
-This is a **category** comparison, not a head-to-head. We don't list competitors by name. The goal is to give you the right questions to ask of any Islamic app you're considering, including this one.
+This is a **category** comparison. We don't list competitors by name. The goal is to give you the right questions to ask of any Islamic app you're considering, including this one.
 
 ## The four dimensions
 
@@ -37,13 +37,13 @@ What an app _collects_ and what an app _needs_ are two different things. A praye
 
 Advertising in religious apps is a different proposition from advertising in a productivity tool or a game. Two distinct concerns:
 
-**What gets shown.** Worship asks for presence; ads are designed to break it. An interstitial between Athkar entries, a banner under the Qibla compass, a video before a Quran reader — each one trades a moment of the user's attention to the highest bidder.
+**What gets shown.** Worship asks for presence; ads are designed to break it. An interstitial between Athkar entries, a banner under the Qibla compass, a video before a Quran reader. Each one trades a moment of the user's attention to the highest bidder.
 
-Whether this is acceptable inside a worship surface is, ultimately, an aesthetic and ethical judgment users have to make for themselves. Our judgment is that it is not.
+Whether this is acceptable inside a worship surface is an aesthetic and ethical judgment users have to make for themselves. Our judgment is that it is not.
 
-**What gets collected.** Ad networks pay better when they can target. Targeting requires behavioural data — and a worship app generates uniquely sensitive signals: when you pray, how often, what you read, where you are.
+**What gets collected.** Ad networks pay better when they can target. Targeting requires behavioural data, and a worship app generates sensitive signals: when you pray, how often, what you read, where you are.
 
-That data leaks observance level, denomination, and identity to a chain of brokers the dev no longer fully controls. This is a structural concern, not a comment on any specific app's intent.
+That data leaks observance level, denomination, and identity to a chain of brokers the developer no longer controls. This is a structural concern, not a comment on any specific app's intent.
 
 **Questions to ask:**
 
@@ -55,15 +55,15 @@ That data leaks observance level, denomination, and identity to a chain of broke
 
 ### 3. Pricing model
 
-The category has fragmented across three patterns: free (often ad-supported), freemium with a "Pro" subscription, and one-time-paid. Each is a legitimate way to fund an app, with different tradeoffs. A transparently priced paid app, where the user pays the developer directly for nice-to-have features, is a clean exchange — and often the more sustainable model long-term.
+The category has fragmented across three patterns: free (often ad-supported), freemium with a "Pro" subscription, and one-time-paid. Each is a legitimate way to fund an app, with different tradeoffs. A transparently priced paid app, where the user pays the developer directly for nice-to-have features, is a clean exchange, and often the more sustainable model.
 
 **Questions to ask** (so you know what you're picking up):
 
 - Is the app free at first, then gated behind a subscription for features you'd consider essential rather than nice-to-have?
 - Does the "Pro" tier include things you'd consider table-stakes (prayer-time accuracy, ad-free Athkar, more reciters), or only nice-to-haves?
-- What's the publisher's incentive over time? Subscription apps tend to expand the paywall; ad-supported apps tend to expand ad load. This isn't bad faith — it's what monetisation pressure does.
+- What's the publisher's incentive over time? Subscription apps tend to expand the paywall; ad-supported apps tend to expand ad load. Monetisation pressure does this; bad faith is not required.
 
-**Where Nedaa sits:** Free, no ads, no paywall, no subscription, no premium tier. Ever. No Pro version is planned, and there will not be one. This is a deliberate choice for _this_ project; it's not a claim that other models are wrong.
+**Where Nedaa sits:** Free, no ads, no paywall, no subscription, no premium tier, ever. No Pro version is planned, and there will not be one. We chose this for _this_ project and make no claim that other models are wrong.
 
 ### 4. Source transparency and openness
 
@@ -93,15 +93,15 @@ In the Quran reader: text from the **Tanzil Project** under CC-BY 3.0 with attri
 The feature list of any mature prayer-times app looks the same: Athan notifications, Qibla, Hijri date, a calculation-method picker. The non-feature differences above are where apps differ in ways that compound over time:
 
 - An app that collects data today may be acquired tomorrow and have its data-handling rules changed beyond the original team's control.
-- An app that runs ads today often runs more ads when growth slows. Same code, heavier load.
-- A free app that adds a Pro tier next year may move features you currently use behind it. (This is a real pattern, not a moral failing — it's how the market works.)
+- An app that runs ads today often runs more ads when growth slows.
+- A free app that adds a Pro tier next year may move features you currently use behind it. (The market works this way.)
 - An app whose sources are unnamed cannot be evaluated; you're trusting an implementation you can't see.
 
 These are the dimensions Nedaa was built around. Other dimensions matter to other people; we picked these.
 
 ## Get Nedaa
 
-- **iOS:** App Store — bundle id `dev.nedaa.app`
+- **iOS:** App Store, bundle id `dev.nedaa.app`
 - **Android (Google Play):** package `dev.nedaa.android`
 - **Android (Huawei AppGallery):** same package, separate `production-hms` build with no Google dependencies
 - **Source:** github.com/NedaaDevs/nedaa

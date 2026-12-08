@@ -1,9 +1,9 @@
 ---
-title: A prayer alarm that actually wakes you — Fajr and Jummah alarms in Nedaa
+title: "A prayer alarm that actually wakes you: Fajr and Jummah alarms in Nedaa"
 locale: en
 published: true
 last_updated: 2026-05-10
-description: Nedaa's Fajr and Jummah alarms use real OS-level alarms — Apple AlarmKit on iOS 26+, native Android foreground alarm service — not notifications. Wake-up challenges, custom Athan sounds, Huawei build for non-GMS devices.
+description: "Nedaa's Fajr and Jummah alarms use real OS-level alarms instead of notifications: Apple AlarmKit on iOS 26+ and a native foreground alarm service on Android. Wake-up tasks, custom Athan sounds, Huawei build for non-GMS devices."
 canonical: https://nedaa.app/docs/prayer-alarm
 hreflang:
   - lang: en
@@ -22,7 +22,7 @@ Nedaa schedules real alarms instead: the same OS-level mechanism your system Clo
 
 ## How it works on each platform
 
-### iOS 26+ — Apple AlarmKit
+### iOS 26+: Apple AlarmKit
 
 On iPhones running iOS 26 or later, Nedaa uses Apple AlarmKit, the system framework Apple introduced for third-party alarm apps. AlarmKit alarms:
 
@@ -31,11 +31,11 @@ On iPhones running iOS 26 or later, Nedaa uses Apple AlarmKit, the system framew
 - Persist through app termination, because the OS handles the trigger rather than Nedaa's process.
 - Are scheduled via the same authorization model as system alarms (the user grants alarm permission once).
 
-When a wake-up challenge is configured, Nedaa adds a layer on top of AlarmKit's standard dismiss. AlarmKit's system stop button hands the alarm back to the app instead of silencing it, so a half-asleep dismiss does not end the alarm. You complete the challenge in-app before the audio stops. This closes the obvious loophole of hitting "stop" and rolling back over.
+When a wake-up task is on, Nedaa adds a second layer on top of AlarmKit. The system stop button opens the task in Nedaa instead of ending the alarm. If you leave without solving it, a backup alarm rings about 15 seconds later.
 
 Nedaa requests AlarmKit authorization on first use of the alarm feature. On iOS versions earlier than 26, the alarm feature is not available; prayer notifications (a separate feature) work on all iOS versions.
 
-### Android — native foreground alarm service
+### Android: native foreground alarm service
 
 On Android, Nedaa schedules an **exact alarm** with `AlarmManager` and runs a **foreground service** when it fires, with:
 
@@ -48,7 +48,7 @@ We built this as a custom Expo native module (`modules/expo-alarm`). The source 
 
 ### Android on Huawei devices (no Google Mobile Services)
 
-Most Islamic-app developers ship one Android build that depends on **Google Mobile Services (GMS)**, Google's proprietary location, push, and play-services APIs. On Huawei devices sold without GMS (the post-2019 international Huawei lineup), those apps degrade or fail outright.
+Huawei phones sold without **Google Mobile Services (GMS)**, the post-2019 international lineup, usually get little attention, and so does Huawei AppGallery. An Android build that depends on GMS for location and push degrades or fails on them.
 
 Nedaa ships a **separate `production-hms` build** for Huawei AppGallery that:
 
@@ -58,23 +58,28 @@ Nedaa ships a **separate `production-hms` build** for Huawei AppGallery that:
 
 Both Android variants run the same native alarm module, because alarm scheduling does not depend on GMS.
 
-## Wake-up challenges
+## Wake-up tasks
 
-Nedaa's alarm supports an optional **wake-up challenge** that you must complete before the alarm dismisses. Two challenge types are built in:
+Nedaa's alarm supports an optional **wake-up task** that you must complete before the alarm stops. Five tasks are built in:
 
-- **Tap** — hit a button a configured number of times before the alarm dismisses. Stops the half-asleep "swipe and back to sleep" failure mode.
-- **Math** — a simple arithmetic problem. Forces enough cognition that you're actually awake before you stop the alarm.
+- **Tapping.** Tap a button a set number of times.
+- **Math.** Solve an arithmetic problem.
+- **Repeat the pattern.** Watch an order of buttons, then repeat it.
 
-Challenges are off by default and configured per-alarm in the Fajr or Jummah alarm settings.
+The other two are "Complete the dhikr" and "Prayers in order".
+
+With a task on, you cannot get around the alarm. Stop it without solving the task, or swipe the app away, and it rings again about 15 seconds later. This holds on iPhone and on Android.
+
+Tasks are off by default. You set one per alarm in the Fajr or Jummah alarm settings.
 
 ## Alarm types
 
 Two alarm types ship in the app:
 
-- **Fajr** — the primary use case. Anchored to your computed Fajr time and updated automatically when your calculation method, latitude adjustment, or location changes.
-- **Jummah** — a separate weekly alarm so you don't miss Friday prayer when your routine changes.
+- **Fajr.** The main one. Nedaa anchors it to your computed Fajr time and updates it when your calculation method, latitude adjustment, or location changes.
+- **Jummah.** A separate weekly alarm, so you don't miss Friday prayer when your routine changes.
 
-Each type has its own sound, challenge, and dismiss/snooze configuration.
+Each type has its own sound, task, and dismiss/snooze configuration.
 
 ## Custom Athan sounds
 
@@ -82,7 +87,7 @@ Nedaa lets you provide **your own Athan audio file** as the alarm sound. Use it 
 
 ## How Nedaa handles your data
 
-The short version: no account, no cloud sync, no advertising, no third-party tracking SDKs. Alarm settings live in a local SQLite database on your device. There is no crash-reporting SDK; diagnostic logs stay on your device and reach us only if you share them. Source at [github.com/NedaaDevs/nedaa](https://github.com/NedaaDevs/nedaa).
+No account, no cloud sync, no advertising, no third-party tracking SDKs. Alarm settings live in a local SQLite database on your device. There is no crash-reporting SDK; diagnostic logs stay on your device and reach us only if you share them. Source at [github.com/NedaaDevs/nedaa](https://github.com/NedaaDevs/nedaa).
 
 The full position is on the [Privacy page](/privacy).
 
@@ -90,7 +95,7 @@ The full position is on the [Privacy page](/privacy).
 
 ### Why does my current prayer app fail to wake me up?
 
-Most prayer apps schedule **notifications**, not alarms. Notifications respect your Do Not Disturb / Focus settings and your media-volume settings, so on a silenced phone overnight they often produce a quiet chime, or no audible signal at all, and you sleep through it. Real OS-level alarms behave differently: they bypass silent mode and require active dismissal.
+Most prayer apps schedule **notifications**, not alarms. Notifications respect your Do Not Disturb / Focus settings and your media-volume settings, so on a silenced phone overnight they often produce a quiet chime, or no audible signal at all, and you sleep through it. Real OS-level alarms bypass silent mode and require active dismissal.
 
 ### What is AlarmKit and what iOS version do I need?
 
@@ -106,7 +111,7 @@ Yes. Real alarms override silent and DND modes, and both AlarmKit on iOS and And
 
 ### Will Nedaa work on my Huawei phone without Google services?
 
-Yes. Nedaa ships a dedicated `production-hms` build on Huawei AppGallery with no GMS dependencies. Prayer times, alarms, athkar, and the Qibla compass all work on Huawei devices that lack GMS. This is rare among Islamic apps.
+Yes. Nedaa ships a dedicated `production-hms` build on Huawei AppGallery with no GMS dependencies. Prayer times, alarms, athkar, and the Qibla compass all work on Huawei devices that lack GMS.
 
 ### Can I use my own Athan sound?
 
@@ -122,7 +127,7 @@ Yes. Free, no ads, no paywalls, no subscriptions, no premium tier.
 
 ## Get Nedaa
 
-- **iOS:** App Store — bundle id `dev.nedaa.app`
+- **iOS:** App Store, bundle id `dev.nedaa.app`
 - **Android (Google Play):** package `dev.nedaa.android`
 - **Android (Huawei AppGallery):** same package, separate `production-hms` build with no Google dependencies
 - **Source:** github.com/NedaaDevs/nedaa
