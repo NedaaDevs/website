@@ -19,15 +19,68 @@ const walkHtml = async (dir: string): Promise<string[]> => {
 };
 
 /** Inner HTML of the single <main> element, or null if the page has none. */
-const mainOf = (html: string): string | null =>
-  html.match(/<main[^>]*>([\s\S]*)<\/main>/i)?.[1] ?? null;
+const mainOf = (html: string): string | null => html.match(/<main[^>]*>([\s\S]*)<\/main>/i)?.[1] ?? null;
+
+const first = (html: string, pattern: RegExp): string => html.match(pattern)?.[1].trim() ?? '';
+
+const decode = (text: string): string =>
+  text
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&amp;/g, '&');
+
+type Head = { title: string; description: string; url: string; lang: string; alternates: [string, string][] };
+
+const headOf = (html: string): Head => {
+  const lang = first(html, /<html[^>]*\slang="([^"]+)"/i);
+  const alternates = [...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)]
+    .map((m): [string, string] => [m[1], m[2]])
+    .filter(([code]) => code !== 'x-default' && code !== lang);
+  return {
+    title: decode(first(html, /<title>([\s\S]*?)<\/title>/i)),
+    description: decode(first(html, /<meta name="description" content="([^"]*)"/i)),
+    url: first(html, /<link rel="canonical" href="([^"]+)"/i),
+    lang,
+    alternates,
+  };
+};
+
+const frontmatter = (head: Head): string =>
+  [
+    '---',
+    `title: ${JSON.stringify(head.title)}`,
+    head.description && `description: ${JSON.stringify(head.description)}`,
+    head.url && `url: ${head.url}`,
+    head.lang && `lang: ${head.lang}`,
+    ...head.alternates.map(([code, href]) => `alternate_${code}: ${href}`),
+    '---',
+  ]
+    .filter(Boolean)
+    .join('\n');
 
 // A screenshot ships once per theme; the twin keeps the light one.
-const onePerTheme = (html: string): string =>
-  html.replace(/<picture>(?:(?!<\/picture>)[\s\S])*data-shot="dark"[\s\S]*?<\/picture>/g, '');
+const DARK_SHOT = /<picture>(?:(?!<\/picture>)[\s\S])*data-shot="dark"[\s\S]*?<\/picture>/g;
+const BACK_LINK = /<a class="[^"]*site-back[^"]*"[^>]*>[\s\S]*?<\/a>/g;
 
-const titleOf = (html: string): string =>
-  html.match(/<title>([\s\S]*?)<\/title>/i)?.[1].trim() ?? '';
+const prepare = (main: string, origin: string): string =>
+  main
+    .replace(DARK_SHOT, '')
+    .replace(BACK_LINK, '')
+    .replace(/<h1([^>]*)>([\s\S]*?)<\/h1>/g, (_, attrs, inner) => `<h1${attrs}>${inner.replace(/<br[^>]*>/g, ' ')}</h1>`)
+    .replace(/\s(href|src)="\/(?!\/)/g, ` $1="${origin}/`);
+
+const tidy = (md: string): string =>
+  md
+    .replace(/\[\s+([^\]]+?)\s+\]\(/g, '[$1](')
+    .replace(/\)\[/g, ') · [')
+    .replace(/^(\* .*)\n(?=\[)/gm, '$1\n\n')
+    .replace(/^(\* (?!#)[^\n]*?) {2}\n(?=\S)/gm, '$1: ')
+    .replace(/[ \t]+$/gm, '')
+    .replace(/^# {2,}/gm, '# ')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
 
 const files = await walkHtml(DIST);
 let count = 0;
@@ -35,11 +88,12 @@ for (const file of files) {
   const html = await readFile(file, 'utf8');
   const main = mainOf(html);
   if (!main) continue; // e.g. utility pages without article content
-  const title = titleOf(html);
-  const body = NodeHtmlMarkdown.translate(onePerTheme(main)).trim();
-  const md = (title ? `# ${title}\n\n` : '') + body + '\n';
+  const head = headOf(html);
+  const origin = head.url ? new URL(head.url).origin : '';
+  const body = tidy(NodeHtmlMarkdown.translate(prepare(main, origin)));
+  const heading = /^# /m.test(body) ? '' : `# ${head.title}\n\n`;
   const out = file.replace(/\.html$/, '.md');
-  await writeFile(out, md, 'utf8');
+  await writeFile(out, `${frontmatter(head)}\n\n${heading}${body}\n`, 'utf8');
   count += 1;
   console.log(`md: ${relative(DIST, out)}`);
 }
