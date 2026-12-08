@@ -1,0 +1,433 @@
+/*
+ * Everything visual comes from the design system: tokens.css and
+ * components.css are copies made by `bun run ds:sync`. This file adds the
+ * font files, the page base, and plain styling for pages that have no design
+ * of their own yet. Every value is a --nedaa-* token.
+ */
+@import '../design-system/tokens.css';
+@import '../design-system/components.css';
+
+/* The Latin files cover Latin only, so an Arabic word on an English page
+   falls through to the Arabic family. The Arabic files carry ASCII too. */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-weight: 400;
+  font-display: swap;
+  src: url('../assets/fonts/plex-sans-400.woff2') format('woff2');
+  unicode-range: U+0020-007E, U+00A0-017F, U+02BB-02BF, U+1E00-1EFF, U+2010-2026, U+2190-2194, U+2212, U+2260;
+}
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-weight: 500;
+  font-display: swap;
+  src: url('../assets/fonts/plex-sans-500.woff2') format('woff2');
+  unicode-range: U+0020-007E, U+00A0-017F, U+02BB-02BF, U+1E00-1EFF, U+2010-2026, U+2190-2194, U+2212, U+2260;
+}
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-weight: 600;
+  font-display: swap;
+  src: url('../assets/fonts/plex-sans-600.woff2') format('woff2');
+  unicode-range: U+0020-007E, U+00A0-017F, U+02BB-02BF, U+1E00-1EFF, U+2010-2026, U+2190-2194, U+2212, U+2260;
+}
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-weight: 700;
+  font-display: swap;
+  src: url('../assets/fonts/plex-sans-700.woff2') format('woff2');
+  unicode-range: U+0020-007E, U+00A0-017F, U+02BB-02BF, U+1E00-1EFF, U+2010-2026, U+2190-2194, U+2212, U+2260;
+}
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-weight: 400;
+  font-display: swap;
+  src: url('../assets/fonts/plex-sans-arabic-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-weight: 500;
+  font-display: swap;
+  src: url('../assets/fonts/plex-sans-arabic-500.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-weight: 600;
+  font-display: swap;
+  src: url('../assets/fonts/plex-sans-arabic-600.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-weight: 700;
+  font-display: swap;
+  src: url('../assets/fonts/plex-sans-arabic-700.woff2') format('woff2');
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--nedaa-color-ground);
+  scrollbar-color: var(--nedaa-color-handle) transparent;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* A word in the other language takes that language's family and line height. */
+[lang] {
+  font-family: var(--nedaa-font-family);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+.site-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* The theme button shows the sun at night and the moon by day. */
+[data-theme='light'] [data-icon='sun'],
+[data-theme='dark'] [data-icon='moon'] {
+  display: none;
+}
+
+.nedaa-header--plain {
+  flex-wrap: wrap;
+  z-index: 2;
+}
+
+@media (max-width: 30rem) {
+  .site-nav-wide {
+    display: none;
+  }
+}
+
+/* The first screen's copy lifts in with CSS alone, so it never waits on a
+   script. Lower screens are entered by the page's own script. */
+@keyframes site-rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--nedaa-horizon-rise-distance));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-motion] [data-rise-now] {
+    animation: site-rise var(--nedaa-motion-sky) var(--nedaa-motion-ease-sheet) both;
+    animation-delay: calc(var(--i, 0) * var(--nedaa-motion-press));
+  }
+}
+
+/* The small print sits on the same ground the skyline stands on. */
+.site-footer {
+  position: relative;
+  display: grid;
+  gap: var(--nedaa-space-group);
+  padding-block: var(--nedaa-space-section);
+  padding-inline: var(--nedaa-page-gutter);
+  background: var(--nedaa-skyline-fill);
+  color: var(--nedaa-color-ink);
+  font-size: var(--nedaa-type-helper-size);
+  font-weight: var(--nedaa-type-helper-weight);
+  line-height: var(--nedaa-line-height-helper);
+}
+
+.site-footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--nedaa-space-inline);
+  margin: 0;
+  margin-inline-start: calc(var(--nedaa-link-padding-inline) * -1);
+  padding: 0;
+  list-style: none;
+}
+
+.site-footer .nedaa-link {
+  font-size: var(--nedaa-type-label-size);
+  text-decoration: none;
+}
+
+.site-footer .nedaa-link:hover {
+  text-decoration: underline;
+}
+
+.site-footer__small {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--nedaa-space-tight) var(--nedaa-space-section);
+  margin: 0;
+}
+
+/*
+ * Plain pages. Docs, download, support, privacy and open source wait for
+ * designs of their own; until then they read as one column on the sky.
+ */
+.site-page {
+  inline-size: min(100% - 2 * var(--nedaa-page-gutter), var(--nedaa-size-page));
+  min-block-size: 80svh;
+  margin-inline: auto;
+  padding-block: calc(var(--nedaa-space-screen-block) + var(--nedaa-size-control)) var(--nedaa-space-screen-block);
+}
+
+.site-page > * {
+  max-inline-size: 42rem;
+}
+
+.site-page__title {
+  margin: 0;
+  font-size: clamp(var(--nedaa-type-heading-size), 1rem + 3vw, var(--nedaa-type-display-size));
+  font-weight: var(--nedaa-type-heading-weight);
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.site-page__lead {
+  margin-block: var(--nedaa-space-group) 0;
+  color: var(--nedaa-color-ink-muted-on-sky);
+  font-size: var(--nedaa-type-headline-size);
+  line-height: var(--nedaa-line-height-headline);
+}
+
+.site-page__meta {
+  margin-block: 0 var(--nedaa-space-stack);
+  color: var(--nedaa-color-ink-muted-on-sky);
+  font-size: var(--nedaa-type-helper-size);
+  font-weight: var(--nedaa-type-helper-weight);
+  line-height: var(--nedaa-line-height-helper);
+}
+
+.site-page__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--nedaa-space-group);
+  margin-block-start: var(--nedaa-space-section);
+}
+
+.site-back {
+  margin-inline-start: calc(var(--nedaa-link-padding-inline) * -1);
+  margin-block-end: var(--nedaa-space-group);
+}
+
+.site-section {
+  margin-block-start: calc(var(--nedaa-space-section) * 2);
+}
+
+.site-section > h2,
+.nedaa-prose h2 {
+  margin-block: calc(var(--nedaa-space-section) * 2) var(--nedaa-space-stack);
+  font-size: var(--nedaa-type-heading-size);
+  font-weight: var(--nedaa-type-heading-weight);
+  line-height: var(--nedaa-line-height-heading);
+  text-wrap: balance;
+}
+
+.site-section > h2 {
+  margin-block-start: 0;
+}
+
+.site-section h3,
+.nedaa-prose h3 {
+  margin-block: var(--nedaa-space-section) var(--nedaa-space-inline);
+  font-size: var(--nedaa-type-headline-size);
+  font-weight: var(--nedaa-type-headline-weight);
+  line-height: var(--nedaa-line-height-headline);
+}
+
+.nedaa-prose h4 {
+  margin-block: var(--nedaa-space-section) var(--nedaa-space-inline);
+  font-size: var(--nedaa-type-body-size);
+  font-weight: var(--nedaa-type-label-weight);
+}
+
+.site-section p,
+.site-section li,
+.nedaa-prose p,
+.nedaa-prose li {
+  margin-block: 0 var(--nedaa-space-stack);
+}
+
+.site-section ul,
+.nedaa-prose ul,
+.nedaa-prose ol {
+  margin-block: 0 var(--nedaa-space-group);
+  padding-inline-start: var(--nedaa-space-section);
+}
+
+.site-section a:not(.nedaa-button, .nedaa-link) {
+  color: var(--nedaa-link-ink-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.site-section a:not(.nedaa-button, .nedaa-link):focus-visible {
+  outline: var(--nedaa-link-focus-width) solid var(--nedaa-link-focus-ring);
+  border-radius: var(--nedaa-radius-chip);
+}
+
+.site-rule,
+.nedaa-prose hr {
+  block-size: 1px;
+  margin-block: var(--nedaa-space-section);
+  border: 0;
+  background: var(--nedaa-color-hairline);
+}
+
+.nedaa-prose code {
+  padding-inline: var(--nedaa-space-tight);
+  border-radius: var(--nedaa-radius-chip);
+  background: var(--nedaa-color-surface);
+  font-size: 0.9em;
+  overflow-wrap: anywhere;
+}
+
+.nedaa-prose pre {
+  margin-block: 0 var(--nedaa-space-group);
+  padding: var(--nedaa-space-card-pad);
+  border-radius: var(--nedaa-radius-control);
+  background: var(--nedaa-color-surface) !important;
+  color: var(--nedaa-color-ink) !important;
+  overflow-x: auto;
+  direction: ltr;
+  text-align: left;
+}
+
+.nedaa-prose pre code {
+  padding: 0;
+  background: none;
+}
+
+.nedaa-prose pre span {
+  color: inherit !important;
+}
+
+.nedaa-prose blockquote {
+  margin-block: 0 var(--nedaa-space-group);
+  margin-inline: 0;
+  padding: var(--nedaa-space-card-pad);
+  border-radius: var(--nedaa-radius-control);
+  background: var(--nedaa-color-surface);
+}
+
+.nedaa-prose blockquote > :last-child {
+  margin-block-end: 0;
+}
+
+.nedaa-prose img {
+  max-inline-size: 100%;
+  block-size: auto;
+  border-radius: var(--nedaa-radius-control);
+}
+
+/* A wide table scrolls inside itself instead of pushing the page sideways. */
+.site-table,
+.nedaa-prose table {
+  display: block;
+  max-inline-size: 100%;
+  margin-block: 0 var(--nedaa-space-group);
+  border-collapse: collapse;
+  overflow-x: auto;
+}
+
+.site-table th,
+.site-table td,
+.nedaa-prose th,
+.nedaa-prose td {
+  padding: var(--nedaa-space-inset-row-block) var(--nedaa-space-inset-row-inline);
+  border-block-end: 1px solid var(--nedaa-color-hairline);
+  text-align: start;
+  vertical-align: top;
+}
+
+.site-table th,
+.nedaa-prose th {
+  font-weight: var(--nedaa-type-label-weight);
+}
+
+/* A list of pages or stores: a name, then a line about it. */
+.site-list {
+  margin-block: var(--nedaa-space-section) 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-list > li {
+  padding-block: var(--nedaa-space-group);
+  border-block-start: 1px solid var(--nedaa-color-hairline);
+}
+
+.site-list h2 {
+  margin: 0;
+  font-size: var(--nedaa-type-headline-size);
+  font-weight: var(--nedaa-type-headline-weight);
+  line-height: var(--nedaa-line-height-headline);
+}
+
+.site-list h2 a {
+  color: var(--nedaa-link-ink-accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+
+.site-list h2 a:focus-visible {
+  outline: var(--nedaa-link-focus-width) solid var(--nedaa-link-focus-ring);
+  border-radius: var(--nedaa-radius-chip);
+}
+
+.site-list p {
+  margin-block: var(--nedaa-space-tight) 0;
+  color: var(--nedaa-color-ink-muted-on-sky);
+}
+
+.site-list ul {
+  margin-block: var(--nedaa-space-stack);
+  padding-inline-start: var(--nedaa-space-section);
+}
+
+.site-list .nedaa-button {
+  margin-block-start: var(--nedaa-space-stack);
+}
+
+.site-email[data-state='hidden'] .site-email__local {
+  user-select: none;
+}
+
+/* The notice that a phone is being sent to its own store. */
+.site-redirect {
+  position: fixed;
+  inset-block-end: var(--nedaa-space-group);
+  inset-inline: var(--nedaa-page-gutter);
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--nedaa-space-stack);
+  max-inline-size: var(--nedaa-size-column);
+  margin-inline: auto;
+  padding: var(--nedaa-space-stack) var(--nedaa-space-card-pad);
+  border-radius: var(--nedaa-radius-card);
+  background: var(--nedaa-color-surface-raised);
+  box-shadow:
+    inset 0 0 0 1px var(--nedaa-color-hairline),
+    var(--nedaa-shadow-e2);
+  font-weight: var(--nedaa-type-label-weight);
+}
+
+.site-redirect[hidden] {
+  display: none;
+}
