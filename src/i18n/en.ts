@@ -155,8 +155,6 @@ export default {
     "No cloud sync, no server-side profile, no “Nedaa account” of any kind.",
   "pp.dont.4":
     "No third-party analytics that profile, segment, or fingerprint individuals.",
-  "pp.dont.5":
-    "No location data ever leaves your device. We don’t need it; we don’t want it.",
   "pp.perm.title":
     "Every permission, why we ask, and what happens if you say no.",
   "pp.perm.col.what": "Permission",
