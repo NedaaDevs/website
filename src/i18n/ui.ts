@@ -1,6 +1,7 @@
 import en from '@/i18n/en';
 import ar from '@/i18n/ar';
 import ms from '@/i18n/ms';
+import ur from '@/i18n/ur';
 
 export const defaultLang = 'en' as const;
 export const showDefaultLang = false;
@@ -18,12 +19,13 @@ export type UIKey = keyof typeof en;
  * Locale dicts beyond `en` may be partial — missing keys fall back to
  * English in `useTranslations`.
  */
-export const ui: Record<'en' | 'ar' | 'ms', Partial<Record<UIKey, string>>> & {
+export const ui: Record<'en' | 'ar' | 'ms' | 'ur', Partial<Record<UIKey, string>>> & {
   en: Record<UIKey, string>;
 } = {
   en,
   ar,
   ms,
+  ur,
 };
 
 export type UI = typeof ui;
