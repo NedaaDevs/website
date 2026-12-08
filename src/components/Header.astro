@@ -1,0 +1,73 @@
+---
+import { getLangFromUrl, useTranslations, useTranslatedPath, languages } from '@/i18n/utils';
+
+type Props = { home?: boolean };
+const { home = false } = Astro.props;
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const path = useTranslatedPath(lang);
+const other = lang === 'ar' ? 'en' : 'ar';
+const route = Astro.url.pathname.replace(/^\/ar(?=\/|$)/, '');
+const otherHref = useTranslatedPath(other)(route);
+const current = Astro.url.pathname;
+
+const links = home
+  ? []
+  : [
+      { href: path('/docs'), label: t('nav.docs'), wide: false },
+      { href: path('/download'), label: t('nav.download'), wide: true },
+    ];
+---
+
+<header class="nedaa-header nedaa-header--plain">
+  <a class="nedaa-header__brand" href={path('/')}>{t('site.brand')}</a>
+  <nav class="nedaa-header__nav" aria-label={t('nav.site')}>
+    {
+      links.map((l) => (
+        <a
+          class:list={['nedaa-link nedaa-link--quiet', l.wide && 'site-nav-wide']}
+          href={l.href}
+          aria-current={current.startsWith(l.href) ? 'page' : undefined}
+        >
+          {l.label}
+        </a>
+      ))
+    }
+    <a
+      class="nedaa-link nedaa-link--quiet"
+      href={otherHref}
+      lang={other}
+      dir={other === 'ar' ? 'rtl' : 'ltr'}
+      hreflang={other}
+      data-locale={other}
+    >
+      {languages[other]}
+    </a>
+    <button
+      class="nedaa-button nedaa-button--outline nedaa-button--icon"
+      type="button"
+      aria-label={t('theme.night')}
+      aria-pressed="false"
+      data-theme-toggle
+    >
+      <svg data-icon="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"></circle>
+        <path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"></path>
+      </svg>
+      <svg data-icon="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M20 14.2A8 8 0 0 1 9.8 4 8 8 0 1 0 20 14.2Z"></path>
+      </svg>
+    </button>
+  </nav>
+</header>
+
+<script>
+  import '@/scripts/theme';
+
+  // An explicit choice of language stops the home page from redirecting by browser language.
+  document.querySelector<HTMLAnchorElement>('[data-locale]')?.addEventListener('click', (e) => {
+    const next = (e.currentTarget as HTMLAnchorElement).dataset.locale;
+    document.cookie = `nedaa_locale=${next}; path=/; max-age=31536000; samesite=lax`;
+  });
+</script>

@@ -1,10 +1,14 @@
 ---
-import '@/styles/global.css';
-import { Font } from 'astro:assets';
-import { type Locale, dirFor, useTranslations } from '@/i18n/utils';
+import '@/styles/site.css';
+import { type Locale, dirFor, useTranslations, useTranslatedPath } from '@/i18n/utils';
 import { ogPathFor } from '@/lib/og-manifest';
-import ScrollWidgets from '@/components/ScrollWidgets.astro';
 import Analytics from '@/components/Analytics.astro';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import latin400 from '@/assets/fonts/plex-sans-400.woff2?url';
+import latin700 from '@/assets/fonts/plex-sans-700.woff2?url';
+import arabic400 from '@/assets/fonts/plex-sans-arabic-400.woff2?url';
+import arabic700 from '@/assets/fonts/plex-sans-arabic-700.woff2?url';
 
 type Props = {
   title: string;
@@ -12,45 +16,49 @@ type Props = {
   locale?: Locale;
   jsonLd?: unknown;
   ogSlug?: string;
+  /** The home page: the header carries the name and the two switches only. */
+  home?: boolean;
+  /** Pages that exist in one language only, or not at all (the 404 page). */
+  noindex?: boolean;
 };
 
-const {
-  title,
-  description,
-  locale = 'en',
-  jsonLd,
-  ogSlug,
-} = Astro.props;
+const { title, description, locale = 'en', jsonLd, ogSlug, home = false, noindex = false } = Astro.props;
 const dir = dirFor(locale);
 const tLang = locale === 'ar' ? 'ar' : 'en';
 const t = useTranslations(tLang);
 const resolvedDescription = description ?? t('site.description');
 
 const pathname = Astro.url.pathname.replace(/\/$/, '');
+const route = pathname.replace(/^\/ar(?=\/|$)/, '');
 const ogPath = ogSlug ? `/og/${ogSlug}.png` : ogPathFor(pathname, locale);
-const canonical = new URL(pathname || '/', Astro.site).toString();
+const abs = (p: string) => new URL(p, Astro.site).toString();
+const canonical = abs(`${pathname}/`);
+const alternates = [
+  { hreflang: 'en', href: abs(useTranslatedPath('en')(route)) },
+  { hreflang: 'ar', href: abs(useTranslatedPath('ar')(route)) },
+  { hreflang: 'x-default', href: abs(useTranslatedPath('en')(route)) },
+];
 const mdHref = `${pathname}/index.md`;
-const ogImage = new URL(ogPath, Astro.site).toString();
+const ogImage = abs(ogPath);
+const preloads = dir === 'rtl' ? [arabic700, arabic400] : [latin700, latin400];
 ---
 
 <!doctype html>
-<html lang={locale} dir={dir} data-theme="light">
+<html lang={locale} dir={dir} data-theme="light" data-sky="wide">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     {/* Synchronous on purpose: module scripts are deferred, so this always
-        populates window.__NEDAA__ before any island hydrates. */}
+        populates window.__NEDAA__ before any page script runs. */}
     <script is:inline src="/runtime-config.js"></script>
-    {/* Set theme before paint: saved choice, else system preference. */}
+    {/* Before paint: the saved theme, else the system's; and whether motion is allowed. */}
     <script is:inline>
       try {
+        const d = document.documentElement;
         const s = localStorage.getItem('nedaa.theme');
-        document.documentElement.dataset.theme =
-          s === 'dark' || s === 'light'
-            ? s
-            : matchMedia('(prefers-color-scheme: dark)').matches
-              ? 'dark'
-              : 'light';
+        d.dataset.theme =
+          s === 'dark' || s === 'light' ? s : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) d.dataset.motion = '';
       } catch (e) {}
     </script>
     {/* navigator.languages can differ from Accept-Language; nudge home → /ar/. */}
@@ -66,12 +74,23 @@ const ogImage = new URL(ogPath, Astro.site).toString();
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
     <meta name="description" content={resolvedDescription} />
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <meta name="theme-color" content="#1c5d85" />
-    <link rel="canonical" href={canonical} />
-    <link rel="alternate" type="text/markdown" href={mdHref} />
+    {/* The two themes' ground colours, as the tokens define them. */}
+    <meta name="theme-color" content="#D8EBF6" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#000103" media="(prefers-color-scheme: dark)" />
+    {preloads.map((href) => <link rel="preload" as="font" type="font/woff2" href={href} crossorigin />)}
+    {
+      !noindex && (
+        <Fragment>
+          <link rel="canonical" href={canonical} />
+          {alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
+          <link rel="alternate" type="text/markdown" href={mdHref} />
+        </Fragment>
+      )
+    }
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Nedaa" />
     <meta property="og:locale" content={locale === 'ar' ? 'ar_SA' : 'en_US'} />
@@ -85,29 +104,14 @@ const ogImage = new URL(ogPath, Astro.site).toString();
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={resolvedDescription} />
     <meta name="twitter:image" content={ogImage} />
-    {locale === 'ar' || locale === 'ur' ? (
-      <Fragment>
-        <Font cssVariable="--f-arabic" preload />
-        <Font cssVariable="--f-sans" />
-      </Fragment>
-    ) : (
-      <Fragment>
-        <Font cssVariable="--f-sans" preload />
-        <Font cssVariable="--f-arabic" />
-      </Fragment>
-    )}
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
     <Analytics />
   </head>
-  <body>
-    <ScrollWidgets />
+  <body class="nedaa-ground">
+    <a class="nedaa-skip nedaa-button" href="#main">{t('nav.skip')}</a>
+    <slot name="sky" />
+    <Header home={home} />
     <slot />
-    <script>
-      import { autoRise } from '@/lib/motion';
-
-      const run = () => autoRise();
-      if (document.readyState !== 'loading') run();
-      else document.addEventListener('DOMContentLoaded', run);
-    </script>
+    <Footer />
   </body>
 </html>
