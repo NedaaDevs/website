@@ -1,5 +1,5 @@
 ---
-import { getLangFromUrl, useTranslations, useTranslatedPath, languages } from '@/i18n/utils';
+import { getLangFromUrl, useTranslations, useTranslatedPath, languages, dirFor, stripLocale } from '@/i18n/utils';
 
 type Props = { home?: boolean };
 const { home = false } = Astro.props;
@@ -7,9 +7,10 @@ const { home = false } = Astro.props;
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const path = useTranslatedPath(lang);
-const other = lang === 'ar' ? 'en' : 'ar';
+// Every other language is listed in the footer; this one link is the short way.
+const other = lang === 'en' ? 'ar' : 'en';
 // The 404 page has one URL, so its language link goes home.
-const bare = Astro.url.pathname.replace(/^\/ar(?=\/|$)/, '');
+const bare = stripLocale(Astro.url.pathname);
 const route = bare.startsWith('/404') ? '/' : bare;
 const otherHref = useTranslatedPath(other)(route);
 const current = Astro.url.pathname;
@@ -40,7 +41,7 @@ const links = home
       class="nedaa-link nedaa-link--quiet"
       href={otherHref}
       lang={other}
-      dir={other === 'ar' ? 'rtl' : 'ltr'}
+      dir={dirFor(other)}
       hreflang={other}
       data-locale={other}
     >
@@ -68,8 +69,9 @@ const links = home
   import '@/scripts/theme';
 
   // An explicit choice of language stops the home page from redirecting by browser language.
-  document.querySelector<HTMLAnchorElement>('[data-locale]')?.addEventListener('click', (e) => {
-    const next = (e.currentTarget as HTMLAnchorElement).dataset.locale;
-    document.cookie = `nedaa_locale=${next}; path=/; max-age=31536000; samesite=lax`;
-  });
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-locale]')) {
+    link.addEventListener('click', () => {
+      document.cookie = `nedaa_locale=${link.dataset.locale}; path=/; max-age=31536000; samesite=lax`;
+    });
+  }
 </script>
