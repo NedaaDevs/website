@@ -14,11 +14,14 @@ export const useTranslations =
   (key: UIKey): string =>
     ui[lang][key] ?? ui[defaultLang][key];
 
+/** Internal links end in a slash, as the built routes and canonicals do. */
 export const useTranslatedPath =
   (lang: Locale) =>
   (path: string, l: Locale = lang): string => {
-    const clean = path.replace(/^\/+/, '');
-    return !showDefaultLang && l === defaultLang ? `/${clean}` : `/${l}/${clean}`;
+    const [route, hash = ''] = path.split('#');
+    const clean = route.replace(/^\/+|\/+$/g, '');
+    const base = !showDefaultLang && l === defaultLang ? '' : `/${l}`;
+    return `${base}/${clean ? `${clean}/` : ''}${hash ? `#${hash}` : ''}`;
   };
 
 export const dirFor = (lang: Locale): 'rtl' | 'ltr' => (isRTL(lang) ? 'rtl' : 'ltr');
