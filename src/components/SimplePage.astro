@@ -17,5 +17,6 @@ const path = useTranslatedPath(lang);
       <slot />
       <a class="nedaa-link" href={path('/')}>{t('stub.back')}</a>
     </div>
+    <slot name="after" />
   </main>
 </Layout>

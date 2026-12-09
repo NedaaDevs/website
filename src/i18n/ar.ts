@@ -186,4 +186,14 @@ export default {
   "stub.support.body":
     "لأيّ سؤال عن حساب المواقيت أو المنبّهات أو الترجمات أو غيرها، راسلنا، أو أبلِغ عن مشكلة على GitHub.",
   "stub.back": "العودة للرئيسية",
+  "langs.title": "ساعد في ترجمة نِداء",
+  "langs.body": "نِداء يترجمه متطوعون على منصة Crowdin. اختر لغة وترجم ما بقي منها.",
+  "langs.original": "اللغة الأصلية",
+  "langs.originalNote": "نكتب التطبيق بالإنجليزية.",
+  "langs.translated": "مترجَم",
+  "langs.notStarted": "لم تبدأ ترجمتها بعد. كن أول من يترجمها.",
+  "langs.done": "اكتملت ترجمتها.",
+  "langs.missing": "لغتك ليست هنا؟",
+  "langs.ask": "اطلب إضافتها",
+  "langs.counted": "آخر تحديث للأرقام:",
 } as const;

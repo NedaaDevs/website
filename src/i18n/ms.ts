@@ -196,4 +196,14 @@ export default {
   "stub.support.body":
     "Untuk soalan tentang pengiraan waktu solat, penggera, terjemahan atau apa-apa sahaja, hubungi kami melalui e-mel atau buka isu di GitHub.",
   "stub.back": "Kembali ke laman utama",
+  "langs.title": "Bantu terjemah Nedaa",
+  "langs.body": "Sukarelawan menterjemah Nedaa di Crowdin. Pilih satu bahasa dan terjemah bahagian yang belum siap.",
+  "langs.original": "Asal",
+  "langs.originalNote": "Kami menulis aplikasi ini dalam bahasa Inggeris.",
+  "langs.translated": "diterjemah",
+  "langs.notStarted": "Belum bermula. Jadilah yang pertama menterjemahnya.",
+  "langs.done": "Tiada lagi yang perlu diterjemah.",
+  "langs.missing": "Bahasa anda tiada di sini?",
+  "langs.ask": "Minta kami tambah",
+  "langs.counted": "Dikira pada",
 } as const;

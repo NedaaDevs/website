@@ -1,0 +1,211 @@
+---
+import DocDate from '@/components/DocDate.astro';
+import progress from '@/data/crowdin-progress.json';
+import { getLangFromUrl, languages, useTranslations } from '@/i18n/utils';
+import { wordsLeft } from '@/i18n/wordsLeft';
+import type { LanguageProgress } from '@/lib/api/crowdin';
+import { CROWDIN_URL } from '@/lib/links';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
+const { fetchedAt, languages: rows } = progress as {
+  fetchedAt: string | null;
+  languages: LanguageProgress[];
+};
+
+const inPageLanguage = new Intl.DisplayNames([lang], { type: 'language' });
+const base = (id: string) => id.split('-')[0]!;
+
+/** The language's own name for itself, as the site already writes it where it has one. */
+const ownName = (id: string, fallback: string) =>
+  (languages as Record<string, string>)[base(id)] ??
+  new Intl.DisplayNames([base(id)], { type: 'language' }).of(base(id)) ??
+  fallback;
+
+/** Its name in the page's language, when that tells the reader something more. */
+const alsoName = (id: string, own: string) => {
+  const name = base(id) === lang ? undefined : inPageLanguage.of(base(id));
+  return name && name.toLowerCase() !== own.toLowerCase() ? name : undefined;
+};
+
+const note = (l: LanguageProgress) =>
+  l.share === 0 ? t('langs.notStarted') : l.wordsLeft === 0 ? t('langs.done') : wordsLeft(lang, l.wordsLeft);
+---
+
+<section class="site-section" aria-labelledby="translate">
+  <h2 id="translate">{t('langs.title')}</h2>
+  <p>{t('langs.body')}</p>
+  {
+    rows.length === 0 ? (
+      <p>
+        <a class="nedaa-button nedaa-button--outline" href={CROWDIN_URL} rel="noopener noreferrer">
+          {t('footer.translate')}
+        </a>
+      </p>
+    ) : (
+      <>
+        <ul class="site-list site-langs">
+          <li>
+            <h3>
+              <span lang="en" dir="ltr">{languages.en}</span>
+              {alsoName('en', languages.en) && <span class="site-langs__also">{alsoName('en', languages.en)}</span>}
+            </h3>
+            <p class="site-langs__share"><small>{t('langs.original')}</small></p>
+            <p class="site-langs__note">{t('langs.originalNote')}</p>
+            <div class="site-langs__line" aria-hidden="true"><span style="--share:100;--i:0" /></div>
+          </li>
+          {rows.map((l, i) => {
+            const own = ownName(l.id, l.name);
+            const also = alsoName(l.id, own);
+            return (
+              <li>
+                <h3>
+                  <a href={`${CROWDIN_URL}/${l.id}`} rel="noopener noreferrer" lang={base(l.id)} dir={l.dir}>{own}</a>
+                  {also && <span class="site-langs__also">{also}</span>}
+                </h3>
+                <p class="site-langs__share">
+                  <span dir="ltr">{l.share}%</span> <small>{t('langs.translated')}</small>
+                </p>
+                <p class="site-langs__note">{note(l)}</p>
+                <div class="site-langs__line" aria-hidden="true"><span style={`--share:${l.share};--i:${i + 1}`} /></div>
+              </li>
+            );
+          })}
+          <li class="site-langs__ask">
+            <h3>{t('langs.missing')}</h3>
+            <p class="site-langs__note">
+              <a href={`${CROWDIN_URL}/discussions`} rel="noopener noreferrer">{t('langs.ask')}</a>
+            </p>
+          </li>
+        </ul>
+        {/* Arms the lines before first paint, and only when motion is allowed; without it they stay drawn. */}
+        <script is:inline>
+          (() => {
+            const list = document.querySelector('.site-langs');
+            if (!list || !('motion' in document.documentElement.dataset) || !('IntersectionObserver' in window)) return;
+            list.setAttribute('data-armed', '');
+            new IntersectionObserver(
+              (entries, observer) => {
+                if (!entries.some((e) => e.isIntersecting)) return;
+                list.setAttribute('data-drawn', '');
+                observer.disconnect();
+              },
+              { threshold: 0.5 },
+            ).observe(list.firstElementChild);
+          })();
+        </script>
+        {fetchedAt && (
+          <p class="site-page__meta site-langs__counted">
+            {t('langs.counted')} <DocDate date={new Date(fetchedAt)} lang={lang} />
+          </p>
+        )}
+      </>
+    )
+  }
+</section>
+
+<style is:global>
+  /* The languages the app is translated into. The line under each row is drawn
+     as far as that language's translation goes. */
+  .site-section .site-langs {
+    margin-block-start: var(--nedaa-space-group);
+    padding-inline-start: 0;
+  }
+
+  .site-langs > li {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: var(--nedaa-space-tight) var(--nedaa-space-group);
+    align-items: baseline;
+    padding-block: var(--nedaa-space-group) 0;
+    border-block-start: 0;
+  }
+
+  .site-langs h3 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: var(--nedaa-space-inline);
+    margin: 0;
+  }
+
+  .site-langs a {
+    color: var(--nedaa-link-ink-accent);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+  }
+
+  .site-langs a:focus-visible {
+    outline: var(--nedaa-link-focus-width) solid var(--nedaa-link-focus-ring);
+    border-radius: var(--nedaa-radius-chip);
+  }
+
+  .site-langs__also,
+  .site-langs__share small {
+    color: var(--nedaa-color-ink-muted-on-sky);
+    font-size: var(--nedaa-type-helper-size);
+    font-weight: var(--nedaa-type-helper-weight);
+  }
+
+  .site-langs .site-langs__share {
+    margin: 0;
+    color: var(--nedaa-color-ink);
+    font-size: var(--nedaa-type-headline-size);
+    font-weight: var(--nedaa-type-headline-weight);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--nedaa-line-height-headline);
+    text-align: end;
+    white-space: nowrap;
+  }
+
+  .site-langs .site-langs__note {
+    grid-column: 1 / -1;
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .site-langs__line {
+    grid-column: 1 / -1;
+    block-size: 2px;
+    margin-block-start: var(--nedaa-space-inline);
+    overflow: hidden;
+    border-radius: var(--nedaa-radius-chip);
+    background: var(--nedaa-color-track);
+  }
+
+  .site-langs__line span {
+    display: block;
+    inline-size: calc(var(--share) * 1%);
+    block-size: 100%;
+    background: var(--nedaa-color-accent);
+    transform-origin: left center;
+  }
+
+  [dir="rtl"] .site-langs__line span {
+    transform-origin: right center;
+  }
+
+  .site-langs[data-armed] .site-langs__line span {
+    transform: scaleX(0);
+  }
+
+  .site-langs[data-armed][data-drawn] .site-langs__line span {
+    transform: none;
+    transition: transform var(--nedaa-motion-sky) var(--nedaa-motion-ease-sheet);
+    transition-delay: calc(var(--i, 0) * var(--nedaa-motion-press));
+  }
+
+  .site-langs > .site-langs__ask {
+    display: block;
+  }
+
+  .site-langs__ask .site-langs__note {
+    margin-block-start: var(--nedaa-space-tight);
+  }
+
+  .site-langs__counted {
+    margin-block: var(--nedaa-space-group) 0;
+  }
+</style>
