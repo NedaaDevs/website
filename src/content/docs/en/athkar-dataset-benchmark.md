@@ -60,16 +60,11 @@ Counting matters more than measuring once. The protocol:
 
 ## Results table
 
-Numbers in *italics* are reproducible from Nedaa's open codebase. Other rows are pending community contribution; if you've manually counted an app, contribute the row.
+Numbers in *italics* are reproducible from Nedaa's open codebase. Nedaa is the only row today. If you have counted another app, contribute its row.
 
 | App | Version | Categories (of 132) | Supplications (of 267) | Coverage % | Audio | Source disclosed | Bundled offline | Custom add |
 |---|---|---|---|---|---|---|---|---|
-| **Nedaa** | *2.9.1* | *132* | *267* | *100%* | *Yes, one reciter today, more being added* | *Yes — Hisn al-Muslim, named in app + on website* | *Yes* | *Yes* |
-| Muslim Pro | — | pending | pending | pending | pending | pending | pending | pending |
-| Athan Pro | — | pending | pending | pending | pending | pending | pending | pending |
-| iPray | — | pending | pending | pending | pending | pending | pending | pending |
-| Athkar al-Muslim (standalone) | — | pending | pending | pending | pending | pending | pending | pending |
-| Quran.com app | — | pending | pending | pending | pending | pending | pending | pending |
+| **Nedaa** | *2.10.14* | *132* | *267* | *100%* | *Yes, one reciter today, more being added* | *Yes — Hisn al-Muslim, named in app + on website* | *Yes* | *Yes* |
 | *Your contribution here* | | | | | | | | |
 
 ## How Nedaa's numbers were computed
@@ -92,7 +87,7 @@ To stay honest about scope:
 - **Quality of recitation audio** is not measured. Reciter quality is subjective and depends on the listener's preference.
 - **UI quality** of the athkar screen is not measured.
 - **Authenticity grading** of individual supplications is not measured. Hisn al-Muslim itself is the reference; we measure coverage against it, not against the underlying hadith authenticity grading (which is its own scholarly question).
-- **Beyond Hisn al-Muslim coverage** is not measured. Apps that include supplications outside Hisn al-Muslim (a minority) may have higher absolute counts but the same Hisn al-Muslim coverage percentage; we score the latter.
+- **Beyond Hisn al-Muslim coverage** is not measured. Apps that include supplications outside Hisn al-Muslim may have higher absolute counts but the same Hisn al-Muslim coverage percentage; we score the latter.
 
 ## Why "100%" is not the only thing that matters
 

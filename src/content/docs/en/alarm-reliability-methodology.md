@@ -14,7 +14,7 @@ hreflang:
 
 # How to actually measure whether a Fajr alarm wakes you
 
-Most prayer-time apps advertise "Fajr alarm." Most of those alarms are **notifications dressed up as alarms**, and they fail to wake you roughly as often as they succeed, especially when the phone is on silent overnight or in Do Not Disturb. This piece documents:
+Most prayer-time apps advertise "Fajr alarm." Many of those alarms are **notifications dressed up as alarms**, and a notification makes no sound when the phone is on silent overnight or in Do Not Disturb. This piece documents:
 
 1. The technical differences between an actual alarm and the various weaker mechanisms that get marketed as alarms.
 2. A reproducible measurement protocol for evaluating real-world wake reliability.
@@ -52,7 +52,7 @@ Implementations:
 
 - **iOS 26+** — **Apple AlarmKit**, the system framework Apple introduced at WWDC 2025 specifically to give third-party apps real alarm capabilities. This is the only first-party path on iOS to a real alarm. Apps add `NSAlarmKitUsageDescription` to Info.plist, then call `AlarmManager.requestAuthorization()`; the user grants permission once (states: `notDetermined | authorized | denied`). Focus modes need a per-app allow toggle to avoid filtering the alarm.
 - **iOS earlier than 26** — no real alarm API exists for third-party apps. Apps that ship a "Fajr alarm" feature on those versions are using critical notifications or background audio under the hood. Both are weaker than a real alarm.
-- **Android (any version)** — `AlarmManager.setExactAndAllowWhileIdle()` for the trigger, plus a **foreground service** when the alarm fires that can present a full-screen activity, route audio to the alarm stream, and re-register on `BOOT_COMPLETED` so reboots don't kill the alarm. Permission-gated since Android 12 (`SCHEDULE_EXACT_ALARM`); since **Android 14** that permission is **denied by default**, so apps either ask the user to grant it in Settings or — for legitimate alarm-clock-category apps — declare `USE_EXACT_ALARM`, which Google auto-grants. Nedaa declares both: `USE_EXACT_ALARM` for the modern path, `SCHEDULE_EXACT_ALARM` as a fallback. OEM aggressive-battery-killers (MIUI, OneUI, EMUI) can still interfere; the foreground service mitigates this on most devices.
+- **Android (any version)** — `AlarmManager.setAlarmClock()` for the trigger, the same call a clock app makes, plus a **foreground service** when the alarm fires that can take over the screen, route audio to the alarm stream, and re-register on `BOOT_COMPLETED` so reboots don't kill the alarm. Permission-gated since Android 12 (`SCHEDULE_EXACT_ALARM`); since **Android 14** that permission is **denied by default**, so apps either ask the user to grant it in Settings or — for legitimate alarm-clock-category apps — declare `USE_EXACT_ALARM`, which Google auto-grants. Nedaa declares both: `USE_EXACT_ALARM` for the modern path, `SCHEDULE_EXACT_ALARM` as a fallback. OEM aggressive-battery-killers (MIUI, OneUI, EMUI) can still interfere; the foreground service mitigates this on most devices.
 
 **Real OS-level alarms are the only mechanism reliable enough to recommend for Fajr.** Everything else is a probabilistic notification.
 
@@ -62,7 +62,7 @@ Three reasons:
 
 1. **AlarmKit is new.** Apple shipped it in iOS 26. Apps that haven't been updated since 2025 are still on critical-notifications-or-worse.
 2. **Critical Alerts requires Apple's approval**, which Apple grants to few apps. Apps that want to bypass DND without using AlarmKit need this entitlement.
-3. **The Android implementation is non-trivial.** A real Android alarm requires `AlarmManager` scheduling, a foreground service with the right service type, an audio manager that bypasses media-volume settings, a full-screen activity requesting `USE_FULL_SCREEN_INTENT`, an overlay service for fallback, a `BOOT_COMPLETED` receiver, and handling for at least Samsung/Xiaomi/Huawei/OnePlus battery-saver behaviour. Nedaa's `modules/expo-alarm/android/` is roughly 3,800 lines of Kotlin/Java plus substantial QA across OEMs.
+3. **The Android implementation is non-trivial.** A real Android alarm requires `AlarmManager` scheduling, a foreground service with the right service type, an audio manager that bypasses media-volume settings, a full-screen intent that needs `USE_FULL_SCREEN_INTENT`, an overlay window for the alarm screen, a `BOOT_COMPLETED` receiver, and handling for at least Samsung/Xiaomi/Huawei/OnePlus battery-saver behaviour. Nedaa's `modules/expo-alarm/android/` is roughly 9,800 lines of Kotlin, tests excluded, plus QA across OEMs.
 
 Most teams ship the notification path because it's days of work, not months, and it's adequate for daytime prayers. For Fajr specifically, "adequate" isn't.
 
@@ -103,7 +103,7 @@ After 30 days:
 - **Reboot survival** = (days fired after reboot / days rebooted). Tests `BOOT_COMPLETED` re-registration.
 - **Volume ceiling** = % of days the alarm rang at full volume regardless of media-volume setting.
 
-A real alarm should score >95% wake rate, <5 second drift, >95% force-kill survival, and 100% volume-ceiling (always full volume). A notification-based "alarm" typically scores 60-85% wake rate with high variance.
+A real alarm should score >95% wake rate, <5 second drift, >95% force-kill survival, and 100% volume-ceiling (always full volume). We expect a notification-based "alarm" to score lower and to vary more from night to night. Nobody has run this protocol yet, so we have no number to give.
 
 ## Nedaa's implementation as the reference case
 
@@ -111,23 +111,23 @@ Nedaa is open source. The alarm code is at `modules/expo-alarm/` in the public r
 
 ### iOS
 
-- **iOS 26+** uses Apple AlarmKit via `AlarmKit.AlarmManager`. Authorization via `AlarmManager.requestAuthorization()` with `NSAlarmKitUsageDescription` declared in Info.plist. Scheduled alarms persist through app termination and device sleep; they fire whether or not the app process is running.
-- **Pre-iOS-26** the alarm feature is gated off. Prayer notifications (a separate, weaker mechanism) remain available, but Nedaa does not present them as an alarm.
+- **iOS 26.1 and later** uses Apple AlarmKit via `AlarmKit.AlarmManager`. Authorization via `AlarmManager.requestAuthorization()` with `NSAlarmKitUsageDescription` declared in Info.plist. Scheduled alarms persist through app termination and device sleep; they fire whether or not the app process is running.
+- **Before iOS 26.1** the alarm feature is gated off. Prayer notifications (a separate, weaker mechanism) remain available, but Nedaa does not present them as an alarm.
 - The native module is at `modules/expo-alarm/ios/`.
 
 ### Android
 
-- Scheduling: `AlarmManager.setExactAndAllowWhileIdle()` with both `USE_EXACT_ALARM` and `SCHEDULE_EXACT_ALARM` declared in `AndroidManifest.xml`. On Android 14+, `USE_EXACT_ALARM` is auto-granted for alarm-category apps; `SCHEDULE_EXACT_ALARM` is the fallback (default-deny since Android 14, requires user grant in Settings if it's the active path).
-- Trigger handler: `AlarmReceiver` (BroadcastReceiver) → `AlarmService` (foreground service with `mediaPlayback` service type) → full-screen `AlarmActivity` over the lock screen.
+- Scheduling: `AlarmManager.setAlarmClock()` in `AlarmScheduler`, with both `USE_EXACT_ALARM` and `SCHEDULE_EXACT_ALARM` declared in the app's `AndroidManifest.xml`. On Android 14+, `USE_EXACT_ALARM` is auto-granted for alarm-category apps; `SCHEDULE_EXACT_ALARM` is the fallback (default-deny since Android 14, requires user grant in Settings if it's the active path).
+- Trigger handler: `AlarmReceiver` (BroadcastReceiver) → `AlarmService` (foreground service with `mediaPlayback` service type), which posts a notification with a full-screen intent.
 - Audio: `AlarmAudioManager` routes to `STREAM_ALARM`, bypassing media-volume settings.
-- Persistence: `BOOT_COMPLETED` receiver re-registers all scheduled alarms after device reboot.
-- Overlay fallback: `AlarmOverlayService` for cases where the lock-screen activity can't take focus (some OEM ROMs).
+- Persistence: `BootReceiver` listens for `BOOT_COMPLETED` and re-registers all scheduled alarms after device reboot.
+- Alarm screen: with the overlay permission, `AlarmOverlayService` draws the wake-up challenge as an overlay window. The lock screen hides overlays, so the full-screen intent opens `AlarmUnlockActivity`, which wakes the screen and asks you to unlock. Without the permission, the app's own alarm screen is the challenge.
 - The native module is at `modules/expo-alarm/android/src/main/java/expo/modules/alarm/`.
 
 ### Both platforms
 
-- Wake-up challenges (`"tap"` and `"math"`, in `modules/expo-alarm/src/index.ts`) require active cognitive dismissal, mitigating the "swipe to dismiss and fall back asleep" failure mode.
-- Alarm types are explicitly modelled (`"fajr" | "jummah"`) so each can have its own sound, challenge, and snooze configuration.
+- Wake-up challenges (`"tap"`, `"math"` and `"dhikr"`, in `modules/expo-alarm/src/index.ts`) require active cognitive dismissal, mitigating the "swipe to dismiss and fall back asleep" failure mode.
+- Alarm types are explicitly modelled (`"fajr" | "jummah" | "custom"`) so each can have its own sound, challenge, and snooze configuration.
 - The source is open. Anyone evaluating this benchmark methodology can audit Nedaa's claims.
 
 ## What the benchmark is _not_ claiming
