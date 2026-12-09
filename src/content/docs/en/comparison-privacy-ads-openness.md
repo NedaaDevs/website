@@ -86,7 +86,7 @@ In the Quran reader: text from the **Tanzil Project** under CC-BY 3.0 with attri
 | **Data collection**     | No account, no cloud profile, low-accuracy location, no tracking SDKs | All four ✓                               |
 | **Advertising**         | No ads in worship surfaces; no ad-removal upsell                      | No ads anywhere ✓                        |
 | **Pricing model**       | Free without ad-supported tradeoff; no creeping paywall               | Free, no paywall, no premium tier ever ✓ |
-| **Source transparency** | Named data sources, licence-compliant attribution, open source        | All four ✓                               |
+| **Source transparency** | Named data sources, licence-compliant attribution, open source        | All three ✓                              |
 
 ## Why this category matters more than feature checklists
 
