@@ -32,5 +32,9 @@ export const gregorianShort = (lang: Locale, when: Date = new Date()): string =>
   return fmt.format(when);
 };
 
+/** A whole number with the language's grouping, in Western digits. */
+export const count = (lang: Locale, n: number): string =>
+  new Intl.NumberFormat(`${bcp47(lang)}-u-nu-latn`).format(n);
+
 /** The `datetime` attribute value for a calendar day. */
 export const isoDay = (when: Date): string => when.toISOString().slice(0, 10);
