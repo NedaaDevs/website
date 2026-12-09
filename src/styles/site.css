@@ -442,10 +442,6 @@ html {
   scroll-margin-block-start: var(--nedaa-space-section);
 }
 
-.site-read .site-page__lead {
-  margin-block: var(--nedaa-space-group) 0;
-}
-
 .site-read .nedaa-prose table {
   font-size: var(--nedaa-type-label-size);
   line-height: var(--nedaa-line-height-body);

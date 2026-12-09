@@ -23,7 +23,6 @@ const hasContents = sections.length > 2;
       <article class="nedaa-prose">
         {entry.data.last_updated && <p class="site-page__meta">{gregorianShort(lang, entry.data.last_updated)}</p>}
         <h1 class="site-page__title">{entry.data.title}</h1>
-        {entry.data.description && <p class="site-page__lead">{entry.data.description}</p>}
         {
           hasContents && (
             <details class="site-contents site-contents--inline">
