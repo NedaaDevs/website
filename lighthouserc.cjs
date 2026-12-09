@@ -8,6 +8,8 @@ module.exports = {
         'http://localhost/privacy/index.html',
         'http://localhost/download/index.html',
         'http://localhost/ar/index.html',
+        'http://localhost/docs/prayer-times/index.html',
+        'http://localhost/ar/docs/prayer-times/index.html',
       ],
       numberOfRuns: 3,
       settings: {
