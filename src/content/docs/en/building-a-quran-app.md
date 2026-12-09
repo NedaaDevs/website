@@ -2,7 +2,7 @@
 title: Building a Quran app? Start with images, not fonts
 locale: en
 published: true
-last_updated: 2026-08-25
+last_updated: 2026-12-09
 description: Most serious Quran apps render the mushaf page as an image rather than as text, and nobody tells you that before you start. What we got wrong on the first attempt, the three pieces a mushaf reader is made of, and the open-source tool that renders the pages.
 canonical: https://nedaa.app/docs/building-a-quran-app
 hreflang:
@@ -123,12 +123,21 @@ The hard one is the first read. Our progress screen holds the reader until the e
 
 Text mode is what stands in the gap. It needs no edition, so someone who does not want to wait, or who wants larger type than a printed page can give, has something to read from immediately.
 
+## There is a second way now
+
+This article argues for images. There is now a second way to put the printed page on a screen. Quran.ws publishes [Quran Engine](https://quran.ws/blocks/quran-engine), which draws each mushaf page as vectors. The page looks as it does in print and stays sharp at any size, and the app knows which word and which letter is under a finger. The whole mushaf is one 26 MB bundle, and there are packages for the web, iOS, Android, Flutter and React Native.
+
+From version 3, Nedaa's own reader uses it. So this article gives advice we no longer follow ourselves. We are leaving it up, because the reasoning holds for anyone who chooses images.
+
+Images are still a sound choice. Any platform can show a picture, the tools above exist today, and you control every step from the printed page to the screen. The engine is newer, and with it you depend on one project's code and page data. Weigh the two against what your reader has to do, then choose.
+
 ## Start here
 
+- [Quran Engine](https://quran.ws/blocks/quran-engine) — draw the pages as vectors instead.
 - [quran-image-generator](https://github.com/NedaaDevs/quran-image-generator) — render the pages.
 - [Why Quran apps look the way they do](/docs/islamic-typography) — the long version of the typography argument.
 - [github.com/NedaaDevs/nedaa](https://github.com/NedaaDevs/nedaa) — our reader, open source, if you want to read how any of the above is wired up.
 
 ---
 
-*Last updated: 2026-08-25*
+*Last updated: 2026-12-09*

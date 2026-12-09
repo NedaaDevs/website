@@ -2,7 +2,7 @@
 title: Why digital Quran apps look the way they do — a guide to Islamic typography on small screens
 locale: en
 published: true
-last_updated: 2026-08-25
+last_updated: 2026-12-09
 description: Why Quran apps use page images instead of rendered text, the Uthmani/Imlaei script question, Arabic line-breaking on mobile, and the typography decisions hiding inside every Islamic app. Written from inside Nedaa's open-source codebase.
 canonical: https://nedaa.app/docs/islamic-typography
 hreflang:
@@ -19,6 +19,8 @@ A guide to Islamic typography on small screens, written by the team building Ned
 If you've ever opened two Quran apps side by side and noticed they show the same verse differently, you have seen it: different diacritic placement, different line breaks, different page numbers, sometimes a different *spelling*. You have bumped into a thicket of typographic and editorial decisions that most apps make without telling you. This piece pulls those decisions into the open.
 
 It's written from a practitioner's seat: we ship a Quran reader inside Nedaa, the source code is public, and we made some of the decisions below ourselves and inherited the rest from upstream. Where Nedaa picked a side, we'll say so.
+
+> **From version 3, Nedaa's reader uses [Quran Engine](https://quran.ws/docs/reference/quran-engine).** The engine draws each mushaf page as vectors, so the page looks as it does in print and the app knows every word and letter on it. The image-and-map approach described below is the one it replaces.
 
 ## Why digital Quran apps use page images, not text rendering
 
@@ -117,6 +119,7 @@ Nedaa's source code is at `github.com/NedaaDevs/nedaa`. The Quran reader's desig
 
 ## Credit
 
+- **Quran Engine** by **Quran.ws** ([quran.ws/blocks/quran-engine](https://quran.ws/blocks/quran-engine), MIT) — the engine that draws Nedaa's mushaf pages from version 3. It draws the printed page as lossless vectors, sharp at any size, and it knows the word and the letter under your finger. With page images, tajweed colours meant downloading a separate edition. With the engine they are a switch on the same page, the page stays sharp on any screen, and you choose the page colour. Quran.ws publishes it as a waqf, and we are grateful for it.
 - **King Fahd Glorious Qur'an Printing Complex (KFGQPC)**, Madinah — the UthmanicHafs font and the Madinah Mushaf page layout, shipped as the QCF v1, v2, and v4 page-image editions that anchor the image-based reader pattern across the ecosystem.
 - **Tanzil Project** (`tanzil.net`) — Quran text in Uthmani script, CC-BY 3.0. Required attribution preserved in our app's Acknowledgements screen.
 - **QuranicAudio** (`quranicaudio.com`) and **quran.com** — the reciter audio corpus Nedaa serves, mirrored via QUL.
@@ -126,6 +129,6 @@ Nedaa's source code is at `github.com/NedaaDevs/nedaa`. The Quran reader's desig
 
 ---
 
-*Last updated: 2026-08-25.*
+*Last updated: 2026-12-09.*
 
 *This piece is part of an ongoing series from the Nedaa team on the engineering of Islamic apps. Nedaa is free, open source, and privacy-first. It does not collect personal data, has no ads, and has no premium tier.*
