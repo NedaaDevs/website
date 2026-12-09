@@ -110,6 +110,4 @@ If you've used another athkar app and want to count its coverage:
 
 The reference corpus is **Hisn al-Muslim** (*Fortress of the Muslim*) by Sa'id ibn Ali ibn Wahaf al-Qahtani. The dataset bundled in Nedaa preserves the original 132-category structure and 267-supplication count.
 
----
-
-*Last updated: 2026-05-10. Methodology is stable; results table updates as community contributions arrive.*
+*Methodology is stable; results table updates as community contributions arrive.*

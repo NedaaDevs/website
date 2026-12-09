@@ -2,7 +2,7 @@
 import Layout from '@/layouts/Layout.astro';
 import { getLangFromUrl, useTranslations, useTranslatedPath } from '@/i18n/utils';
 import { getPublishedDocs, docMeta } from '@/lib/docs';
-import { gregorianShort } from '@/lib/format';
+import DocDate from '@/components/DocDate.astro';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
@@ -26,7 +26,11 @@ const docs = (await getPublishedDocs(lang)).sort(
               <a href={path(`/docs/${docMeta(d).slug}`)}>{d.data.title}</a>
             </h2>
             {d.data.description && <p>{d.data.description}</p>}
-            {d.data.last_updated && <p class="site-page__meta">{gregorianShort(lang, d.data.last_updated)}</p>}
+            {d.data.last_updated && (
+              <p class="site-page__meta">
+                <DocDate date={d.data.last_updated} lang={lang} />
+              </p>
+            )}
           </li>
         ))
       }

@@ -88,7 +88,3 @@ Muslim Pro أكبر تطبيقات الصلاة، وفيه ميزات كثيرة
 - لجنة التجارة الفيدرالية الأمريكية، يناير 2024: [القرار الصادر في حق X-Mode Social و Outlogic](https://www.ftc.gov/news-events/news/press-releases/2024/01/ftc-order-prohibits-data-broker-x-mode-social-outlogic-selling-sensitive-location-data)
 - App Store، يوليو 2026: [صفحة Muslim Pro وبيان خصوصيته](https://apps.apple.com/us/app/muslim-pro-quran-athan/id388389451) · [صفحة نِداء وبيان خصوصيته](https://apps.apple.com/app/id6740703900)
 - Pillars: [الموقع](https://www.thepillarsapp.com/) · [صفحته في App Store](https://apps.apple.com/us/app/pillars-prayer-times-qibla/id1559086853)
-
----
-
-آخر تحديث: 25 أغسطس 2026

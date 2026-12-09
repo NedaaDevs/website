@@ -106,7 +106,3 @@ These are the dimensions Nedaa was built around. Other dimensions matter to othe
 - **Android (Huawei AppGallery):** same package, separate `production-hms` build with no Google dependencies
 - **Source:** github.com/NedaaDevs/nedaa
 - **Support:** support [at] nedaa.app
-
----
-
-_Last updated: 2026-08-25_

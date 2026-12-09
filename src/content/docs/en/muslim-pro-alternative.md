@@ -82,7 +82,3 @@ Choose Nedaa if you want prayer times, a Fajr alarm that reliably fires, Athkar 
 - U.S. FTC, Jan 2024 — [Order against X-Mode Social / Outlogic](https://www.ftc.gov/news-events/news/press-releases/2024/01/ftc-order-prohibits-data-broker-x-mode-social-outlogic-selling-sensitive-location-data)
 - Apple App Store — [Muslim Pro listing and privacy label](https://apps.apple.com/us/app/muslim-pro-quran-athan/id388389451) · [Nedaa listing and privacy label](https://apps.apple.com/app/id6740703900) (both as of July 2026)
 - Pillars — [website](https://www.thepillarsapp.com/) · [App Store listing](https://apps.apple.com/us/app/pillars-prayer-times-qibla/id1559086853)
-
----
-
-_Last updated: 2026-08-25_

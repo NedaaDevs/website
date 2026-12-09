@@ -139,7 +139,3 @@ hreflang:
 - [quran-image-generator](https://github.com/NedaaDevs/quran-image-generator): لصنع صور الصفحات والسطور.
 - [لماذا تعرض تطبيقات المصحف الصفحة صورة؟](/ar/docs/islamic-typography): الشرح الكامل لمسألة الخط والصورة.
 - [github.com/NedaaDevs/nedaa](https://github.com/NedaaDevs/nedaa): كود مصحف نِداء، إذا أردت أن ترى كيف بُني ما شرحناه.
-
----
-
-آخر تحديث: 9 ديسمبر 2026

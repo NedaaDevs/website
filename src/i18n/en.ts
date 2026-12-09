@@ -194,6 +194,7 @@ export default {
     "Detailed write-ups on prayer-time calculation, alarm reliability, the Athkar dataset, our privacy stance, and how we compare to other Islamic apps.",
   "docs.back": "All docs",
   "docs.contents": "On this page",
+  "docs.updated": "Last updated",
   // stub pages
   "stub.open.title": "Read the code, file an issue, translate a string.",
   "stub.open.body":

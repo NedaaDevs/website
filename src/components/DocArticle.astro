@@ -2,7 +2,7 @@
 import Layout from '@/layouts/Layout.astro';
 import { getLangFromUrl, useTranslations, useTranslatedPath } from '@/i18n/utils';
 import { docMeta, docBody, docSections, type Doc } from '@/lib/docs';
-import { gregorianShort, hijriDate, isoDay } from '@/lib/format';
+import DocDate from '@/components/DocDate.astro';
 import { jsonLdBySlug } from '@/data/jsonld';
 
 type Props = { entry: Doc };
@@ -25,9 +25,7 @@ const updated = entry.data.last_updated;
         {
           updated && (
             <p class="site-page__meta">
-              <time datetime={isoDay(updated)}>{gregorianShort(lang, updated)}</time>
-              <span aria-hidden="true"> · </span>
-              {hijriDate(lang, updated)}
+              <DocDate date={updated} lang={lang} />
             </p>
           )
         }
@@ -53,6 +51,16 @@ const updated = entry.data.last_updated;
         }
         <hr />
         <Fragment set:html={docBody(entry)} />
+        {
+          updated && (
+            <>
+              <hr />
+              <p class="site-page__meta">
+                {t('docs.updated')}: <DocDate date={updated} lang={lang} />
+              </p>
+            </>
+          )
+        }
       </article>
       {
         hasContents && (

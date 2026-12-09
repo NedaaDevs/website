@@ -127,8 +127,4 @@ Nedaa's source code is at `github.com/NedaaDevs/nedaa`. The Quran reader's desig
 - **IBM Plex Sans Arabic** (Open Font License) — UI Arabic typeface in Nedaa.
 - **Asap** (Open Font License) — UI Latin typeface in Nedaa.
 
----
-
-*Last updated: 2026-12-09.*
-
 *This piece is part of an ongoing series from the Nedaa team on the engineering of Islamic apps. Nedaa is free, open source, and privacy-first. It does not collect personal data, has no ads, and has no premium tier.*
