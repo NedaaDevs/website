@@ -41,3 +41,4 @@ coverage
 src/data/release.json
 src/data/github.json
 src/data/crowdin-progress.json
+src/data/stats.json
