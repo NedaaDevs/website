@@ -29,7 +29,7 @@
   "dependencies": {
     "@astrojs/check": "^0.9.12",
     "@astrojs/sitemap": "^3.7.7",
-    "@nedaa/design-system": "github:NedaaDevs/design-system#21e4ee37ee2abdba155311a50916bd19e6c80722",
+    "@nedaa/design-system": "github:NedaaDevs/design-system#968d93664fee6bec1c6e9ad615e420b48e24e805",
     "astro": "^7.4.14",
     "motion": "^15.0.2",
     "typescript": "^5.7.3"
