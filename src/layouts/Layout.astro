@@ -2,6 +2,7 @@
 import '@/styles/site.css';
 import { type SiteLocale, dirFor, localesFor, siteLocales, stripLocale, useTranslations, useTranslatedPath } from '@/i18n/utils';
 import { ogPathFor } from '@/lib/og-manifest';
+import release from '@/data/release.json';
 import Analytics from '@/components/Analytics.astro';
 import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
@@ -76,6 +77,7 @@ const preloads = dir === 'rtl' ? [arabic700, arabic400] : [latin700, latin400];
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
+    <meta name="apple-itunes-app" content={`app-id=${release.trackId}`} />
     {/* The two themes' ground colours, as the tokens define them. */}
     <meta name="theme-color" content="#D8EBF6" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#000103" media="(prefers-color-scheme: dark)" />
