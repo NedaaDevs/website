@@ -1,9 +1,13 @@
 ---
 import Layout from '@/layouts/Layout.astro';
+import DocDate from '@/components/DocDate.astro';
 import EmailLink from '@/components/EmailLink.astro';
 import release from '@/data/release.json';
+import statsData from '@/data/stats.json';
+import { ui, type UIKey } from '@/i18n/ui';
 import { getLangFromUrl, useTranslations } from '@/i18n/utils';
-import { gregorianShort } from '@/lib/format';
+import { count, gregorianShort } from '@/lib/format';
+import type { PublishedStats } from '../../scripts/fetch-stats';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
@@ -25,6 +29,20 @@ const perms = [
   { p: t('pp.perm.compass'), why: t('pp.perm.compass.why'), no: t('pp.perm.compass.no') },
   { p: t('pp.perm.storage'), why: t('pp.perm.storage.why'), no: t('pp.perm.storage.no') },
 ];
+// The counters section prints only when a build has read the public totals.
+const stats = (statsData as PublishedStats).snapshot;
+// A style or edition the site has no name for yet prints as the API sent it.
+const label = (key: string, fallback: string) => (key in ui.en ? t(key as UIKey) : fallback);
+const plays = (stats?.recitations ?? []).map((r) => ({
+  reciter: lang === 'en' || lang === 'ms' ? r.nameEn : r.nameAr,
+  recitation: `${label(`pp.count.style.${r.style.toLowerCase()}`, r.style)}${lang === 'ar' || lang === 'ur' ? '،' : ','} ${t(`pp.count.gran.${r.granularity}`)}`,
+  plays: count(lang, r.plays),
+}));
+const editions = (stats?.editions ?? []).map((e) => ({
+  edition: label(`pp.count.edition.${e.version}`, e.version),
+  downloads: count(lang, e.downloads),
+}));
+
 const footBlocks = [
   { t: t('pp.foot1.t'), b: t('pp.foot1.b') },
   { t: t('pp.foot2.t'), b: t('pp.foot2.b') },
@@ -85,6 +103,65 @@ const footBlocks = [
       </table>
     </section>
 
+    {
+      stats && (
+        <section class="site-section" id="counters">
+          <h2>{t('pp.count.title')}</h2>
+          <p>{t('pp.count.lead')}</p>
+
+          <h3>{t('pp.count.plays.title')}</h3>
+          <table class="site-table">
+            <thead>
+              <tr>
+                <th scope="col">{t('pp.count.col.reciter')}</th>
+                <th scope="col">{t('pp.count.col.recitation')}</th>
+                <th scope="col" class="num">{t('pp.count.col.plays')}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {plays.map((r) => (
+                <tr>
+                  <th scope="row">{r.reciter}</th>
+                  <td>{r.recitation}</td>
+                  <td class="num">{r.plays}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+
+          <h3>{t('pp.count.editions.title')}</h3>
+          <table class="site-table">
+            <thead>
+              <tr>
+                <th scope="col">{t('pp.count.col.edition')}</th>
+                <th scope="col" class="num">{t('pp.count.col.downloads')}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {editions.map((e) => (
+                <tr>
+                  <th scope="row">{e.edition}</th>
+                  <td class="num">{e.downloads}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+
+          <p>{t('pp.count.note')}</p>
+          <p class="counters-dates">
+            {stats.countingSince && (
+              <span>
+                {t('pp.count.since')} <DocDate date={new Date(stats.countingSince)} lang={lang} />
+              </span>
+            )}
+            <span>
+              {t('pp.count.asof')} <DocDate date={new Date(stats.generatedAt)} lang={lang} />
+            </span>
+          </p>
+        </section>
+      )
+    }
+
     <section class="site-section">
       {
         footBlocks.map((b) => (
@@ -105,3 +182,20 @@ const footBlocks = [
     </section>
   </main>
 </Layout>
+
+<style>
+  .num {
+    text-align: end;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .counters-dates {
+    color: var(--nedaa-color-ink-muted-on-sky);
+    font-size: var(--nedaa-type-helper-size);
+    line-height: var(--nedaa-line-height-helper);
+  }
+
+  .counters-dates span {
+    display: block;
+  }
+</style>
