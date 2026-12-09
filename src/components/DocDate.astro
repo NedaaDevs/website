@@ -1,0 +1,9 @@
+---
+import type { Locale } from '@/i18n/types';
+import { gregorianShort, hijriDate, isoDay } from '@/lib/format';
+
+type Props = { date: Date; lang: Locale };
+const { date, lang } = Astro.props;
+---
+
+<time datetime={isoDay(date)}>{gregorianShort(lang, date)}</time><span aria-hidden="true"> · </span>{hijriDate(lang, date)}

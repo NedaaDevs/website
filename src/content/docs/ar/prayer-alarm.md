@@ -132,7 +132,3 @@ AlarmKit إطار عمل في iOS، **أُطلق في iOS 26**، يتيح للت
 - **أندرويد (Huawei AppGallery):** الحزمة نفسها في إصدار `production-hms` مستقلّ بلا اعتمادٍ على خدمات قوقل
 - **الكود المصدري:** github.com/NedaaDevs/nedaa
 - **الدعم:** support [at] nedaa.app
-
----
-
-آخر تحديث: ٢٠٢٦-٠٥-١٥

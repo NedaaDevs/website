@@ -137,7 +137,3 @@ Images are still a sound choice. Any platform can show a picture, the tools abov
 - [quran-image-generator](https://github.com/NedaaDevs/quran-image-generator) — render the pages.
 - [Why Quran apps look the way they do](/docs/islamic-typography) — the long version of the typography argument.
 - [github.com/NedaaDevs/nedaa](https://github.com/NedaaDevs/nedaa) — our reader, open source, if you want to read how any of the above is wired up.
-
----
-
-*Last updated: 2026-12-09*

@@ -101,7 +101,3 @@ Yes. Free, no ads, no paywalls, no subscriptions, no premium tier.
 ## Credit
 
 Athkar text in Nedaa is sourced from the **Hisn al-Muslim** compilation (*Fortress of the Muslim*) by Sa'id ibn Ali ibn Wahaf al-Qahtani. We use the dataset as-is, with no editorial changes to the supplications themselves.
-
----
-
-*Last updated: 2026-05-10*

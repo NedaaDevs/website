@@ -104,7 +104,3 @@ hreflang:
 - **أندرويد (Huawei AppGallery):** الحزمة نفسها، بنسخة `production-hms` مستقلة لا تعتمد على خدمات قوقل
 - **الكود المصدري:** github.com/NedaaDevs/nedaa
 - **الدعم:** support [at] nedaa.app
-
----
-
-آخر تحديث: 2026-08-25

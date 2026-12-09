@@ -140,7 +140,3 @@ Yes. Free, no ads, no paywalls, no subscriptions, no premium tier.
 ## Credit
 
 Calculation methods on this page are exposed by the [Aladhan API](https://aladhan.com), an open prayer-time service maintained by Islamic Network. Each method applies the published Fajr/Isha angles of the institution that defines it. See [Aladhan's method reference](https://aladhan.com/calculation-methods) for the source of truth on each.
-
----
-
-_Last updated: 2026-05-10_

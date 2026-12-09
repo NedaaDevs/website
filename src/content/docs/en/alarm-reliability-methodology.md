@@ -151,6 +151,4 @@ If you run this protocol on any prayer-time app and want to publish results, ope
 
 We'll publish results, including ones for Nedaa that show problems we need to fix.
 
----
-
-_Last updated: 2026-05-10. Methodology is stable; results land when measurement runs._
+_Methodology is stable; results land when measurement runs._

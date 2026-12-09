@@ -168,7 +168,3 @@ hreflang:
 - **QuranicAudio** (`quranicaudio.com`) و**quran.com**: صوت التلاوة، عبر نسخة تستضيفها QUL.
 
 والأداة التي كتبناها لتوليد صور صفحات المصحف مفتوحة المصدر كذلك، على [NedaaDevs/quran-image-generator](https://github.com/NedaaDevs/quran-image-generator). تأخذ خطوط مجمّع الملك فهد وقاعدة بيانات التخطيط وتُخرج صور الصفحات، وإخراج الصور أبطأ ما في بناء مصحف رقميّ. فإن كنت تبني واحدًا فخذها. وقد استفدنا في فكرتها من [quran/quran.com-images](https://github.com/quran/quran.com-images).
-
----
-
-آخر تحديث: ٢٠٢٦-٠٨-٢٥
