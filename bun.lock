@@ -7,7 +7,7 @@
       "dependencies": {
         "@astrojs/check": "^0.9.12",
         "@astrojs/sitemap": "^3.7.7",
-        "@nedaa/design-system": "github:NedaaDevs/design-system#21e4ee37ee2abdba155311a50916bd19e6c80722",
+        "@nedaa/design-system": "github:NedaaDevs/design-system#968d93664fee6bec1c6e9ad615e420b48e24e805",
         "astro": "^7.4.14",
         "motion": "^15.0.2",
         "typescript": "^5.7.3",
@@ -201,7 +201,7 @@
 
     "@napi-rs/wasm-runtime": ["@napi-rs/wasm-runtime@1.2.7", "", { "dependencies": { "@tybys/wasm-util": "^0.10.3" }, "peerDependencies": { "@emnapi/core": "^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3", "@emnapi/runtime": "^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3" } }, "sha512-zJccwplOAbgfZju95IUHazLnx9RAPtPN2YGJXI6UbrgeaR9QfPjGrQL6ERkSAtnVCA4Q+83ApGyaX5zdpCaKkQ=="],
 
-    "@nedaa/design-system": ["@nedaa/design-system@github:NedaaDevs/design-system#21e4ee3", {}, "NedaaDevs-design-system-21e4ee3", "sha512-d1pEpKAvKnx2yOSEUxk5xol0I/jHY5zmvoXn8iJNORg3Sde8818CrYtQ/N+zRtZYkc2gQvE5TfNg0ISN003U0g=="],
+    "@nedaa/design-system": ["@nedaa/design-system@github:NedaaDevs/design-system#968d936", {}, "NedaaDevs-design-system-968d936", "sha512-4yyHVfqewbC0XS+hYuI8UowBm/9yRdqYBw/1zrAEdlulZiORPUWklvXZlDRdadl+XrcPtTXfS4OD/XAXNl4pdg=="],
 
     "@oslojs/encoding": ["@oslojs/encoding@1.1.0", "", {}, "sha512-70wQhgYmndg4GCPxPPxPGevRKqTIJ2Nh4OkiMWmDAVYsTQ+Ta7Sq+rPevXyXGdzr30/qZBnyOalCszoMxlyldQ=="],
 
