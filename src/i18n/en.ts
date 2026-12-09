@@ -203,4 +203,14 @@ export default {
   "stub.support.body":
     "For questions about prayer-time calculation, alarms, translations, or anything else, reach out by email or open an issue on GitHub.",
   "stub.back": "Back to home",
+  "langs.title": "Help translate Nedaa",
+  "langs.body": "Volunteers translate Nedaa on Crowdin. Pick a language and translate what is left.",
+  "langs.original": "Original",
+  "langs.originalNote": "We write the app in English.",
+  "langs.translated": "translated",
+  "langs.notStarted": "Not started. Be the first to translate it.",
+  "langs.done": "Nothing left to translate.",
+  "langs.missing": "Your language is not here?",
+  "langs.ask": "Ask us to add it",
+  "langs.counted": "Counted on",
 } as const;
