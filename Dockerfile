@@ -15,9 +15,15 @@ ENV NODE_ENV=production
 # Build with sentinel tokens the entrypoint swaps for real values per environment.
 ENV PUBLIC_RYBBIT_HOST=%%PUBLIC_RYBBIT_HOST%% \
     PUBLIC_RYBBIT_SITE_ID=%%PUBLIC_RYBBIT_SITE_ID%%
+# Crowdin progress for the languages list. The id is a build arg; the token is a
+# secret mounted for this one step and never written into a layer.
+ARG CROWDIN_PROJECT_ID
+ENV CROWDIN_PROJECT_ID=$CROWDIN_PROJECT_ID
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
-RUN bun run build
+RUN --mount=type=secret,id=crowdin_token \
+    CROWDIN_API_TOKEN="$(cat /run/secrets/crowdin_token 2>/dev/null)" \
+    bun run build
 
 # ---- runtime ------------------------------------------------------------
 FROM nginx:1.27-alpine AS runtime
