@@ -117,7 +117,7 @@ hreflang:
 ### على أندرويد
 
 - يحدد نِداء وقت المنبّه عند النظام بالطريقة التي يستخدمها تطبيق "الساعة"، فيعامله النظام معاملة المنبّه.
-- حين يأتي الوقت يعرض نِداء شاشة المنبّه فوق شاشة القفل.
+- حين يأتي الوقت يضيء نِداء الشاشة وهي مقفلة، ويطلب منك فتح القفل، ثم يعرض شاشة المنبّه.
 - يخرج الصوت من قناة المنبّهات في الهاتف، لا من قناة الوسائط. فلا يتأثر بمستوى صوت الوسائط.
 - بعد إعادة تشغيل الهاتف يعيد نِداء ضبط كل المنبّهات.
 
@@ -130,7 +130,7 @@ hreflang:
 
 - آيفون: الكود في `modules/expo-alarm/ios/`. يطلب التطبيق الإذن بالدالة `AlarmManager.requestAuthorization()`، ونص طلب الإذن في المفتاح `NSAlarmKitUsageDescription`.
 - أندرويد: الكود في `modules/expo-alarm/android/src/main/java/expo/modules/alarm/`. يحدد `AlarmScheduler` الوقت بالدالة `AlarmManager.setAlarmClock()`. ويعلن التطبيق الإذنين `USE_EXACT_ALARM` و `SCHEDULE_EXACT_ALARM`.
-- حين يأتي الوقت: يستقبل `AlarmReceiver` التنبيه، ويشغّل `AlarmService`، وهي خدمة من نوع `mediaPlayback` تبقى ظاهرة في الإشعارات. ويعرض `AlarmOverlayService` شاشة المنبّه.
+- حين يأتي الوقت: يستقبل `AlarmReceiver` التنبيه، ويشغّل `AlarmService`، وهي خدمة من نوع `mediaPlayback` تبقى ظاهرة في الإشعارات. ويعرض `AlarmOverlayService` شاشة المنبّه فوق التطبيقات الأخرى، ويضيء `AlarmUnlockActivity` الشاشة المقفلة ويطلب فتح القفل.
 - الصوت: يشغّله `AlarmAudioManager` على `STREAM_ALARM`.
 - بعد إعادة التشغيل: يعيد `BootReceiver` ضبط المنبّهات.
 - مهام الاستيقاظ في `modules/expo-alarm/src/index.ts`، وقيمها `"tap"` و `"math"` و `"dhikr"`. وأنواع المنبّه `"fajr"` و `"jummah"` و `"custom"`.
