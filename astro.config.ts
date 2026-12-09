@@ -1,11 +1,18 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import { satteri } from '@astrojs/markdown-satteri';
+import { referralLinks } from './src/lib/referral';
+
+const SITE = 'https://nedaa.app';
 
 export default defineConfig({
-  site: 'https://nedaa.app',
+  site: SITE,
   output: 'static',
   trailingSlash: 'always',
   integrations: [sitemap()],
+  markdown: {
+    processor: satteri({ hastPlugins: [referralLinks(new URL(SITE).hostname)] }),
+  },
   i18n: {
     defaultLocale: 'en',
     locales: ['en', 'ar', 'ms', 'ur'],
