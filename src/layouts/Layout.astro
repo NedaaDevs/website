@@ -1,6 +1,6 @@
 ---
 import '@/styles/site.css';
-import { type SiteLocale, dirFor, localesFor, siteLocales, stripLocale, useTranslations, useTranslatedPath } from '@/i18n/utils';
+import { type SiteLocale, dirFor, localesFor, stripLocale, useTranslations, useTranslatedPath } from '@/i18n/utils';
 import { ogPathFor } from '@/lib/og-manifest';
 import release from '@/data/release.json';
 import Analytics from '@/components/Analytics.astro';
@@ -40,8 +40,11 @@ const ogLocales = { en: 'en_US', ar: 'ar_SA', ms: 'ms_MY', ur: 'ur_PK' };
 const ogLocale = ogLocales[locale];
 const pageLocales = localesFor(route);
 const ogAlternates = pageLocales.filter((l) => l !== locale).map((l) => ogLocales[l]);
-// Languages the home page sends a browser to; English stays where it is.
-const nudged = siteLocales.filter((l) => l !== 'en');
+// An English page sends a browser to its own language, where that page exists.
+const nudge =
+  locale === 'en' && !noindex
+    ? Object.fromEntries(pageLocales.filter((l) => l !== 'en').map((l) => [l, useTranslatedPath(l)(route)]))
+    : null;
 // Arabic-script pages load every weight anyway. Preloading the button weight too keeps
 // it from swapping in after first paint and shifting the row; a fourth preload slows LCP.
 const rtl = dir === 'rtl';
@@ -63,16 +66,20 @@ const weights = (...w: number[]) => w.map((weight) => ({ weight }));
         if (!matchMedia('(prefers-reduced-motion: reduce)').matches) d.dataset.motion = '';
       } catch (e) {}
     </script>
-    {/* navigator.languages can differ from Accept-Language; nudge home to the reader's language. */}
-    <script define:vars={{ nudged }}>
-      try {
-        if (location.pathname === '/' && !/(?:^|;\s*)nedaa_locale=/.test(document.cookie)) {
-          const langs = navigator.languages?.length ? navigator.languages : [navigator.language || ''];
-          const pref = langs.map((l) => l.toLowerCase().split('-')[0]).find((t) => t === 'en' || nudged.includes(t));
-          if (pref && pref !== 'en') location.replace(`/${pref}/`);
-        }
-      } catch (e) {}
-    </script>
+    {/* navigator.languages can differ from Accept-Language; nudge to the reader's language. */}
+    {
+      nudge && (
+        <script define:vars={{ nudge }}>
+          try {
+            if (!/(?:^|;\s*)nedaa_locale=/.test(document.cookie)) {
+              const langs = navigator.languages?.length ? navigator.languages : [navigator.language || ''];
+              const pref = langs.map((l) => l.toLowerCase().split('-')[0]).find((t) => t === 'en' || Object.hasOwn(nudge, t));
+              if (pref && pref !== 'en') location.replace(nudge[pref] + location.search + location.hash);
+            }
+          } catch (e) {}
+        </script>
+      )
+    }
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
     <meta name="description" content={resolvedDescription} />
