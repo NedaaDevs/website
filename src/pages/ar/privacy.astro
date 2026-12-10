@@ -1,6 +1,6 @@
 ---
 import Layout from '@/layouts/Layout.astro';
-import { getLangFromUrl, useTranslatedPath } from '@/i18n/utils';
+import { getLangFromUrl, pageTitle, useTranslatedPath } from '@/i18n/utils';
 import release from '@/data/release.json';
 import { gregorianShort } from '@/lib/format';
 import EmailLink from '@/components/EmailLink.astro';
@@ -11,7 +11,7 @@ const lastUpdated = gregorianShort(lang, new Date(release.releaseDate));
 ---
 
 <Layout
-  title="سياسة الخصوصية — نداء"
+  title={pageTitle(lang, 'سياسة الخصوصية')}
   description="كيف يتعامل نداء مع بياناتك. بكلامٍ صريح، بلا حروفٍ صغيرة."
   locale={lang}
 >

@@ -1,6 +1,6 @@
 ---
 import Layout from '@/layouts/Layout.astro';
-import { getLangFromUrl, useTranslations, useTranslatedPath } from '@/i18n/utils';
+import { getLangFromUrl, pageTitle, useTranslations, useTranslatedPath } from '@/i18n/utils';
 
 type Props = { name: string; title: string; body: string; description?: string; noindex?: boolean };
 const { name, title, body, description, noindex } = Astro.props;
@@ -9,7 +9,7 @@ const t = useTranslations(lang);
 const path = useTranslatedPath(lang);
 ---
 
-<Layout title={`${name} · Nedaa`} locale={lang} description={description} noindex={noindex}>
+<Layout title={pageTitle(lang, name)} locale={lang} description={description} noindex={noindex}>
   <main id="main" class="site-page">
     <h1 class="site-page__title">{title}</h1>
     <p class="site-page__lead">{body}</p>
