@@ -25,6 +25,12 @@ const t = useTranslations(lang);
 
 <script>
   const el = document.getElementById('store-redirect');
+  // A scripted redirect is not a link click, so Rybbit's outbound tracking misses it.
+  // The tracker sends with keepalive, so the event survives the navigation.
+  type Rybbit = { event: (name: string, props?: Record<string, string>) => void };
+  const track = (name: string, store: string) =>
+    (window as Window & { rybbit?: Rybbit }).rybbit?.event(name, { store });
+
   if (el) {
     const ua = navigator.userAgent;
     const isIOS = /iPad|iPhone|iPod/.test(ua) || (ua.includes('Mac') && 'ontouchend' in document);
@@ -40,10 +46,12 @@ const t = useTranslations(lang);
       msg.textContent = (el.dataset.notice ?? '').replace('{store}', label);
       el.hidden = false;
       const timer = window.setTimeout(() => {
+        track('store_redirect', store);
         window.location.href = url;
       }, 1000);
       btn.addEventListener('click', () => {
         window.clearTimeout(timer);
+        track('store_redirect_cancelled', store);
         el.hidden = true;
       });
     }
