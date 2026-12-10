@@ -50,9 +50,9 @@ const note = (l: LanguageProgress) =>
           </h3>
           <p class="site-langs__share"><small>{t('langs.base')}</small></p>
           <p class="site-langs__note">{t('langs.baseNote')}</p>
-          <div class="site-langs__line" aria-hidden="true"><span style="--share:100;--i:0" /></div>
+          <div class="site-langs__line" aria-hidden="true"><span style="--share:100" /></div>
         </li>
-        {rows.map((l, i) => {
+        {rows.map((l) => {
           const own = ownName(l.id, l.name);
           const also = alsoName(l.id, own);
           return (
@@ -65,7 +65,7 @@ const note = (l: LanguageProgress) =>
                 <span dir="ltr">{l.share}%</span> <small>{t('langs.translated')}</small>
               </p>
               <p class="site-langs__note">{note(l)}</p>
-              <div class="site-langs__line" aria-hidden="true"><span style={`--share:${l.share};--i:${i + 1}`} /></div>
+              <div class="site-langs__line" aria-hidden="true"><span style={`--share:${l.share}`} /></div>
             </li>
           );
         })}
@@ -76,20 +76,16 @@ const note = (l: LanguageProgress) =>
           </p>
         </li>
       </ul>
-      {/* Arms the lines before first paint, and only when motion is allowed; without it they stay drawn. */}
+      {/* Hides the lines before first paint, and only when motion is allowed. The
+          script below draws them; if it never runs, they are shown again. */}
       <script is:inline>
         (() => {
           const list = document.querySelector('.site-langs');
           if (!list || !('motion' in document.documentElement.dataset) || !('IntersectionObserver' in window)) return;
           list.setAttribute('data-armed', '');
-          new IntersectionObserver(
-            (entries, observer) => {
-              if (!entries.some((e) => e.isIntersecting)) return;
-              list.setAttribute('data-drawn', '');
-              observer.disconnect();
-            },
-            { threshold: 0.5 },
-          ).observe(list.firstElementChild);
+          addEventListener('load', () => {
+            if (!list.hasAttribute('data-ready')) list.removeAttribute('data-armed');
+          });
         })();
       </script>
       {fetchedAt && (
@@ -190,12 +186,6 @@ const note = (l: LanguageProgress) =>
     transform: scaleX(0);
   }
 
-  .site-langs[data-armed][data-drawn] .site-langs__line span {
-    transform: none;
-    transition: transform var(--nedaa-motion-sky) var(--nedaa-motion-ease-sheet);
-    transition-delay: calc(var(--i, 0) * var(--nedaa-motion-press));
-  }
-
   .site-langs > .site-langs__ask {
     display: block;
   }
@@ -208,3 +198,35 @@ const note = (l: LanguageProgress) =>
     margin-block: var(--nedaa-space-group) 0;
   }
 </style>
+
+<script>
+  import { animate } from 'motion/mini';
+  import { inView, stagger } from 'motion';
+  import { ms, token } from '@/scripts/tokens';
+
+  // Each line draws out to its language's share, once, when the first row is in view.
+  const list = document.querySelector<HTMLElement>('.site-langs[data-armed]');
+  const first = list?.firstElementChild;
+  if (list && first) {
+    const lines = [...list.querySelectorAll<HTMLElement>('.site-langs__line span')];
+    const duration = ms('--nedaa-motion-sky') / 1000;
+    const step = ms('--nedaa-motion-press') / 1000;
+    const ease = (token('--nedaa-motion-ease-sheet').match(/[\d.]+/g) ?? []).map(Number) as [number, number, number, number];
+    list.setAttribute('data-ready', '');
+    inView(
+      first,
+      () => {
+        const drawn = lines.map(
+          (line, i) =>
+            animate(
+              line,
+              { transform: ['scaleX(0)', 'none'] },
+              { duration, delay: stagger(step)(i, lines.length), ease },
+            ).finished,
+        );
+        Promise.all(drawn).then(() => list.removeAttribute('data-armed'));
+      },
+      { amount: 0.5 },
+    );
+  }
+</script>
