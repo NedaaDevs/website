@@ -9,6 +9,7 @@ import Footer from '@/components/Footer.astro';
 import latin400 from '@/assets/fonts/plex-sans-400.woff2?url';
 import latin700 from '@/assets/fonts/plex-sans-700.woff2?url';
 import arabic400 from '@/assets/fonts/plex-sans-arabic-400.woff2?url';
+import arabic600 from '@/assets/fonts/plex-sans-arabic-600.woff2?url';
 import arabic700 from '@/assets/fonts/plex-sans-arabic-700.woff2?url';
 
 type Props = {
@@ -42,7 +43,9 @@ const ogImage = abs(ogPath);
 const ogLocale = { en: 'en_US', ar: 'ar_SA', ms: 'ms_MY', ur: 'ur_PK' }[locale];
 // Languages the home page sends a browser to; English stays where it is.
 const nudged = siteLocales.filter((l) => l !== 'en');
-const preloads = dir === 'rtl' ? [arabic700, arabic400] : [latin700, latin400];
+// Arabic-script pages load every weight anyway. Preloading the button weight too keeps
+// it from swapping in after first paint and shifting the row; a fourth preload slows LCP.
+const preloads = dir === 'rtl' ? [arabic700, arabic600, arabic400] : [latin700, latin400];
 ---
 
 <!doctype html>
