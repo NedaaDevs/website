@@ -34,4 +34,8 @@ export const useTranslatedPath =
     return `${base}/${clean ? `${clean}/` : ''}${hash ? `#${hash}` : ''}`;
   };
 
+/** A secondary page's title: its name, then the name of the app as the page's language writes it. */
+export const pageTitle = (lang: SiteLocale, name: string): string =>
+  `${name.replace(/\.$/, '')} · ${useTranslations(lang)('site.brand')}`;
+
 export const dirFor = (lang: Locale): 'rtl' | 'ltr' => (isRTL(lang) ? 'rtl' : 'ltr');

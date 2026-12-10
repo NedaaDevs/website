@@ -2,7 +2,7 @@
 import Layout from '@/layouts/Layout.astro';
 import StoreRedirect from '@/components/StoreRedirect.astro';
 import release from '@/data/release.json';
-import { getLangFromUrl, useTranslations } from '@/i18n/utils';
+import { getLangFromUrl, pageTitle, useTranslations } from '@/i18n/utils';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
@@ -29,7 +29,7 @@ const stores = [
 ];
 ---
 
-<Layout title={`${t('nav.download')} · Nedaa`} description={t('meta.download')} locale={lang}>
+<Layout title={pageTitle(lang, t('nav.download'))} description={t('meta.download')} locale={lang}>
   <StoreRedirect />
   <main id="main" class="site-page">
     <p class="site-page__meta">v{release.version}</p>

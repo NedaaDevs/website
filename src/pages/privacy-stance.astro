@@ -5,7 +5,7 @@ import EmailLink from '@/components/EmailLink.astro';
 import release from '@/data/release.json';
 import statsData from '@/data/stats.json';
 import { ui, type UIKey } from '@/i18n/ui';
-import { getLangFromUrl, useTranslations } from '@/i18n/utils';
+import { getLangFromUrl, pageTitle, useTranslations } from '@/i18n/utils';
 import { count, gregorianShort } from '@/lib/format';
 import type { PublishedStats } from '../../scripts/fetch-stats';
 
@@ -50,7 +50,7 @@ const footBlocks = [
 ];
 ---
 
-<Layout title={`${t('priv.section')} · Nedaa`} description={t('meta.privacy')} locale={lang}>
+<Layout title={pageTitle(lang, t('priv.section'))} description={t('meta.privacy')} locale={lang}>
   <main id="main" class="site-page">
     <p class="site-page__meta">{t('pp.last')} · {lastUpdated}</p>
     <h1 class="site-page__title">{t('pp.title')} {t('pp.title2')}</h1>
