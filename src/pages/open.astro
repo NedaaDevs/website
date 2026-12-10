@@ -9,7 +9,7 @@ const path = useTranslatedPath(lang);
 const repo = `https://github.com/${gh.fullName}`;
 ---
 
-<SimplePage name={t('nav.open')} title={t('stub.open.title')} body={t('stub.open.body')}>
+<SimplePage name={t('nav.open')} title={t('stub.open.title')} body={t('stub.open.body')} description={t('meta.open')}>
   <a class="nedaa-button" href={repo} rel="noopener noreferrer">{gh.fullName}</a>
   <a class="nedaa-button nedaa-button--outline" href={`${repo}/blob/${gh.branch}/CONTRIBUTING.md`} rel="noopener noreferrer">
     {t('os.contrib')}

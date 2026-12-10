@@ -13,7 +13,7 @@ const docs = (await getPublishedDocs(lang)).sort(
 );
 ---
 
-<Layout title={`${t('docs.title')} · Nedaa`} locale={lang}>
+<Layout title={`${t('docs.title')} · Nedaa`} description={t('meta.docs')} locale={lang}>
   <main id="main" class="site-page">
     <h1 class="site-page__title">{t('docs.title')}</h1>
     <p class="site-page__lead">{t('docs.lead')}</p>

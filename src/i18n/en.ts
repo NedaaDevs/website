@@ -6,6 +6,17 @@ export default {
     "A quiet, private, free, open-source Islamic companion: accurate prayer times, a real Fajr alarm, the Madinah Mushaf with read-along recitation, daily athkar, Qibla, and Hijri date. No ads, accounts, or trackers.",
   "home.hero.line1": "An app for every Muslim,",
   "home.hero.line2": "made as it should be.",
+  // page descriptions
+  "meta.open":
+    "Nedaa's source code is on GitHub. Find the repository, the contribution guide and the issue tracker, or help translate the app.",
+  "meta.download":
+    "Get Nedaa from the App Store, Google Play or Huawei AppGallery. See what each version needs, and how the Huawei build runs without Google services.",
+  "meta.support":
+    "Ask about prayer times, alarms, translations or anything else in Nedaa. Email support or open an issue on GitHub.",
+  "meta.privacy":
+    "Nedaa needs no account and shows no ads. See what the app collects and what it doesn't, why it asks for each permission, and what happens if you say no.",
+  "meta.docs":
+    "Guides to how Nedaa works: prayer-time calculation, the Fajr alarm, the Quran reader, Athkar, the Qada tracker and accessibility, with comparisons to other Islamic apps.",
   "home.cta": "Get Nedaa",
   "home.hero.facts": "Open source. No ads, no account.",
   "home.alarm.title": "A real alarm. Not a notification.",
