@@ -1,7 +1,8 @@
 ---
 import Layout from '@/layouts/Layout.astro';
 import { getLangFromUrl, useTranslations, useTranslatedPath } from '@/i18n/utils';
-import { docMeta, docBody, docSections, type Doc } from '@/lib/docs';
+import { render } from 'astro:content';
+import { docMeta, type Doc } from '@/lib/docs';
 import DocDate from '@/components/DocDate.astro';
 import { jsonLdBySlug } from '@/data/jsonld';
 
@@ -12,7 +13,8 @@ const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const path = useTranslatedPath(lang);
 const jsonLd = jsonLdBySlug[lang]?.[docMeta(entry).slug];
-const sections = docSections(entry);
+const { Content, headings } = await render(entry);
+const sections = headings.filter((h) => h.depth === 2);
 const hasContents = sections.length > 2;
 const updated = entry.data.last_updated;
 ---
@@ -50,7 +52,7 @@ const updated = entry.data.last_updated;
           )
         }
         <hr />
-        <Fragment set:html={docBody(entry)} />
+        <Content />
         {
           updated && (
             <>
