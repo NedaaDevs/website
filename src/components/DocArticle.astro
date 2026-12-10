@@ -1,6 +1,6 @@
 ---
 import Layout from '@/layouts/Layout.astro';
-import { getLangFromUrl, useTranslations, useTranslatedPath } from '@/i18n/utils';
+import { siteLocale, useTranslations, useTranslatedPath } from '@/i18n/utils';
 import { render } from 'astro:content';
 import { docMeta, type Doc } from '@/lib/docs';
 import DocDate from '@/components/DocDate.astro';
@@ -9,7 +9,7 @@ import { jsonLdBySlug } from '@/data/jsonld';
 type Props = { entry: Doc };
 const { entry } = Astro.props;
 
-const lang = getLangFromUrl(Astro.url);
+const lang = siteLocale(Astro.currentLocale);
 const t = useTranslations(lang);
 const path = useTranslatedPath(lang);
 const jsonLd = jsonLdBySlug[lang]?.[docMeta(entry).slug];

@@ -1,10 +1,10 @@
 ---
-import { getLangFromUrl, useTranslations, useTranslatedPath, languages, dirFor, stripLocale } from '@/i18n/utils';
+import { siteLocale, useTranslations, useTranslatedPath, languages, dirFor, stripLocale } from '@/i18n/utils';
 
 type Props = { home?: boolean };
 const { home = false } = Astro.props;
 
-const lang = getLangFromUrl(Astro.url);
+const lang = siteLocale(Astro.currentLocale);
 const t = useTranslations(lang);
 const path = useTranslatedPath(lang);
 // Every other language is listed in the footer; this one link is the short way.

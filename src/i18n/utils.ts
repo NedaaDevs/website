@@ -4,10 +4,9 @@ import { isRTL, type Locale } from '@/i18n/types';
 export { isRTL, type Locale } from '@/i18n/types';
 export { defaultLang, languages, localesFor, siteLocales, type SiteLocale } from '@/i18n/ui';
 
-export const getLangFromUrl = (url: URL): SiteLocale => {
-  const [, lang] = url.pathname.split('/');
-  return lang in ui ? (lang as SiteLocale) : defaultLang;
-};
+/** Narrows `Astro.currentLocale` to a locale the site has strings for. */
+export const siteLocale = (locale: string | undefined): SiteLocale =>
+  locale && locale in ui ? (locale as SiteLocale) : defaultLang;
 
 /** The path without its language prefix. */
 export const stripLocale = (pathname: string): string => {

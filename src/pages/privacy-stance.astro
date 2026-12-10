@@ -5,11 +5,11 @@ import EmailLink from '@/components/EmailLink.astro';
 import release from '@/data/release.json';
 import statsData from '@/data/stats.json';
 import { ui, type UIKey } from '@/i18n/ui';
-import { getLangFromUrl, pageTitle, useTranslations } from '@/i18n/utils';
+import { siteLocale, pageTitle, useTranslations } from '@/i18n/utils';
 import { count, gregorianShort } from '@/lib/format';
 import type { PublishedStats } from '../../scripts/fetch-stats';
 
-const lang = getLangFromUrl(Astro.url);
+const lang = siteLocale(Astro.currentLocale);
 const t = useTranslations(lang);
 
 // Privacy text ships with app releases, so the release date stands in.

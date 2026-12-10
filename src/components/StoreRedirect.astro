@@ -1,8 +1,8 @@
 ---
 import release from '@/data/release.json';
-import { getLangFromUrl, useTranslations } from '@/i18n/utils';
+import { siteLocale, useTranslations } from '@/i18n/utils';
 
-const lang = getLangFromUrl(Astro.url);
+const lang = siteLocale(Astro.currentLocale);
 const t = useTranslations(lang);
 ---
 

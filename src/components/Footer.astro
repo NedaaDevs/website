@@ -1,6 +1,6 @@
 ---
 import {
-  getLangFromUrl,
+  siteLocale,
   useTranslations,
   useTranslatedPath,
   languages,
@@ -10,7 +10,7 @@ import {
 } from '@/i18n/utils';
 import { CROWDIN_URL } from '@/lib/links';
 
-const lang = getLangFromUrl(Astro.url);
+const lang = siteLocale(Astro.currentLocale);
 const t = useTranslations(lang);
 const path = useTranslatedPath(lang);
 
