@@ -8,6 +8,15 @@ export default {
     "Teman ibadah yang tenang, percuma dan bersumber terbuka: waktu solat, penggera Subuh yang sebenar, Mushaf Madinah dengan bacaan yang boleh diikuti, azkar harian, Kiblat dan tarikh Hijrah. Tanpa iklan, tanpa akaun, tanpa penjejak.",
   "home.hero.line1": "Aplikasi untuk setiap Muslim,",
   "home.hero.line2": "dibina sebagaimana sepatutnya.",
+  // page descriptions
+  "meta.open":
+    "Kod sumber Nedaa terbuka di GitHub. Dapatkan repositori, panduan menyumbang dan penjejak isu, atau bantu terjemah aplikasi ini.",
+  "meta.download":
+    "Muat turun Nedaa dari App Store, Google Play atau Huawei AppGallery. Lihat keperluan setiap versi dan cara binaan Huawei berfungsi tanpa Perkhidmatan Google.",
+  "meta.support":
+    "Ada soalan tentang waktu solat, penggera, terjemahan atau perkara lain? E-mel pasukan sokongan Nedaa atau buka isu di GitHub.",
+  "meta.privacy":
+    "Nedaa tidak memerlukan akaun dan tidak memaparkan iklan. Lihat data yang dikumpul dan yang tidak, sebab setiap kebenaran diminta, dan apa yang berlaku jika anda menolak.",
   "home.cta": "Dapatkan Nedaa",
   "home.hero.facts": "Percuma · tanpa iklan · tanpa akaun",
   "home.alarm.title": "Penggera sebenar. Bukan pemberitahuan.",

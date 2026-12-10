@@ -8,7 +8,7 @@ const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 ---
 
-<SimplePage name={t('nav.support')} title={t('stub.support.title')} body={t('stub.support.body')}>
+<SimplePage name={t('nav.support')} title={t('stub.support.title')} body={t('stub.support.body')} description={t('meta.support')}>
   <EmailLink user="support" class="nedaa-button" />
   <a class="nedaa-button nedaa-button--outline" href={`https://github.com/${gh.fullName}/issues/new`} rel="noopener noreferrer">
     GitHub Issues
