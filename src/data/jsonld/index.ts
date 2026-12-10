@@ -11,6 +11,18 @@ import quranReader from './quran-reader';
 import islamicTypography from './islamic-typography';
 import buildingAQuranApp from './building-a-quran-app';
 import accessibility from './accessibility';
+import arPrayerTimes from './ar/prayer-times';
+import arPrayerAlarm from './ar/prayer-alarm';
+import arAthkar from './ar/athkar';
+import arQadaTracker from './ar/qada-tracker';
+import arComparisonPrivacyAdsOpenness from './ar/comparison-privacy-ads-openness';
+import arMuslimProAlternative from './ar/muslim-pro-alternative';
+import arAlarmReliabilityMethodology from './ar/alarm-reliability-methodology';
+import arAthkarDatasetBenchmark from './ar/athkar-dataset-benchmark';
+import arQuranReader from './ar/quran-reader';
+import arIslamicTypography from './ar/islamic-typography';
+import arBuildingAQuranApp from './ar/building-a-quran-app';
+import arAccessibility from './ar/accessibility';
 
 // Structured data has to describe what the reader sees, so each block belongs
 // to the language it was written in. A page with no block in its own language
@@ -29,5 +41,19 @@ export const jsonLdBySlug: Partial<Record<Locale, Record<string, unknown>>> = {
     'islamic-typography': islamicTypography,
     'building-a-quran-app': buildingAQuranApp,
     accessibility,
+  },
+  ar: {
+    'prayer-times': arPrayerTimes,
+    'prayer-alarm': arPrayerAlarm,
+    athkar: arAthkar,
+    'qada-tracker': arQadaTracker,
+    'comparison-privacy-ads-openness': arComparisonPrivacyAdsOpenness,
+    'muslim-pro-alternative': arMuslimProAlternative,
+    'alarm-reliability-methodology': arAlarmReliabilityMethodology,
+    'athkar-dataset-benchmark': arAthkarDatasetBenchmark,
+    'quran-reader': arQuranReader,
+    'islamic-typography': arIslamicTypography,
+    'building-a-quran-app': arBuildingAQuranApp,
+    accessibility: arAccessibility,
   },
 };
