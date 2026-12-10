@@ -83,12 +83,8 @@ const lapse: Record<Theme, () => Promise<void>> = {
 set(current());
 
 let turning = false;
-button?.addEventListener('click', async () => {
-  if (turning) return;
-  const next: Theme = current() === 'dark' ? 'light' : 'dark';
-  try {
-    localStorage.setItem('nedaa.theme', next);
-  } catch {}
+const turn = async (next: Theme) => {
+  if (turning || next === current()) return;
   if (calm || !layer('l-asr')) return set(next);
   turning = true;
   try {
@@ -97,4 +93,24 @@ button?.addEventListener('click', async () => {
     delete root.dataset.lapse;
     turning = false;
   }
+};
+
+button?.addEventListener('click', () => {
+  const next: Theme = current() === 'dark' ? 'light' : 'dark';
+  try {
+    localStorage.setItem('nedaa.theme', next);
+  } catch {}
+  void turn(next);
+});
+
+// Until the reader picks a theme, follow the system live.
+const saved = () => {
+  try {
+    return localStorage.getItem('nedaa.theme');
+  } catch {
+    return null;
+  }
+};
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+  if (!saved()) void turn(e.matches ? 'dark' : 'light');
 });
