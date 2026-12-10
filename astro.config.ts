@@ -3,6 +3,7 @@ import sitemap from '@astrojs/sitemap';
 import { satteri } from '@astrojs/markdown-satteri';
 import { referralLinks } from './src/lib/referral';
 import { dropTitle } from './src/lib/drop-title';
+import { isFallbackPath } from './src/i18n/routes';
 
 const SITE = 'https://nedaa.app';
 
@@ -12,6 +13,7 @@ export default defineConfig({
   trailingSlash: 'always',
   integrations: [
     sitemap({
+      filter: (page) => !isFallbackPath(new URL(page).pathname),
       i18n: {
         defaultLocale: 'en',
         locales: { en: 'en', ar: 'ar', ms: 'ms', ur: 'ur' },
@@ -24,7 +26,8 @@ export default defineConfig({
   i18n: {
     defaultLocale: 'en',
     locales: ['en', 'ar', 'ms', 'ur'],
-    routing: { prefixDefaultLocale: false },
+    fallback: { ms: 'en', ur: 'en' },
+    routing: { prefixDefaultLocale: false, fallbackType: 'redirect' },
   },
   build: {
     inlineStylesheets: 'always',
