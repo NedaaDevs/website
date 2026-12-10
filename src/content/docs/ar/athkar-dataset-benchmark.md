@@ -4,12 +4,6 @@ locale: ar
 published: true
 last_updated: 2026-05-10
 description: طريقة يستطيع أي أحد تكرارها ليعرف كم ذِكرًا من كتاب حصن المسلم في أي تطبيق للأذكار. فيها أرقام نِداء من قاعدة بياناته المنشورة، 267 ذِكرًا في 132 بابًا، وطريقة إرسال أرقام التطبيقات الأخرى.
-canonical: https://nedaa.app/ar/docs/athkar-dataset-benchmark
-hreflang:
-  - lang: ar
-    href: https://nedaa.app/ar/docs/athkar-dataset-benchmark
-  - lang: en
-    href: https://nedaa.app/docs/athkar-dataset-benchmark
 ---
 
 # كم ذِكرًا من حصن المسلم في تطبيق الأذكار الذي تستخدمه؟

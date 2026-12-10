@@ -4,12 +4,6 @@ locale: en
 published: true
 last_updated: 2026-05-10
 description: A reproducible protocol for measuring whether prayer-time apps actually wake you up. Why most "alarm" features in Islamic apps are notifications. The technical difference between AlarmKit, critical notifications, and Android exact alarms. Methodology + Nedaa's implementation as the reference case.
-canonical: https://nedaa.app/docs/alarm-reliability-methodology
-hreflang:
-  - lang: en
-    href: https://nedaa.app/docs/alarm-reliability-methodology
-  - lang: ar
-    href: https://nedaa.app/ar/docs/alarm-reliability-methodology
 ---
 
 # How to actually measure whether a Fajr alarm wakes you

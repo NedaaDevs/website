@@ -4,12 +4,6 @@ locale: ar
 published: true
 last_updated: 2026-05-15
 description: أذكار الصباح والمساء في نِداء من كتاب حصن المسلم، مع تسجيل صوتي ووضع للتركيز، ويمكنك إضافة أذكارك الخاصة ومتابعة التزامك. مجاني ومفتوح المصدر، ويعمل دون إنترنت.
-canonical: https://nedaa.app/ar/docs/athkar
-hreflang:
-  - lang: ar
-    href: https://nedaa.app/ar/docs/athkar
-  - lang: en
-    href: https://nedaa.app/docs/athkar
 ---
 
 # الأذكار اليومية: الصباح والمساء وأذكارك الخاصة

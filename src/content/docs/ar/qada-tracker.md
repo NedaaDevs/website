@@ -4,12 +4,6 @@ locale: ar
 published: true
 last_updated: 2026-05-15
 description: قسم قضاء الصيام في نِداء يحسب ما بقي عليك من أيام رمضان، ويذكّرك بقضائها قبل رمضان القادم. مجاني ومفتوح المصدر، بلا إعلانات ولا حساب.
-canonical: https://nedaa.app/ar/docs/qada-tracker
-hreflang:
-  - lang: ar
-    href: https://nedaa.app/ar/docs/qada-tracker
-  - lang: en
-    href: https://nedaa.app/docs/qada-tracker
 ---
 
 # قضاء الصيام: اعرف كم بقي عليك من رمضان

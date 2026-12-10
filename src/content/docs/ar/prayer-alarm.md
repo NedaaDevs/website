@@ -4,12 +4,6 @@ locale: ar
 published: true
 last_updated: 2026-05-15
 description: "منبّها الفجر والجمعة في نِداء يستخدمان منبّه النظام الحقيقي بدل الإشعارات: Apple AlarmKit على آيفون iOS 26، ومنبّه النظام على أندرويد. مع مهام استيقاظ، وصوت أذانٍ مخصّص، ونسخةٍ لأجهزة هواوي بلا خدمات قوقل."
-canonical: https://nedaa.app/ar/docs/prayer-alarm
-hreflang:
-  - lang: ar
-    href: https://nedaa.app/ar/docs/prayer-alarm
-  - lang: en
-    href: https://nedaa.app/docs/prayer-alarm
 ---
 
 # منبّه صلاة يوقظك حقًّا

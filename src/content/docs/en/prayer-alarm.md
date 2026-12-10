@@ -4,12 +4,6 @@ locale: en
 published: true
 last_updated: 2026-05-10
 description: "Nedaa's Fajr and Jummah alarms use real OS-level alarms instead of notifications: Apple AlarmKit on iOS 26+ and a native foreground alarm service on Android. Wake-up tasks, custom Athan sounds, Huawei build for non-GMS devices."
-canonical: https://nedaa.app/docs/prayer-alarm
-hreflang:
-  - lang: en
-    href: https://nedaa.app/docs/prayer-alarm
-  - lang: ar
-    href: https://nedaa.app/ar/docs/prayer-alarm
 ---
 
 # A prayer alarm that actually wakes you

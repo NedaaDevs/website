@@ -4,12 +4,6 @@ locale: en
 published: true
 last_updated: 2026-08-25
 description: A category-level comparison of how Muslim prayer-time and athkar apps handle data collection, advertising, paywalls, and source transparency. Where Nedaa fits.
-canonical: https://nedaa.app/docs/comparison-privacy-ads-openness
-hreflang:
-  - lang: en
-    href: https://nedaa.app/docs/comparison-privacy-ads-openness
-  - lang: ar
-    href: https://nedaa.app/ar/docs/comparison-privacy-ads-openness
 ---
 
 # How Islamic prayer-time apps differ on privacy, ads, and openness

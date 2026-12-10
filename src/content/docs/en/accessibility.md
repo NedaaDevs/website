@@ -4,12 +4,6 @@ locale: en
 published: true
 last_updated: 2026-12-08
 description: How Nedaa works with VoiceOver and TalkBack, larger text, Reduce Motion and Reduce Transparency, and what it does not do yet.
-canonical: https://nedaa.app/docs/accessibility/
-hreflang:
-  - lang: en
-    href: https://nedaa.app/docs/accessibility/
-  - lang: ar
-    href: https://nedaa.app/ar/docs/accessibility/
 ---
 
 # Accessibility in Nedaa: screen readers, text size and motion

@@ -4,12 +4,6 @@ locale: en
 published: true
 last_updated: 2026-05-10
 description: Nedaa's Qada tracker counts down your missed Ramadan fasts and reminds you to make them up before next Ramadan. Free, open source, no data collection, no selling.
-canonical: https://nedaa.app/docs/qada-tracker
-hreflang:
-  - lang: en
-    href: https://nedaa.app/docs/qada-tracker
-  - lang: ar
-    href: https://nedaa.app/ar/docs/qada-tracker
 ---
 
 # Qada Fasting Tracker: count down your missed Ramadan fasts

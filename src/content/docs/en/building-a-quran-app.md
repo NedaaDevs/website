@@ -4,12 +4,6 @@ locale: en
 published: true
 last_updated: 2026-12-09
 description: Most serious Quran apps render the mushaf page as an image rather than as text, and nobody tells you that before you start. What we got wrong on the first attempt, the three pieces a mushaf reader is made of, and the open-source tool that renders the pages.
-canonical: https://nedaa.app/docs/building-a-quran-app
-hreflang:
-  - lang: en
-    href: https://nedaa.app/docs/building-a-quran-app
-  - lang: ar
-    href: https://nedaa.app/ar/docs/building-a-quran-app
 ---
 
 # Building a Quran app? Start with images, not fonts

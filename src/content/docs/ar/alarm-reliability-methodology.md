@@ -4,12 +4,6 @@ locale: ar
 published: true
 last_updated: 2026-05-10
 description: طريقة يستطيع أي أحد تكرارها ليعرف هل يوقظه منبّه الفجر في تطبيق الصلاة. نشرح الفرق بين المنبّه الحقيقي والإشعار، وخطوات الاختبار في 30 يومًا، وكيف يعمل منبّه نِداء على آيفون وأندرويد.
-canonical: https://nedaa.app/ar/docs/alarm-reliability-methodology
-hreflang:
-  - lang: ar
-    href: https://nedaa.app/ar/docs/alarm-reliability-methodology
-  - lang: en
-    href: https://nedaa.app/docs/alarm-reliability-methodology
 ---
 
 # هل يوقظك منبّه الفجر فعلًا؟ طريقة لقياس ذلك
