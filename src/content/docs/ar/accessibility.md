@@ -4,12 +4,6 @@ locale: ar
 published: true
 last_updated: 2026-12-08
 description: كيف يعمل نِداء مع VoiceOver و TalkBack ومع الخط الكبير وإعدادَي تقليل الحركة وتقليل الشفافية، وما الذي لم يدعمه بعد.
-canonical: https://nedaa.app/ar/docs/accessibility/
-hreflang:
-  - lang: ar
-    href: https://nedaa.app/ar/docs/accessibility/
-  - lang: en
-    href: https://nedaa.app/docs/accessibility/
 ---
 
 # تسهيلات الاستخدام في نِداء: قارئ الشاشة وحجم الخط والحركة

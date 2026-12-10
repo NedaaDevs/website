@@ -4,12 +4,6 @@ locale: ar
 published: true
 last_updated: 2026-05-15
 description: يحسب نِداء مواقيت الصلاة في أي مكان في العالم بـ23 طريقة حساب يتيحها Aladhan (رابطة العالم الإسلامي، أم القرى، ISNA، كراتشي، المصرية، ديانت، JAKIM، Kemenag، وغيرها)، مع خيار مخصص لزاويتَي الفجر والعشاء. مجاني ومفتوح المصدر، ويعمل دون إنترنت.
-canonical: https://nedaa.app/ar/docs/prayer-times
-hreflang:
-  - lang: ar
-    href: https://nedaa.app/ar/docs/prayer-times
-  - lang: en
-    href: https://nedaa.app/docs/prayer-times
 ---
 
 # مواقيت صلاة دقيقة في أي مكان

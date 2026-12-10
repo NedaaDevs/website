@@ -4,12 +4,6 @@ locale: ar
 published: true
 last_updated: 2026-12-09
 description: أكثر تطبيقات المصحف الجادّة تعرض الصفحة صورة ولا تكتبها بخط، ولا يخبرك أحد بذلك قبل أن تبدأ. نشرح ما أخطأنا فيه في أول محاولة، والأجزاء الثلاثة التي يتكوّن منها تطبيق المصحف، والأداة المنشورة التي تصنع صور الصفحات.
-canonical: https://nedaa.app/ar/docs/building-a-quran-app
-hreflang:
-  - lang: ar
-    href: https://nedaa.app/ar/docs/building-a-quran-app
-  - lang: en
-    href: https://nedaa.app/docs/building-a-quran-app
 ---
 
 # تريد أن تبني تطبيق مصحف؟ ابدأ بالصور لا بالخطوط

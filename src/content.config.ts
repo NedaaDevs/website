@@ -16,10 +16,6 @@ const docs = defineCollection({
     locale: z.enum(['en', 'ar', 'ms', 'ur']).optional(),
     last_updated: z.coerce.date().optional(),
     description: z.string().optional(),
-    canonical: z.url().optional(),
-    hreflang: z
-      .array(z.object({ lang: z.string(), href: z.url() }))
-      .optional(),
   }),
 });
 

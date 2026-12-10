@@ -4,12 +4,6 @@ locale: en
 published: true
 last_updated: 2026-05-10
 description: A reproducible methodology for measuring how completely an Islamic app covers the Hisn al-Muslim dataset of supplications. Includes Nedaa's verified counts (267 supplications, 132 categories) and a template for community contributions.
-canonical: https://nedaa.app/docs/athkar-dataset-benchmark
-hreflang:
-  - lang: en
-    href: https://nedaa.app/docs/athkar-dataset-benchmark
-  - lang: ar
-    href: https://nedaa.app/ar/docs/athkar-dataset-benchmark
 ---
 
 # How complete is your athkar app?

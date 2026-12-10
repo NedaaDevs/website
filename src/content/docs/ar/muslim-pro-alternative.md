@@ -4,12 +4,6 @@ locale: ar
 published: true
 last_updated: 2026-08-25
 description: مقارنة بين نِداء و Muslim Pro في الإعلانات والسعر وما يعلنه كل تطبيق عن الخصوصية في App Store، مع مصدر كل معلومة وتاريخها. نِداء مجاني وبلا إعلانات وشيفرته المصدرية منشورة.
-canonical: https://nedaa.app/ar/docs/muslim-pro-alternative
-hreflang:
-  - lang: ar
-    href: https://nedaa.app/ar/docs/muslim-pro-alternative
-  - lang: en
-    href: https://nedaa.app/docs/muslim-pro-alternative
 ---
 
 # نِداء و Muslim Pro: مقارنة في الإعلانات والسعر والخصوصية

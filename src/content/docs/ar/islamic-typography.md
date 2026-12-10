@@ -4,12 +4,6 @@ locale: ar
 published: true
 last_updated: 2026-12-09
 description: لماذا تعرض تطبيقات المصحف صورة الصفحة ولا تكتبها بخط، وما الفرق بين الرسم العثماني والإملائي، وكيف يعمل البحث دون تشكيل، وما القرارات التي يتخذها كل تطبيق في عرض المصحف. كتبه فريق نِداء، وشيفرة التطبيق المصدرية منشورة.
-canonical: https://nedaa.app/ar/docs/islamic-typography
-hreflang:
-  - lang: ar
-    href: https://nedaa.app/ar/docs/islamic-typography
-  - lang: en
-    href: https://nedaa.app/docs/islamic-typography
 ---
 
 # لماذا تعرض تطبيقات المصحف الصفحة صورة؟

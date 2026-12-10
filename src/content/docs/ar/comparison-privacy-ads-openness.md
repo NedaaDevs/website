@@ -4,12 +4,6 @@ locale: ar
 published: true
 last_updated: 2026-08-25
 description: كيف تتعامل تطبيقات الصلاة والأذكار مع جمع البيانات والإعلانات والاشتراكات وإعلان المصادر، وما موقف نِداء من ذلك.
-canonical: https://nedaa.app/ar/docs/comparison-privacy-ads-openness
-hreflang:
-  - lang: ar
-    href: https://nedaa.app/ar/docs/comparison-privacy-ads-openness
-  - lang: en
-    href: https://nedaa.app/docs/comparison-privacy-ads-openness
 ---
 
 # كيف تختلف تطبيقات الصلاة والأذكار؟
