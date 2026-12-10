@@ -4,6 +4,7 @@ import Sky from '@/components/home/Sky.astro';
 import Skyline from '@/components/home/Skyline.astro';
 import Stars from '@/components/home/Stars.astro';
 import Feature from '@/components/home/Feature.astro';
+import LanguageList from '@/components/LanguageList.astro';
 import release from '@/data/release.json';
 import homeJsonLd from '@/data/jsonld/home';
 import { getLangFromUrl, useTranslations, useTranslatedPath } from '@/i18n/utils';
@@ -138,6 +139,18 @@ const stores = [
       </div>
       <Skyline />
     </section>
+
+    <section class="nedaa-screen" aria-labelledby="translate" data-hour="5">
+      <div class="nedaa-feature nedaa-feature--screen home-langs">
+        <div class="nedaa-feature__text">
+          <h2 class="nedaa-feature__headline" id="translate" data-rise>{t('langs.title')}</h2>
+          <p class="nedaa-feature__explanation" data-rise>{t('langs.body')}</p>
+        </div>
+        <div class="home-langs__list" data-rise="fade">
+          <LanguageList />
+        </div>
+      </div>
+    </section>
   </main>
 </Layout>
 
@@ -151,6 +164,26 @@ const stores = [
   .home-also {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--nedaa-feature-screen-gap);
+  }
+
+  /* The languages: what is asked on one side, the list on the other. */
+  .home-langs {
+    align-items: start;
+  }
+
+  .home-langs :global(.site-langs) {
+    margin-block-start: 0;
+  }
+
+  .home-langs :global(.site-langs > li:first-child) {
+    padding-block-start: 0;
+  }
+
+  @media (min-width: 35rem) {
+    .home-langs {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: center;
+    }
   }
 </style>
 
