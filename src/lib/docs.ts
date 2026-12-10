@@ -3,7 +3,7 @@ import type { Locale } from "@/i18n/types";
 
 export type Doc = CollectionEntry<"docs">;
 
-/** Derive locale + slug from `<locale>/<slug>` ids when frontmatter omits them. */
+/** The glob loader names entries by path: `<locale>/<slug>`. */
 const splitId = (id: string): { locale: Locale; slug: string } => {
   const [first, ...rest] = id.split("/");
   if (first === "en" || first === "ar" || first === "ms" || first === "ur") {
@@ -16,7 +16,7 @@ export const docMeta = (doc: Doc): { locale: Locale; slug: string } => {
   const fromPath = splitId(doc.id);
   return {
     locale: doc.data.locale ?? fromPath.locale,
-    slug: doc.data.slug ?? fromPath.slug,
+    slug: fromPath.slug,
   };
 };
 
