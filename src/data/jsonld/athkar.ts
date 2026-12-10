@@ -26,7 +26,7 @@ export default
           "name": "What dataset does Nedaa use for the athkar text?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The Hisn al-Muslim compilation by Sa'id ibn Ali ibn Wahaf al-Qahtani — the standard reference for morning, evening, and occasion-based supplications. The text is bundled in the app and works without internet."
+            "text": "The Hisn al-Muslim compilation by Sa'id ibn Ali ibn Wahaf al-Qahtani, the reference most Muslims use for morning, evening, and occasion-based supplications. The text is bundled in the app and works without internet."
           }
         },
         {
@@ -34,7 +34,7 @@ export default
           "name": "Can I listen to the athkar instead of reading them?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Each entry has audio recitation. One reciter ships today, with more being added. Audio plays through native media controls (lock screen, Bluetooth/AirPods) and works offline once downloaded."
+            "text": "Yes. Each entry has audio recitation. One reciter ships today, with more being added. Audio plays through native iOS/Android media controls (lock screen, AirPods, Bluetooth) and works offline once downloaded."
           }
         },
         {
@@ -42,7 +42,7 @@ export default
           "name": "Can I add my own athkar?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Custom athkar lets you add any supplication, verse, or remembrance not in Hisn al-Muslim. They live locally on your device."
+            "text": "Yes. The custom athkar feature lets you add any supplication, verse, or remembrance that isn't in Hisn al-Muslim. Custom athkar appear alongside the built-in ones and live locally on your device."
           }
         },
         {
@@ -50,7 +50,7 @@ export default
           "name": "Does the streak system gamify worship?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. Streaks are a habit-support tool with pause/resume so illness, travel, or post-natal recovery don't break it punitively. There are no badges, leaderboards, or level-up framing."
+            "text": "No. Streaks support a habit and nothing more: current streak, longest streak, and pause/resume so illness, travel, or post-natal recovery do not break it. There are no badges, leaderboards, or \"level up\" framing."
           }
         },
         {
@@ -58,7 +58,7 @@ export default
           "name": "Does Athkar work offline?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. The text is bundled with the app. Audio works offline once downloaded."
+            "text": "Yes. The text is bundled. Audio works offline once you've downloaded the reciter you want."
           }
         },
         {
@@ -66,7 +66,15 @@ export default
           "name": "Does Nedaa sell my data?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. Nedaa does not collect personal data and has nothing to sell. No advertising or tracking SDKs. There is no crash or analytics SDK; diagnostic logs stay on-device unless you share them."
+            "text": "No. Nedaa does not collect personal data and has nothing to sell. No advertising or tracking SDKs. There is no crash or analytics SDK; diagnostic logs stay on-device unless you share them. The source is open for audit."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Nedaa free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Free, no ads, no paywalls, no subscriptions, no premium tier."
           }
         }
       ]
