@@ -18,7 +18,7 @@ export default {
   "meta.privacy":
     "Nedaa tidak memerlukan akaun dan tidak memaparkan iklan. Lihat data yang dikumpul dan yang tidak, sebab setiap kebenaran diminta, dan apa yang berlaku jika anda menolak.",
   "home.cta": "Dapatkan Nedaa",
-  "home.hero.facts": "Percuma · tanpa iklan · tanpa akaun",
+  "home.hero.facts": "Sumber terbuka. Tanpa iklan, tanpa akaun.",
   "home.alarm.title": "Penggera sebenar. Bukan pemberitahuan.",
   "home.alarm.text":
     "Ia berbunyi seperti penggera jam anda dan terus berbunyi sehingga anda menghentikannya.",
