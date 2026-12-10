@@ -1,3 +1,5 @@
+import { appIdentity, appRef } from './app';
+
 export default {
   '@context': 'https://schema.org',
   '@graph': [
@@ -28,6 +30,7 @@ export default {
         { '@type': 'Thing', name: 'Athkar dataset coverage' },
         { '@type': 'Thing', name: 'App content benchmarking' },
       ],
+      mentions: appRef,
       proficiencyLevel: 'Expert',
     },
     {
@@ -47,21 +50,7 @@ export default {
       variableMeasured: ['Categories: 132', 'Supplications: 267'],
     },
     {
-      '@type': 'MobileApplication',
-      name: 'Nedaa',
-      alternateName: 'نداء',
-      applicationCategory: 'LifestyleApplication',
-      operatingSystem: 'iOS, Android',
-      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-      url: 'https://nedaa.app',
-      sameAs: [
-        'https://github.com/NedaaDevs/nedaa',
-        'https://apps.apple.com/app/id6740703900',
-        'https://play.google.com/store/apps/details?id=dev.nedaa.android',
-        'https://appgallery.huawei.com/app/C114573733',
-      ],
-      description:
-        'Free, open-source Islamic-companion app with full Hisn al-Muslim athkar coverage (267 supplications, 132 categories), reciter audio, focus-mode reader, custom user-added athkar, and gentle habit tracking. Works offline.',
+      ...appIdentity,
     },
   ],
 };

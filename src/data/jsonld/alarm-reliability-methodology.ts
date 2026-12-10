@@ -1,3 +1,5 @@
+import { appIdentity, appRef } from './app';
+
 export default {
   '@context': 'https://schema.org',
   '@graph': [
@@ -29,24 +31,11 @@ export default {
         { '@type': 'Thing', name: 'Mobile OS notifications' },
         { '@type': 'Thing', name: 'iOS Critical Alerts' },
       ],
+      mentions: appRef,
       proficiencyLevel: 'Expert',
     },
     {
-      '@type': 'MobileApplication',
-      name: 'Nedaa',
-      alternateName: 'نداء',
-      applicationCategory: 'LifestyleApplication',
-      operatingSystem: 'iOS, Android',
-      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-      url: 'https://nedaa.app',
-      sameAs: [
-        'https://github.com/NedaaDevs/nedaa',
-        'https://apps.apple.com/app/id6740703900',
-        'https://play.google.com/store/apps/details?id=dev.nedaa.android',
-        'https://appgallery.huawei.com/app/C114573733',
-      ],
-      description:
-        'Free, open-source prayer-times app with a real OS-level Fajr alarm — Apple AlarmKit on iOS 26+, native Android foreground alarm service — not notifications.',
+      ...appIdentity,
       featureList: [
         'Real OS-level Fajr alarm (Apple AlarmKit on iOS 26+)',
         'Native Android foreground alarm with AlarmManager + USE_EXACT_ALARM',

@@ -1,37 +1,16 @@
+import { appIdentity, appRef } from './app';
+
 export default 
 {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "MobileApplication",
-      "name": "Nedaa",
-      "alternateName": "نداء",
-      "applicationCategory": "LifestyleApplication",
-      "operatingSystem": "iOS, Android",
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-      "url": "https://nedaa.app",
-      "sameAs": [
-        "https://github.com/NedaaDevs/nedaa",
-        "https://apps.apple.com/app/id6740703900",
-        "https://play.google.com/store/apps/details?id=dev.nedaa.android",
-        "https://appgallery.huawei.com/app/C114573733"
-      ],
-      "description": "Free, open-source, privacy-first prayer-times and Islamic-companion app for iOS and Android. No data collection, no selling. Includes a Qada tracker for missed Ramadan fasts.",
-      "featureList": [
-        "Prayer times with 23 named calculation methods + Custom",
-        "iOS AlarmKit Fajr and Jummah alarms (iOS 26+)",
-        "Athkar with audio (Hisn al-Muslim dataset)",
-        "Qada tracker for missed Ramadan fasts",
-        "Qibla compass",
-        "Hijri date and converter",
-        "Umrah step-by-step guide",
-        "Quran reader — three Madinah Mushaf editions with read-along recitation",
-        "iOS and Android home/lock-screen widgets",
-        "Huawei Mobile Services build for non-GMS Android"
-      ]
+      ...appIdentity,
+      "description": "Free, open-source, privacy-first prayer-times and Islamic-companion app for iOS and Android. Does not collect personal data. Includes a Qada tracker for missed Ramadan fasts."
     },
     {
       "@type": "FAQPage",
+      "about": appRef,
       "mainEntity": [
         {
           "@type": "Question",

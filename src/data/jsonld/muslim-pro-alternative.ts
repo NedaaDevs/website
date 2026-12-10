@@ -1,3 +1,5 @@
+import { appIdentity, appRef } from './app';
+
 export default {
   '@context': 'https://schema.org',
   '@graph': [
@@ -23,6 +25,7 @@ export default {
         '@id': 'https://nedaa.app/docs/muslim-pro-alternative',
       },
       about: [
+        appRef,
         { '@type': 'Thing', name: 'Data privacy' },
         { '@type': 'Thing', name: 'Mobile advertising' },
         { '@type': 'Thing', name: 'App pricing models' },
@@ -31,21 +34,7 @@ export default {
       ],
     },
     {
-      '@type': 'MobileApplication',
-      name: 'Nedaa',
-      alternateName: 'نداء',
-      applicationCategory: 'LifestyleApplication',
-      operatingSystem: 'iOS, Android',
-      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-      url: 'https://nedaa.app',
-      sameAs: [
-        'https://github.com/NedaaDevs/nedaa',
-        'https://apps.apple.com/app/id6740703900',
-        'https://play.google.com/store/apps/details?id=dev.nedaa.android',
-        'https://appgallery.huawei.com/app/C114573733',
-      ],
-      description:
-        'Free, open-source, privacy-first prayer-times and Islamic-companion app. No accounts, no cloud sync, no advertising, no third-party tracking SDKs. Sources publicly disclosed.',
+      ...appIdentity,
     },
   ],
 };
