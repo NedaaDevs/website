@@ -44,10 +44,10 @@ const note = (l: LanguageProgress) =>
     <>
       <ul class="site-list site-langs">
         <li>
-          <h3>
+          <p class="site-langs__name">
             <span lang="en" dir="ltr">{languages.en}</span>
             {alsoName('en', languages.en) && <span class="site-langs__also">{alsoName('en', languages.en)}</span>}
-          </h3>
+          </p>
           <p class="site-langs__share"><small>{t('langs.base')}</small></p>
           <p class="site-langs__note">{t('langs.baseNote')}</p>
           <div class="site-langs__line" aria-hidden="true"><span style="--share:100" /></div>
@@ -57,10 +57,10 @@ const note = (l: LanguageProgress) =>
           const also = alsoName(l.id, own);
           return (
             <li>
-              <h3>
+              <p class="site-langs__name">
                 <a href={`${CROWDIN_URL}/${l.id}`} rel="noopener noreferrer" lang={base(l.id)} dir={l.dir}>{own}</a>
                 {also && <span class="site-langs__also">{also}</span>}
-              </h3>
+              </p>
               <p class="site-langs__share">
                 <span dir="ltr">{l.share}%</span> <small>{t('langs.translated')}</small>
               </p>
@@ -70,7 +70,7 @@ const note = (l: LanguageProgress) =>
           );
         })}
         <li class="site-langs__ask">
-          <h3>{t('langs.missing')}</h3>
+          <p class="site-langs__name">{t('langs.missing')}</p>
           <p class="site-langs__note">
             <a href={`${CROWDIN_URL}/discussions`} rel="noopener noreferrer">{t('langs.ask')}</a>
           </p>
@@ -114,12 +114,14 @@ const note = (l: LanguageProgress) =>
     border-block-start: 0;
   }
 
-  .site-langs h3 {
+  /* A row's name is a label, not a heading: the screen's h2 already names the list. */
+  .site-langs .site-langs__name {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
     column-gap: var(--nedaa-space-inline);
     margin: 0;
+    color: inherit;
     font-size: var(--nedaa-type-headline-size);
     font-weight: var(--nedaa-type-headline-weight);
     line-height: var(--nedaa-line-height-headline);
