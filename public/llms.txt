@@ -26,6 +26,13 @@ Every page has an Arabic version under `/ar/`, written for Arabic readers.
 - [المصحف](https://nedaa.app/ar/docs/quran-reader/): النسخة العربية لصفحة المصحف.
 - [تسهيلات الاستخدام](https://nedaa.app/ar/docs/accessibility/): النسخة العربية لصفحة تسهيلات الاستخدام.
 
+## Malay and Urdu versions
+
+The home page and four site pages also exist in Malay under `/ms/` and in Urdu under `/ur/`. The docs and the privacy policy are in English and Arabic only.
+
+- [Malay](https://nedaa.app/ms/): [Download](https://nedaa.app/ms/download/), [Privacy stance](https://nedaa.app/ms/privacy-stance/), [Open source](https://nedaa.app/ms/open/), [Support](https://nedaa.app/ms/support/).
+- [Urdu](https://nedaa.app/ur/): [Download](https://nedaa.app/ur/download/), [Privacy stance](https://nedaa.app/ur/privacy-stance/), [Open source](https://nedaa.app/ur/open/), [Support](https://nedaa.app/ur/support/).
+
 ## Comparison and research
 
 - [How Islamic prayer-time apps differ on privacy, ads, and openness](https://nedaa.app/docs/comparison-privacy-ads-openness/): category-level comparison framework — four dimensions (data collection, advertising, pricing, source transparency) with "questions to ask of any app you're considering." ([AR](https://nedaa.app/ar/docs/comparison-privacy-ads-openness/))
