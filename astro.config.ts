@@ -10,7 +10,14 @@ export default defineConfig({
   site: SITE,
   output: 'static',
   trailingSlash: 'always',
-  integrations: [sitemap()],
+  integrations: [
+    sitemap({
+      i18n: {
+        defaultLocale: 'en',
+        locales: { en: 'en', ar: 'ar', ms: 'ms', ur: 'ur' },
+      },
+    }),
+  ],
   markdown: {
     processor: satteri({ hastPlugins: [dropTitle(), referralLinks(new URL(SITE).hostname)] }),
   },
