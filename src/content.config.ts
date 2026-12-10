@@ -12,12 +12,7 @@ const docs = defineCollection({
      * so newly-imported drafts never leak to production.
      */
     published: z.boolean().default(false),
-    /**
-     * `slug` and `locale` default to the file path: `<locale>/<slug>.md`.
-     * Override in frontmatter only if you need a different URL or are
-     * placing the file outside the locale folders.
-     */
-    slug: z.string().optional(),
+    /** Defaults to the folder: `<locale>/<slug>.md`. */
     locale: z.enum(['en', 'ar', 'ms', 'ur']).optional(),
     last_updated: z.coerce.date().optional(),
     description: z.string().optional(),
