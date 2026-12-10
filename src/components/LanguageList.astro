@@ -1,12 +1,12 @@
 ---
 import DocDate from '@/components/DocDate.astro';
 import progress from '@/data/crowdin-progress.json';
-import { getLangFromUrl, languages, useTranslations } from '@/i18n/utils';
+import { siteLocale, languages, useTranslations } from '@/i18n/utils';
 import { wordsLeft } from '@/i18n/wordsLeft';
 import type { LanguageProgress } from '@/lib/api/crowdin';
 import { CROWDIN_URL } from '@/lib/links';
 
-const lang = getLangFromUrl(Astro.url);
+const lang = siteLocale(Astro.currentLocale);
 const t = useTranslations(lang);
 
 const { fetchedAt, languages: rows } = progress as {

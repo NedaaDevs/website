@@ -1,10 +1,10 @@
 ---
 import Layout from '@/layouts/Layout.astro';
-import { getLangFromUrl, pageTitle, useTranslatedPath, useTranslations } from '@/i18n/utils';
+import { siteLocale, pageTitle, useTranslatedPath, useTranslations } from '@/i18n/utils';
 import { getPublishedDocs, docMeta } from '@/lib/docs';
 import DocDate from '@/components/DocDate.astro';
 
-const lang = getLangFromUrl(Astro.url);
+const lang = siteLocale(Astro.currentLocale);
 const t = useTranslations(lang);
 const path = useTranslatedPath(lang);
 

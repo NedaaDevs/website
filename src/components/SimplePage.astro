@@ -1,10 +1,10 @@
 ---
 import Layout from '@/layouts/Layout.astro';
-import { getLangFromUrl, pageTitle, useTranslations, useTranslatedPath } from '@/i18n/utils';
+import { siteLocale, pageTitle, useTranslations, useTranslatedPath } from '@/i18n/utils';
 
 type Props = { name: string; title: string; body: string; description?: string; noindex?: boolean };
 const { name, title, body, description, noindex } = Astro.props;
-const lang = getLangFromUrl(Astro.url);
+const lang = siteLocale(Astro.currentLocale);
 const t = useTranslations(lang);
 const path = useTranslatedPath(lang);
 ---

@@ -1,9 +1,9 @@
 ---
 import SimplePage from '@/components/SimplePage.astro';
 import gh from '@/data/github.json';
-import { getLangFromUrl, useTranslatedPath, useTranslations } from '@/i18n/utils';
+import { siteLocale, useTranslatedPath, useTranslations } from '@/i18n/utils';
 
-const lang = getLangFromUrl(Astro.url);
+const lang = siteLocale(Astro.currentLocale);
 const t = useTranslations(lang);
 const path = useTranslatedPath(lang);
 const repo = `https://github.com/${gh.fullName}`;

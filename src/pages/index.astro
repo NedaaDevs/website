@@ -7,9 +7,9 @@ import Feature from '@/components/home/Feature.astro';
 import LanguageList from '@/components/LanguageList.astro';
 import release from '@/data/release.json';
 import homeJsonLd from '@/data/jsonld/home';
-import { getLangFromUrl, useTranslations, useTranslatedPath } from '@/i18n/utils';
+import { siteLocale, useTranslations, useTranslatedPath } from '@/i18n/utils';
 
-const lang = getLangFromUrl(Astro.url);
+const lang = siteLocale(Astro.currentLocale);
 const t = useTranslations(lang);
 const path = useTranslatedPath(lang);
 

@@ -2,9 +2,9 @@
 import Layout from '@/layouts/Layout.astro';
 import StoreRedirect from '@/components/StoreRedirect.astro';
 import release from '@/data/release.json';
-import { getLangFromUrl, pageTitle, useTranslations } from '@/i18n/utils';
+import { siteLocale, pageTitle, useTranslations } from '@/i18n/utils';
 
-const lang = getLangFromUrl(Astro.url);
+const lang = siteLocale(Astro.currentLocale);
 const t = useTranslations(lang);
 
 const stores = [

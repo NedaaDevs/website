@@ -1,11 +1,11 @@
 ---
 import Layout from '@/layouts/Layout.astro';
-import { getLangFromUrl, pageTitle, useTranslatedPath } from '@/i18n/utils';
+import { siteLocale, pageTitle, useTranslatedPath } from '@/i18n/utils';
 import release from '@/data/release.json';
 import { gregorianShort } from '@/lib/format';
 import EmailLink from '@/components/EmailLink.astro';
 
-const lang = getLangFromUrl(Astro.url);
+const lang = siteLocale(Astro.currentLocale);
 const path = useTranslatedPath(lang);
 const lastUpdated = gregorianShort(lang, new Date(release.releaseDate));
 ---
