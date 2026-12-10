@@ -65,6 +65,8 @@ if (moving) {
       : el.dataset.rise === 'fade'
         ? 'none'
         : `translateY(${lift}px)`;
+  const duration = seconds('--nedaa-motion-sky');
+  const gap = stagger(seconds('--nedaa-motion-press'));
 
   for (const screen of screens) {
     const parts = [...screen.querySelectorAll<HTMLElement>('[data-rise]')];
@@ -78,8 +80,8 @@ if (moving) {
             el,
             { opacity: [0, 1], transform: [from(el), 'none'] },
             {
-              duration: seconds('--nedaa-motion-sky'),
-              delay: stagger(seconds('--nedaa-motion-press'))(i, parts.length),
+              duration,
+              delay: gap(i, parts.length),
               ease,
             },
           ).finished.then(() => {
