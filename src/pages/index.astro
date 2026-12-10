@@ -37,9 +37,9 @@ const stores = [
       </svg>
       <Stars />
       <div class="nedaa-horizon__copy">
-        {/* PLACEHOLDER: the headline is not written. Marketing owns it. */}
         <h1 class="nedaa-horizon__headline" id="h-hero" data-rise-now>
-          {t('home.hero.line1')}<br />{t('home.hero.line2')}
+          <span class="home-headline__line">{t('home.hero.line1')}</span>
+          <span class="home-headline__line">{t('home.hero.line2')}</span>
         </h1>
         <div class="nedaa-horizon__row" data-rise-now style="--i:2">
           <a class="nedaa-button nedaa-button--lg" href="#get">{t('home.cta')}</a>
@@ -142,6 +142,11 @@ const stores = [
 </Layout>
 
 <style>
+  /* Each line is its own block, so the browser balances it by itself when it wraps on a phone. */
+  .home-headline__line {
+    display: block;
+  }
+
   /* The list sits under its heading in one column of the page width. */
   .home-also {
     grid-template-columns: minmax(0, 1fr);

@@ -4,11 +4,10 @@ export default {
   "site.title": "Nedaa — Private prayer times, real Fajr alarm, Quran reader",
   "site.description":
     "A quiet, private, free, open-source Islamic companion: accurate prayer times, a real Fajr alarm, the Madinah Mushaf with read-along recitation, daily athkar, Qibla, and Hijri date. No ads, accounts, or trackers.",
-  // PLACEHOLDER: marketing owns the headline; these two lines are not copy.
-  "home.hero.line1": "Headline line one.",
-  "home.hero.line2": "Then line two.",
+  "home.hero.line1": "An app for every Muslim,",
+  "home.hero.line2": "made as it should be.",
   "home.cta": "Get Nedaa",
-  "home.hero.facts": "Free · no ads · no account",
+  "home.hero.facts": "Open source. No ads, no account.",
   "home.alarm.title": "A real alarm. Not a notification.",
   "home.alarm.text":
     "It rings like your clock alarm and keeps ringing until you stop it.",
