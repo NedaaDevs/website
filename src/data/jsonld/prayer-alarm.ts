@@ -1,26 +1,16 @@
+import { appIdentity, appRef } from './app';
+
 export default 
 {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "MobileApplication",
-      "name": "Nedaa",
-      "alternateName": "نداء",
-      "applicationCategory": "LifestyleApplication",
-      "operatingSystem": "iOS, Android",
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-      "url": "https://nedaa.app",
-      "sameAs": [
-        "https://github.com/NedaaDevs/nedaa",
-        "https://apps.apple.com/app/id6740703900",
-        "https://play.google.com/store/apps/details?id=dev.nedaa.android",
-        "https://appgallery.huawei.com/app/C114573733"
-      ],
+      ...appIdentity,
       "description": "Free, open-source, privacy-first prayer-times app with real OS-level Fajr and Jummah alarms — Apple AlarmKit on iOS 26+ (alarm feature requires iOS 26; not available on earlier iOS) and a native foreground alarm service on Android. In-app dismiss layer enforces wake-up challenges before the alarm stops. Includes a Huawei-only build for non-GMS devices.",
       "featureList": [
         "Real OS-level Fajr and Jummah alarms via Apple AlarmKit on iOS 26+",
         "Native Android foreground alarm service with full-screen lock-screen takeover",
-        "Wake-up challenges (tap-count or math) enforced in-app — system stop hands control to Nedaa instead of silencing",
+        "Optional wake-up tasks (tapping, math, repeat the pattern) enforced in-app — the system stop button opens the task in Nedaa instead of ending the alarm",
         "Custom Athan sound per alarm type",
         "Huawei AppGallery build with no Google Mobile Services dependencies",
         "Bypasses Do Not Disturb and silent mode"
@@ -28,6 +18,7 @@ export default
     },
     {
       "@type": "FAQPage",
+      "about": appRef,
       "mainEntity": [
         {
           "@type": "Question",

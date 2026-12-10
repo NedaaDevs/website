@@ -1,21 +1,11 @@
+import { appIdentity, appRef } from './app';
+
 export default 
 {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "MobileApplication",
-      "name": "Nedaa",
-      "alternateName": "نداء",
-      "applicationCategory": "LifestyleApplication",
-      "operatingSystem": "iOS, Android",
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-      "url": "https://nedaa.app",
-      "sameAs": [
-        "https://github.com/NedaaDevs/nedaa",
-        "https://apps.apple.com/app/id6740703900",
-        "https://play.google.com/store/apps/details?id=dev.nedaa.android",
-        "https://appgallery.huawei.com/app/C114573733"
-      ],
+      ...appIdentity,
       "description": "Free, open-source, privacy-first Islamic-companion app with morning and evening athkar from the Hisn al-Muslim dataset, reciter audio (more voices being added), focus-mode reader, custom user-added athkar, and gentle habit tracking. Works offline.",
       "featureList": [
         "Morning, evening, and occasion-based athkar (Hisn al-Muslim dataset)",
@@ -29,6 +19,7 @@ export default
     },
     {
       "@type": "FAQPage",
+      "about": appRef,
       "mainEntity": [
         {
           "@type": "Question",

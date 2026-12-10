@@ -1,21 +1,11 @@
+import { appIdentity, appRef } from './app';
+
 export default 
 {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "MobileApplication",
-      "name": "Nedaa",
-      "alternateName": "نداء",
-      "applicationCategory": "LifestyleApplication",
-      "operatingSystem": "iOS, Android",
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-      "url": "https://nedaa.app",
-      "sameAs": [
-        "https://github.com/NedaaDevs/nedaa",
-        "https://apps.apple.com/app/id6740703900",
-        "https://play.google.com/store/apps/details?id=dev.nedaa.android",
-        "https://appgallery.huawei.com/app/C114573733"
-      ],
+      ...appIdentity,
       "description": "Free, open-source, privacy-first Quran reader with three Madinah Mushaf editions from the King Fahd Glorious Qur'an Printing Complex, a reflowable text mode needing no edition download, verse and word-level read-along recitation, bookmarks, highlights, similar-verse (mutashabihat) tools, and a tajweed reference. No ads, no accounts, no subscriptions. Works offline once downloaded.",
       "featureList": [
         "Three Madinah Mushaf editions — 1405 (QCF v1), 1420 (QCF v2), 1439 (QCF v4 with tajweed colour)",
@@ -41,6 +31,7 @@ export default
     },
     {
       "@type": "FAQPage",
+      "about": appRef,
       "mainEntity": [
         {
           "@type": "Question",

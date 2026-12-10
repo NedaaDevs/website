@@ -1,3 +1,5 @@
+import { appIdentity, appRef } from './app';
+
 export default {
   '@context': 'https://schema.org',
   '@graph': [
@@ -30,23 +32,10 @@ export default {
         { '@type': 'Thing', name: 'Full-text search' },
         { '@type': 'Thing', name: 'Mobile typography' },
       ],
+      mentions: appRef,
     },
     {
-      '@type': 'MobileApplication',
-      name: 'Nedaa',
-      alternateName: 'نداء',
-      applicationCategory: 'LifestyleApplication',
-      operatingSystem: 'iOS, Android',
-      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-      url: 'https://nedaa.app',
-      sameAs: [
-        'https://github.com/NedaaDevs/nedaa',
-        'https://apps.apple.com/app/id6740703900',
-        'https://play.google.com/store/apps/details?id=dev.nedaa.android',
-        'https://appgallery.huawei.com/app/C114573733',
-      ],
-      description:
-        'Free, open-source, privacy-first prayer-times and Quran-reader app. Three Madinah Mushaf editions with word-level read-along recitation. No accounts, no cloud sync, no advertising, no third-party tracking SDKs.',
+      ...appIdentity,
     },
   ],
 };

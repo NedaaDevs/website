@@ -1,22 +1,12 @@
+import { appIdentity, appRef } from './app';
+
 export default 
 {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "MobileApplication",
-      "name": "Nedaa",
-      "alternateName": "نداء",
-      "applicationCategory": "LifestyleApplication",
-      "operatingSystem": "iOS, Android",
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-      "url": "https://nedaa.app",
-      "sameAs": [
-        "https://github.com/NedaaDevs/nedaa",
-        "https://apps.apple.com/app/id6740703900",
-        "https://play.google.com/store/apps/details?id=dev.nedaa.android",
-        "https://appgallery.huawei.com/app/C114573733"
-      ],
-      "description": "Free, open-source, privacy-first prayer-times app supporting 23 named calculation methods exposed by the Aladhan API (Muslim World League, ISNA, Umm al-Qura, Karachi, Egyptian, Diyanet, JAKIM, Kemenag, and more) plus a Custom option, plus Hanafi/standard Asr schools. Works offline. No data collection, no selling.",
+      ...appIdentity,
+      "description": "Free, open-source, privacy-first prayer-times app supporting 23 named calculation methods exposed by the Aladhan API (Muslim World League, ISNA, Umm al-Qura, Karachi, Egyptian, Diyanet, JAKIM, Kemenag, and more) plus a Custom option, plus Hanafi/standard Asr schools. Works offline. Does not collect personal data.",
       "featureList": [
         "23 named prayer-time calculation methods",
         "Hanafi and standard Asr juristic schools",
@@ -30,6 +20,7 @@ export default
     },
     {
       "@type": "FAQPage",
+      "about": appRef,
       "mainEntity": [
         {
           "@type": "Question",
