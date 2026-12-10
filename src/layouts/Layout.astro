@@ -61,7 +61,7 @@ const weights = (...w: number[]) => w.map((weight) => ({ weight }));
       } catch (e) {}
     </script>
     {/* navigator.languages can differ from Accept-Language; nudge home to the reader's language. */}
-    <script is:inline define:vars={{ nudged }}>
+    <script define:vars={{ nudged }}>
       try {
         if (location.pathname === '/' && !/(?:^|;\s*)nedaa_locale=/.test(document.cookie)) {
           const langs = navigator.languages?.length ? navigator.languages : [navigator.language || ''];
