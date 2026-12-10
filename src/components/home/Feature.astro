@@ -50,6 +50,7 @@ const find = (theme: 'light' | 'dark') => {
             widths={[360, 540, 720]}
             sizes="(min-width: 35rem) 360px, 72vw"
             formats={['avif', 'webp']}
+            fallbackFormat="webp"
             loading="lazy"
             decoding="async"
             data-shot={theme}
