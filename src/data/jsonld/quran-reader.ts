@@ -38,15 +38,15 @@ export default
           "name": "Which mushaf does Nedaa use?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The Madinah Mushaf from the King Fahd Glorious Qur'an Printing Complex, in three editions — 1405 (QCF v1), 1420 (QCF v2), and 1439 (QCF v4, with full tajweed colouring). All three use the standard 604-page layout, so page numbers and line positions match the printed copy."
+            "text": "The Madinah Mushaf from the King Fahd Glorious Qur'an Printing Complex, in three editions: 1405 (QCF v1), 1420 (QCF v2), and 1439 (QCF v4, with full tajweed colouring). All three use the standard 604-page layout."
           }
         },
         {
           "@type": "Question",
-          "name": "Does the Nedaa Quran reader work offline?",
+          "name": "Does the Quran reader work offline?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes, once you have downloaded an edition. Text mode works offline immediately with no download at all. Recitation works offline for surahs you have downloaded."
+            "text": "Yes, once you have downloaded an edition. Text mode asks for no edition at all, only the small content file the app fetches once for both modes. Recitation works offline for surahs you have downloaded."
           }
         },
         {
@@ -59,42 +59,42 @@ export default
         },
         {
           "@type": "Question",
-          "name": "Can I make the Quran text bigger in Nedaa?",
+          "name": "Can I make the text bigger?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "In text mode, yes — from 20 to 48 points, by stepper or by pinching. The page-image mushaf reproduces a printed page, so its type is fixed; use text mode, or the two-page and whole-page layout options, if the print is too small."
+            "text": "In text mode, yes: from 20 to 48 points, by stepper or by pinching. The page-image mushaf reproduces a printed page, so its type is fixed; use text mode, or the Bigger text layout option, if the print is too small."
           }
         },
         {
           "@type": "Question",
-          "name": "What are similar verses (mutashabihat)?",
+          "name": "What are \"similar verses\"?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Verses that closely resemble one another and are a common source of error when memorising. Nedaa marks them, shows the pair together, and lets you attach your own memory aid."
+            "text": "The mutashabihat, verses that closely resemble one another and are a common source of error when memorising. Nedaa marks them, shows the pair together, and lets you attach your own memory aid."
           }
         },
         {
           "@type": "Question",
-          "name": "Where does Nedaa's Quran text and audio come from?",
+          "name": "Where does the Quran text come from?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The text is from the Tanzil Project under CC-BY 3.0. The UthmanicHafs font and page layout are the work of the King Fahd Glorious Qur'an Printing Complex. Verse divisions and recitation timings come from the Quranic Universal Library (QUL) by Tarteel. Recitation audio comes from QuranicAudio and quran.com, mirrored via QUL. All are credited in the app's Acknowledgements screen."
+            "text": "The text is from the Tanzil Project, under CC-BY 3.0. The UthmanicHafs font and the page layout are the King Fahd Glorious Qur'an Printing Complex's work. Verse divisions and recitation timings come from the Quranic Universal Library (QUL) by Tarteel. Recitation audio comes from QuranicAudio and quran.com, mirrored via QUL. All of it is credited in the app's Acknowledgements screen."
           }
         },
         {
           "@type": "Question",
-          "name": "Does the Nedaa Quran reader collect data?",
+          "name": "Does Nedaa sell my data?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No personal data, no account, and no advertising or tracking SDKs. Two anonymous counters — the id of a recitation you play and the version of a mushaf edition you install — leave the device unless you switch off 'Share anonymous usage stats' in Settings. Neither carries an account, device identifier, or user id."
+            "text": "No. Nedaa does not collect personal data and has nothing to sell. No advertising or tracking SDKs, no account. The anonymous play and download counts described above are the only Quran-related data that leaves your device, and you can switch them off."
           }
         },
         {
           "@type": "Question",
-          "name": "Is Nedaa's Quran reader free?",
+          "name": "Is Nedaa free?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Free, with no ads, no paywalls, no subscriptions, and no premium tier. The Quran reader is not a paid tier of anything."
+            "text": "Yes. Free, no ads, no paywalls, no subscriptions, no premium tier. The Quran reader is not a paid tier of anything."
           }
         }
       ]
