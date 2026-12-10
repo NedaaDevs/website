@@ -214,7 +214,7 @@ export default {
   "langs.translated": "مترجَم",
   "langs.notStarted": "لم تبدأ ترجمتها بعد. كن أول من يترجمها.",
   "langs.done": "اكتملت ترجمتها.",
-  "langs.missing": "لغتك ليست هنا؟",
-  "langs.ask": "اطلب إضافتها",
+  "langs.missing": "لم تجد لغتك؟",
+  "langs.ask": "ساعدنا في إضافتها",
   "langs.counted": "آخر تحديث للأرقام:",
 } as const;

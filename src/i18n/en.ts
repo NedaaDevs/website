@@ -230,7 +230,7 @@ export default {
   "langs.translated": "translated",
   "langs.notStarted": "Not started. Be the first to translate it.",
   "langs.done": "Nothing left to translate.",
-  "langs.missing": "Your language is not here?",
-  "langs.ask": "Ask us to add it",
+  "langs.missing": "Don't see your language?",
+  "langs.ask": "Help us add it",
   "langs.counted": "Counted on",
 } as const;
