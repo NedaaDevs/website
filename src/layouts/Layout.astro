@@ -36,7 +36,10 @@ const alternates = [
 ];
 const mdHref = `${pathname}/index.md`;
 const ogImage = abs(ogPath);
-const ogLocale = { en: 'en_US', ar: 'ar_SA', ms: 'ms_MY', ur: 'ur_PK' }[locale];
+const ogLocales = { en: 'en_US', ar: 'ar_SA', ms: 'ms_MY', ur: 'ur_PK' };
+const ogLocale = ogLocales[locale];
+const pageLocales = localesFor(route);
+const ogAlternates = pageLocales.filter((l) => l !== locale).map((l) => ogLocales[l]);
 // Languages the home page sends a browser to; English stays where it is.
 const nudged = siteLocales.filter((l) => l !== 'en');
 // Arabic-script pages load every weight anyway. Preloading the button weight too keeps
@@ -95,16 +98,19 @@ const weights = (...w: number[]) => w.map((weight) => ({ weight }));
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Nedaa" />
     <meta property="og:locale" content={ogLocale} />
+    {ogAlternates.map((l) => <meta property="og:locale:alternate" content={l} />)}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={resolvedDescription} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={title} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={resolvedDescription} />
     <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={title} />
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
     <Analytics />
   </head>
