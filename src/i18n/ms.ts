@@ -1,11 +1,13 @@
 // Words follow the app's Malay (Subuh, Azan, Iqamah, Azkar, Kiblat, qari, penggera).
-// The headline, the docs and the 404 page are not here; they fall back to English.
+// The docs and the 404 page are not here; they fall back to English.
 export default {
   // site
   "site.brand": "Nedaa",
   "site.title": "Nedaa — Waktu solat, penggera Subuh yang sebenar, pembaca al-Quran",
   "site.description":
     "Teman ibadah yang tenang, percuma dan bersumber terbuka: waktu solat, penggera Subuh yang sebenar, Mushaf Madinah dengan bacaan yang boleh diikuti, azkar harian, Kiblat dan tarikh Hijrah. Tanpa iklan, tanpa akaun, tanpa penjejak.",
+  "home.hero.line1": "Aplikasi untuk setiap Muslim,",
+  "home.hero.line2": "dibina sebagaimana sepatutnya.",
   "home.cta": "Dapatkan Nedaa",
   "home.hero.facts": "Percuma · tanpa iklan · tanpa akaun",
   "home.alarm.title": "Penggera sebenar. Bukan pemberitahuan.",
