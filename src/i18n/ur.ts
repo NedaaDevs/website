@@ -196,7 +196,7 @@ export default {
   "langs.translated": "ترجمہ شدہ",
   "langs.notStarted": "ابھی شروع نہیں ہوا۔ سب سے پہلے آپ ترجمہ کریں۔",
   "langs.done": "ترجمہ مکمل ہو چکا ہے۔",
-  "langs.missing": "آپ کی زبان یہاں نہیں ہے؟",
-  "langs.ask": "شامل کرنے کی درخواست کریں",
+  "langs.missing": "آپ کی زبان نظر نہیں آ رہی؟",
+  "langs.ask": "اسے شامل کرنے میں ہماری مدد کریں",
   "langs.counted": "شمار کی تاریخ:",
 } as const;

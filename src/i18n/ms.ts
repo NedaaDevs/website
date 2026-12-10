@@ -203,7 +203,7 @@ export default {
   "langs.translated": "diterjemah",
   "langs.notStarted": "Belum bermula. Jadilah yang pertama menterjemahnya.",
   "langs.done": "Tiada lagi yang perlu diterjemah.",
-  "langs.missing": "Bahasa anda tiada di sini?",
-  "langs.ask": "Minta kami tambah",
+  "langs.missing": "Tidak nampak bahasa anda?",
+  "langs.ask": "Bantu kami menambahnya",
   "langs.counted": "Dikira pada",
 } as const;
