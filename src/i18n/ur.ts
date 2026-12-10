@@ -1,11 +1,13 @@
 // Words follow the app's Urdu (الارم، سنوز، اذکار، قضا، اطلاعات، نمایاں کاری).
-// The headline, the docs and the 404 page are not here; they fall back to English.
+// The docs and the 404 page are not here; they fall back to English.
 export default {
   // site
   "site.brand": "نِداء",
   "site.title": "نِداء — نماز کے اوقات، فجر کا اصلی الارم اور قرآن ریڈر",
   "site.description":
     "عبادت کا پُرسکون ساتھی، مفت اور اوپن سورس: نماز کے اوقات، فجر کا اصلی الارم، مصحفِ مدینہ جس میں تلاوت کے ساتھ ساتھ الفاظ نمایاں ہوتے ہیں، روزانہ کے اذکار، قبلہ اور ہجری تاریخ۔ نہ اشتہار، نہ اکاؤنٹ، نہ ٹریکنگ۔",
+  "home.hero.line1": "ہر مسلمان کے لیے ایک ایپ،",
+  "home.hero.line2": "ویسی جیسی ہونی چاہیے۔",
   "home.cta": "نِداء حاصل کریں",
   "home.hero.facts": "مفت · اشتہار نہیں · اکاؤنٹ نہیں",
   "home.alarm.title": "اصلی الارم، محض اطلاع نہیں۔",
