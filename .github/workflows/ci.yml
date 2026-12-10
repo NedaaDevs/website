@@ -49,7 +49,9 @@ jobs:
         with:
           name: dist
           path: dist
-      - run: bunx @lhci/cli@0.15 autorun --config=./lighthouserc.cjs
+      # collect + assert, never autorun: autorun also uploads every report to public storage.
+      - run: bunx @lhci/cli@0.15 collect --config=./lighthouserc.cjs
+      - run: bunx @lhci/cli@0.15 assert --config=./lighthouserc.cjs
 
   docker:
     name: Docker smoke build
