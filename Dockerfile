@@ -32,6 +32,7 @@ RUN apk add --no-cache curl \
  # Register the markdown MIME type so .md twins serve as text/markdown.
  && sed -i 's#\(text/plain  *txt;\)#\1\n    text/markdown                         md;#' /etc/nginx/mime.types
 COPY docker/nginx.conf /etc/nginx/conf.d/default.conf
+COPY docker/security-headers.conf /etc/nginx/snippets/security-headers.conf
 COPY --from=build /app/dist /usr/share/nginx/html
 # Runs before nginx starts (nginx image executes /docker-entrypoint.d/*.sh).
 COPY docker/runtime-env.sh /docker-entrypoint.d/40-runtime-env.sh
