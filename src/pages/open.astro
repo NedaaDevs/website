@@ -1,11 +1,11 @@
 ---
-import Languages from '@/components/Languages.astro';
 import SimplePage from '@/components/SimplePage.astro';
 import gh from '@/data/github.json';
-import { getLangFromUrl, useTranslations } from '@/i18n/utils';
+import { getLangFromUrl, useTranslatedPath, useTranslations } from '@/i18n/utils';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
+const path = useTranslatedPath(lang);
 const repo = `https://github.com/${gh.fullName}`;
 ---
 
@@ -14,5 +14,5 @@ const repo = `https://github.com/${gh.fullName}`;
   <a class="nedaa-button nedaa-button--outline" href={`${repo}/blob/${gh.branch}/CONTRIBUTING.md`} rel="noopener noreferrer">
     {t('os.contrib')}
   </a>
-  <Languages slot="after" />
+  <a class="nedaa-button nedaa-button--outline" href={`${path('/')}#translate`}>{t('langs.title')}</a>
 </SimplePage>
