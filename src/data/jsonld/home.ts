@@ -32,7 +32,7 @@ const build = (lang: SiteLocale) => {
         description: t('site.description'),
         isAccessibleForFree: true,
         accessibilityFeature: ['alternativeText', 'displayTransformability/font-size'],
-        accessibilitySummary: t('home.also.a11y.note'),
+        accessibilitySummary: t('home.access.summary'),
         license: 'https://www.gnu.org/licenses/gpl-3.0.html',
         publisher: { '@id': `${SITE}/#organization` },
         installUrl: [appStore, release.androidUrl, release.huaweiUrl],

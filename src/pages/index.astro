@@ -18,8 +18,12 @@ const also = [
   { name: t('home.also.qada'), note: t('home.also.qada.note'), href: path('/docs/qada-tracker') },
   { name: t('home.also.umrah'), note: t('home.also.umrah.note') },
   { name: t('home.also.hijri'), note: t('home.also.hijri.note') },
-  { name: t('home.also.a11y'), note: t('home.also.a11y.note'), href: path('/docs/accessibility') },
 ];
+
+const access = (['motion', 'contrast', 'web'] as const).map((k) => ({
+  name: t(`home.access.${k}`),
+  note: t(`home.access.${k}.note`),
+}));
 
 const stores = [
   { id: 'ios', label: 'App Store', href: release.iosUrl },
@@ -97,6 +101,52 @@ const stores = [
       locale={lang}
     />
 
+    <section class="nedaa-screen" id="accessibility" aria-labelledby="h-access" data-hour="4">
+      <div class="home-access">
+        <div class="nedaa-feature__text home-access__intro">
+          <h2 class="nedaa-feature__headline" id="h-access" data-rise>{t('home.access.title')}</h2>
+          <p class="nedaa-feature__explanation" data-rise>{t('home.access.text')}</p>
+          <a class="nedaa-link" href={path('/docs/accessibility')} data-rise="fade">{t('home.access.link')}</a>
+        </div>
+
+        <figure class="home-access__demo" data-rise>
+          <div class="home-access__stage" aria-hidden="true">
+            <span class="home-access__clock" dir="ltr">2:10</span>
+            <svg class="home-access__voice" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 5 6 9H2v6h4l5 4V5Z"></path>
+              <path class="home-access__wave" d="M15.5 8.5a5 5 0 0 1 0 7"></path>
+              <path class="home-access__wave" d="M19 5a10 10 0 0 1 0 14"></path>
+            </svg>
+          </div>
+          <figcaption class="home-access__caption">
+            <h3 class="home-access__name">{t('home.access.sr')}</h3>
+            <p class="home-access__note">{t('home.access.sr.note')}</p>
+          </figcaption>
+        </figure>
+
+        <figure class="home-access__demo" data-rise>
+          <div class="home-access__stage home-access__stage--sizes" aria-hidden="true">
+            {[1, 1.15, 1.3, 1.5].map((s) => <span class="home-access__step" style={`--step: ${s}`}>{t('home.access.demo.word')}</span>)}
+          </div>
+          <figcaption class="home-access__caption">
+            <h3 class="home-access__name">{t('home.access.size')}</h3>
+            <p class="home-access__note">{t('home.access.size.note')}</p>
+          </figcaption>
+        </figure>
+
+        <ul class="nedaa-linklist home-access__rest">
+          {
+            access.map((a) => (
+              <li class="nedaa-linklist__row" data-rise>
+                <h3 class="nedaa-linklist__name">{a.name}</h3>
+                <p class="nedaa-linklist__note">{a.note}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
     <section class="nedaa-screen" aria-labelledby="h-also" data-hour="4">
       <div class="nedaa-feature nedaa-feature--screen home-also">
         <h2 class="nedaa-feature__headline" id="h-also" data-rise>{t('home.also.title')}</h2>
@@ -164,6 +214,137 @@ const stores = [
   .home-also {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--nedaa-feature-screen-gap);
+  }
+
+  /* Accessibility shows two of its claims working before it lists the rest. */
+  .home-access {
+    display: grid;
+    gap: var(--nedaa-space-section) var(--nedaa-feature-gap);
+    inline-size: 100%;
+    max-inline-size: var(--nedaa-feature-screen-max-width);
+    margin-inline: auto;
+  }
+
+  .home-access__demo {
+    display: grid;
+    align-content: start;
+    gap: var(--nedaa-space-group);
+    margin: 0;
+  }
+
+  /* Each stage sits on a hairline, like a line of text sits on its baseline. */
+  .home-access__stage {
+    display: flex;
+    align-items: flex-end;
+    gap: var(--nedaa-space-inline);
+    min-block-size: 6.5rem;
+    padding-block-end: var(--nedaa-space-stack);
+    border-block-end: 1px solid var(--nedaa-color-hairline);
+    color: var(--nedaa-color-ink);
+  }
+
+  .home-access__clock {
+    font-size: clamp(3.5rem, 9vw, 5.5rem);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    line-height: 0.8;
+    letter-spacing: -0.03em;
+  }
+
+  .home-access__voice {
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    color: var(--nedaa-color-accent-text);
+  }
+
+  /* The sound moves forward with the reading direction. */
+  [dir='rtl'] .home-access__voice {
+    transform: scaleX(-1);
+  }
+
+  /* The app's four text sizes, set on one baseline. */
+  .home-access__stage--sizes {
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0 var(--nedaa-space-tight);
+  }
+
+  .home-access__step {
+    font-size: calc(clamp(1.125rem, 2.4vw, 1.375rem) * var(--step));
+    font-weight: 600;
+    line-height: var(--nedaa-line-height-heading);
+    letter-spacing: normal;
+  }
+
+  .home-access__step:not(:last-child) {
+    color: var(--nedaa-color-ink-muted-on-sky);
+  }
+
+  .home-access__caption {
+    display: grid;
+    gap: var(--nedaa-space-tight);
+  }
+
+  .home-access__name {
+    margin: 0;
+    color: var(--nedaa-linklist-name-ink);
+    font-size: var(--nedaa-linklist-name-size);
+    font-weight: var(--nedaa-linklist-name-weight);
+    line-height: var(--nedaa-linklist-name-line-height);
+  }
+
+  .home-access__note {
+    margin: 0;
+    max-inline-size: 42ch;
+    color: var(--nedaa-linklist-note-ink);
+    font-size: var(--nedaa-linklist-note-size);
+    line-height: var(--nedaa-linklist-note-line-height);
+  }
+
+  .home-access__rest {
+    max-inline-size: none;
+  }
+
+  .home-access__rest :global(.nedaa-linklist__name) {
+    margin: 0;
+  }
+
+  /* One moment of motion: the speaker's waves sound once as the screen arrives. */
+  @media (prefers-reduced-motion: no-preference) {
+    :global([data-motion]) .home-access__wave {
+      animation: home-access-sound 1.6s var(--nedaa-motion-ease-sheet) 0.6s both;
+    }
+
+    :global([data-motion]) .home-access__wave + .home-access__wave {
+      animation-delay: 0.85s;
+    }
+  }
+
+  @keyframes home-access-sound {
+    from {
+      opacity: 0;
+    }
+    40% {
+      opacity: 1;
+    }
+    70% {
+      opacity: 0.35;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .home-access {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: start;
+    }
+
+    .home-access__rest {
+      grid-column: 1 / -1;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
   }
 
   /* The languages: what is asked on one side, the list on the other. */
