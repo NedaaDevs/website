@@ -84,6 +84,7 @@ export default {
   "home.also.hijri.note": "The Hijri months, with a date converter inside.",
   "home.get.title": "Get Nedaa.",
   "home.get.facts": "Free · no ads · no account · open source",
+  "home.get.compare": "Using Muslim Pro? See how it compares with Nedaa.",
   "nav.skip": "Skip to content",
   "nav.site": "Site",
   "theme.night": "Night mode",

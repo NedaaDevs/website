@@ -77,6 +77,7 @@ export default {
   "home.also.hijri.note": "شهور السنة الهجرية، ومعها تحويل التاريخ.",
   "home.get.title": "حمّل نِداء.",
   "home.get.facts": "مجاني · بلا إعلانات · بلا حساب · مفتوح المصدر",
+  "home.get.compare": "هل تستخدم Muslim Pro؟ اطّلع على المقارنة بينه وبين نِداء.",
   "nav.skip": "الانتقال إلى المحتوى",
   "nav.site": "الموقع",
   "theme.night": "الوضع الليلي",

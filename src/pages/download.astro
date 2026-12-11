@@ -2,10 +2,11 @@
 import Layout from '@/layouts/Layout.astro';
 import StoreRedirect from '@/components/StoreRedirect.astro';
 import release from '@/data/release.json';
-import { siteLocale, pageTitle, useTranslations } from '@/i18n/utils';
+import { siteLocale, pageTitle, useTranslations, useTranslatedPath } from '@/i18n/utils';
 
 const lang = siteLocale(Astro.currentLocale);
 const t = useTranslations(lang);
+const path = useTranslatedPath(lang);
 
 const stores = [
   {
@@ -55,5 +56,8 @@ const stores = [
       <h2>{t('dl.hwx.title')}</h2>
       <p>{t('dl.hwx.body')}</p>
     </section>
+    <p class="site-section">
+      <a class="nedaa-link" href={path('/docs/muslim-pro-alternative')}>{t('home.get.compare')}</a>
+    </p>
   </main>
 </Layout>
