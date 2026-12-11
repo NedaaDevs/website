@@ -20,6 +20,7 @@ The Tanzil Quran text used in the Quran reader is separately licensed under CC-B
 - [Qada fasting tracker](https://nedaa.app/docs/qada-tracker/): counts down missed Ramadan fasts with a Ramadan-anchored reminder for the canonical "make up before next Ramadan" deadline. Privacy-mode hide. For fasting qada only — does not track missed prayers.
 - [Quran reader](https://nedaa.app/docs/quran-reader/): three Madinah Mushaf editions from the King Fahd Glorious Qur'an Printing Complex — 1405 (QCF v1), 1420 (QCF v2), 1439 (QCF v4 with tajweed colour) — on the standard 604-page layout, plus a text mode that needs no edition download at all, rendering the Tanzil Uthmani text at 20–48pt. Read-along recitation highlighting the whole verse or the individual word, in Murattal/Mujawwad/Tajweed styles, with per-surah offline audio download. A separate Listen surface carries the sleep timer, the continue/repeat/stop choice at the end of a surah, and whole-reciter download. Bookmarks, highlights with user-named colours, mutashabihat (similar-verse) comparison with user memory aids, and a built-in reference for tajweed colours, waqf stop signs, and prostration verses. Optional Friday Surah Al-Kahf reminder. Offline once downloaded.
 - [Accessibility](https://nedaa.app/docs/accessibility/): VoiceOver and TalkBack support, four in-app text sizes, Reduce Motion and Reduce Transparency, and a list of what the app does not do yet.
+- [Ramadan](https://nedaa.app/docs/ramadan/): what changes in Ramadan. Imsak time with an opt-in reminder, a countdown to iftar, a suhoor and iftar home-screen widget (iOS 17+ and Android), the last ten nights marked in the Hijri calendar, the Fajr alarm, a Khatmah goal with a daily-portion reminder, and the qada tracker for missed fasts. Lists what it does not do: no tarawih schedule, no separate iftar notification.
 
 ## Arabic versions
 
@@ -31,6 +32,7 @@ Every page has an Arabic version under `/ar/`, written for Arabic readers.
 - [قضاء الصيام](https://nedaa.app/ar/docs/qada-tracker/): النسخة العربية لصفحة متتبع قضاء الصيام.
 - [المصحف](https://nedaa.app/ar/docs/quran-reader/): النسخة العربية لصفحة المصحف.
 - [تسهيلات الاستخدام](https://nedaa.app/ar/docs/accessibility/): النسخة العربية لصفحة تسهيلات الاستخدام.
+- [نِداء في رمضان](https://nedaa.app/ar/docs/ramadan/): النسخة العربية لصفحة رمضان.
 
 ## Malay and Urdu versions
 
