@@ -1,6 +1,15 @@
 import release from '@/data/release.json';
 import { siteLocales, useTranslations, type SiteLocale } from '@/i18n/utils';
-import { APP_NAME, APP_NAME_AR, SITE, appIdentity, appRef, appStore } from './app';
+import {
+  APP_NAME,
+  APP_NAME_AR,
+  ORG_ID,
+  SITE,
+  appIdentity,
+  appRef,
+  appStore,
+  organization,
+} from './app';
 
 const build = (lang: SiteLocale) => {
   const t = useTranslations(lang);
@@ -9,15 +18,7 @@ const build = (lang: SiteLocale) => {
   return {
     '@context': 'https://schema.org',
     '@graph': [
-      {
-        '@type': 'Organization',
-        '@id': `${SITE}/#organization`,
-        name: 'NedaaDevs',
-        url: `${SITE}/`,
-        logo: `${SITE}/logo.png`,
-        email: 'support@nedaa.app',
-        sameAs: ['https://github.com/NedaaDevs'],
-      },
+      organization,
       {
         '@type': 'WebSite',
         '@id': `${SITE}/#website`,
@@ -25,7 +26,7 @@ const build = (lang: SiteLocale) => {
         name: APP_NAME,
         alternateName: APP_NAME_AR,
         inLanguage: siteLocales,
-        publisher: { '@id': `${SITE}/#organization` },
+        publisher: { '@id': ORG_ID },
       },
       {
         ...appIdentity,
@@ -34,7 +35,7 @@ const build = (lang: SiteLocale) => {
         accessibilityFeature: ['alternativeText', 'displayTransformability/font-size'],
         accessibilitySummary: t('home.access.summary'),
         license: 'https://www.gnu.org/licenses/gpl-3.0.html',
-        publisher: { '@id': `${SITE}/#organization` },
+        publisher: { '@id': ORG_ID },
         installUrl: [appStore, release.androidUrl, release.huaweiUrl],
         featureList: [
           t('home.alarm.text'),
@@ -61,4 +62,7 @@ const build = (lang: SiteLocale) => {
   };
 };
 
-export default Object.fromEntries(siteLocales.map((l) => [l, build(l)])) as Record<SiteLocale, unknown>;
+export default Object.fromEntries(siteLocales.map((l) => [l, build(l)])) as Record<
+  SiteLocale,
+  unknown
+>;

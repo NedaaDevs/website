@@ -1,4 +1,5 @@
 import type { Locale } from '@/i18n/types';
+import { ORG_ID, organization } from './app';
 import prayerTimes from './prayer-times';
 import prayerAlarm from './prayer-alarm';
 import athkar from './athkar';
@@ -56,4 +57,34 @@ export const jsonLdBySlug: Partial<Record<Locale, Record<string, unknown>>> = {
     'building-a-quran-app': arBuildingAQuranApp,
     accessibility: arAccessibility,
   },
+};
+
+type Node = Record<string, unknown>;
+type Page = { url: string; updated?: Date };
+
+const ARTICLES = new Set(['Article', 'TechArticle']);
+const isArticle = (node: Node) => ARTICLES.has(node['@type'] as string);
+
+// The address, date, language and author come from the page itself, so the
+// English and Arabic blocks cannot drift apart again. Article nodes carry the
+// page facts; the FAQ carries only its language.
+export const docJsonLd = (lang: Locale, slug: string, page: Page) => {
+  const block = jsonLdBySlug[lang]?.[slug] as { '@graph': Node[] } | undefined;
+  if (!block) return undefined;
+
+  const graph = block['@graph'].map((node): Node => {
+    if (node['@type'] === 'FAQPage') return { ...node, inLanguage: lang };
+    if (!isArticle(node)) return node;
+    return {
+      ...node,
+      url: page.url,
+      mainEntityOfPage: { '@type': 'WebPage', '@id': page.url },
+      inLanguage: lang,
+      ...(page.updated && { dateModified: page.updated.toISOString().slice(0, 10) }),
+      author: { '@id': ORG_ID },
+      publisher: { '@id': ORG_ID },
+    };
+  });
+
+  return { ...block, '@graph': graph.some(isArticle) ? [organization, ...graph] : graph };
 };
