@@ -2,7 +2,7 @@
 title: "Qada Fasting Tracker: count down your missed Ramadan fasts"
 locale: en
 published: true
-last_updated: 2026-05-10
+last_updated: 2026-12-12
 description: Nedaa's Qada tracker counts down your missed Ramadan fasts and reminds you to make them up before next Ramadan. Free, open source, no data collection, no selling.
 ---
 
@@ -38,7 +38,7 @@ You add missed fasts as a single number (for example, *"7 days from Ramadan 1445
 You choose how Nedaa reminds you:
 
 - **None.** No reminders. The count is yours to manage.
-- **Ramadan-anchored.** Nedaa reminds you a configurable number of days before next Ramadan begins, so you have time to fast what's left. This is the canonical *"make up before next Ramadan"* deadline.
+- **Ramadan-anchored.** Nedaa reminds you a configurable number of days before next Ramadan begins, so you have time to fast what's left. This is the canonical *"make up before next Ramadan"* deadline. For the rest of what Nedaa does in the month, see [Nedaa in Ramadan](/docs/ramadan/).
 - **Custom date.** You pick a specific date, which is useful if you've decided to finish by a personal deadline (Hijri new year, your birthday, the last day of Sha'ban, etc.).
 
 ### Privacy mode
