@@ -4,8 +4,10 @@ import { satteri } from '@astrojs/markdown-satteri';
 import { referralLinks } from './src/lib/referral';
 import { dropTitle } from './src/lib/drop-title';
 import { isFallbackPath } from './src/i18n/routes';
+import { docDates } from './src/lib/doc-dates';
 
 const SITE = 'https://nedaa.app';
+const DOC_DATES = docDates();
 
 // The Latin files cover Latin only, so an Arabic word on an English page
 // falls through to the Arabic family. The Arabic files carry ASCII too.
@@ -30,6 +32,10 @@ export default defineConfig({
   integrations: [
     sitemap({
       filter: (page) => !isFallbackPath(new URL(page).pathname),
+      serialize: (item) => {
+        const lastmod = DOC_DATES.get(new URL(item.url).pathname);
+        return lastmod ? { ...item, lastmod } : item;
+      },
       i18n: {
         defaultLocale: 'en',
         locales: { en: 'en', ar: 'ar', ms: 'ms', ur: 'ur' },
