@@ -86,10 +86,10 @@ Yes. Free, no ads, no paywalls, no subscriptions, no premium tier.
 
 ## Get Nedaa
 
-- **iOS:** App Store, bundle id `dev.nedaa.app`
-- **Android (Google Play):** package `dev.nedaa.android`
-- **Android (Huawei AppGallery):** same package, separate `production-hms` build with no Google dependencies
-- **Source:** github.com/NedaaDevs/nedaa
+- **iOS:** [App Store](https://apps.apple.com/app/id6740703900), bundle id `dev.nedaa.app`
+- **Android:** [Google Play](https://play.google.com/store/apps/details?id=dev.nedaa.android), package `dev.nedaa.android`
+- **Huawei:** [AppGallery](https://appgallery.huawei.com/app/C114573733), same package, separate `production-hms` build with no Google dependencies
+- **Source:** [github.com/NedaaDevs/nedaa](https://github.com/NedaaDevs/nedaa)
 - **Support:** support [at] nedaa.app
 
 ## Credit

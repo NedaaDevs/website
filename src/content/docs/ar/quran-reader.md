@@ -148,9 +148,9 @@ description: مصحف نِداء يضمّ ثلاث طبعات من مصحف ال
 
 ## حمّل نِداء
 
-- **آيفون:** App Store، `dev.nedaa.app`
-- **أندرويد (Google Play):** `dev.nedaa.android`
-- **أندرويد (Huawei AppGallery):** نفس الحزمة بنسخة `production-hms` مستقلّة بلا اعتماد على خدمات قوقل
+- **آيفون:** [App Store](https://apps.apple.com/app/id6740703900)، `dev.nedaa.app`
+- **أندرويد:** [Google Play](https://play.google.com/store/apps/details?id=dev.nedaa.android)، `dev.nedaa.android`
+- **هواوي:** [AppGallery](https://appgallery.huawei.com/app/C114573733)، نفس الحزمة بنسخة `production-hms` مستقلّة بلا اعتماد على خدمات قوقل
 - **المصدر:** github.com/NedaaDevs/nedaa
 - **الدعم:** support [at] nedaa.app
 
