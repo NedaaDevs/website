@@ -1,5 +1,6 @@
 ---
 import Layout from '@/layouts/Layout.astro';
+import StorePrimary from '@/components/StorePrimary.astro';
 import StoreRedirect from '@/components/StoreRedirect.astro';
 import release from '@/data/release.json';
 import { siteLocale, pageTitle, useTranslations, useTranslatedPath } from '@/i18n/utils';
@@ -10,19 +11,25 @@ const path = useTranslatedPath(lang);
 
 const stores = [
   {
+    id: 'ios',
     name: t('dl.ios.name'),
+    cta: t('dl.ios.cta'),
     href: release.iosUrl,
     req: `${t('dl.ios.req')} · iOS ${release.minimumOsVersion}+`,
     bullets: [t('dl.ios.b1'), t('dl.ios.b2'), t('dl.ios.b3')],
   },
   {
+    id: 'android',
     name: t('dl.gp.name'),
+    cta: t('dl.gp.cta'),
     href: release.androidUrl,
     req: t('dl.gp.req'),
     bullets: [t('dl.gp.b1'), t('dl.gp.b2'), t('dl.gp.b3')],
   },
   {
+    id: 'huawei',
     name: t('dl.hw.name'),
+    cta: t('dl.hw.cta'),
     href: release.huaweiUrl,
     req: t('dl.hw.req'),
     bullets: [t('dl.hw.b1'), t('dl.hw.b2'), t('dl.hw.b3')],
@@ -46,7 +53,9 @@ const stores = [
             <ul>
               {s.bullets.map((b) => <li>{b}</li>)}
             </ul>
-            <a class="nedaa-button" href={s.href} rel="noopener noreferrer">{s.name}</a>
+            <a class="nedaa-button nedaa-button--outline" href={s.href} rel="noopener noreferrer" data-store={s.id}>
+              {s.cta}
+            </a>
           </li>
         ))
       }
@@ -60,4 +69,5 @@ const stores = [
       <a class="nedaa-link" href={path('/docs/muslim-pro-alternative')}>{t('home.get.compare')}</a>
     </p>
   </main>
+  <StorePrimary />
 </Layout>
