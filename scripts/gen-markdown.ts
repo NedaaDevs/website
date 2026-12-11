@@ -1,6 +1,6 @@
 import { NodeHtmlMarkdown } from 'node-html-markdown';
 import { readdir, readFile, writeFile } from 'node:fs/promises';
-import { join, relative } from 'node:path';
+import { join, relative, sep } from 'node:path';
 
 const DIST = 'dist';
 // Routes with no agent-readable prose / not real pages.
@@ -87,7 +87,7 @@ const tidy = (md: string): string =>
 const AGENT_INTROS: Record<string, string> = { 'index.html': 'en', 'ar/index.html': 'ar' };
 
 const withIntro = async (file: string, body: string): Promise<string> => {
-  const lang = AGENT_INTROS[relative(DIST, file)];
+  const lang = AGENT_INTROS[relative(DIST, file).replaceAll(sep, '/')];
   if (!lang) return body;
   const intro = (await readFile(`src/data/agent/home.${lang}.md`, 'utf8')).trim();
   const [heading, ...rest] = intro.split('\n');
