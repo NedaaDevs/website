@@ -1,0 +1,11 @@
+<script>
+  import { detectStore } from '@/lib/store';
+
+  // The buttons ship as equals. The visitor's own store becomes the filled one.
+  const store = detectStore();
+  if (store) {
+    document
+      .querySelector(`a[data-store="${store}"]`)
+      ?.classList.remove('nedaa-button--outline');
+  }
+</script>

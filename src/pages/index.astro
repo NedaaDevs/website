@@ -26,9 +26,9 @@ const access = (['motion', 'contrast', 'web'] as const).map((k) => ({
 }));
 
 const stores = [
-  { id: 'ios', label: 'App Store', href: release.iosUrl },
-  { id: 'android', label: 'Google Play', href: release.androidUrl },
-  { id: 'huawei', label: 'AppGallery', href: release.huaweiUrl },
+  { id: 'ios', label: t('dl.ios.cta'), href: release.iosUrl },
+  { id: 'android', label: t('dl.gp.cta'), href: release.androidUrl },
+  { id: 'huawei', label: t('dl.hw.cta'), href: release.huaweiUrl },
 ];
 ---
 
@@ -171,11 +171,11 @@ const stores = [
       <Stars />
       <div class="nedaa-horizon__copy">
         <h2 class="nedaa-horizon__headline" id="h-get" data-rise>{t('home.get.title')}</h2>
-        <div class="nedaa-horizon__row" data-rise>
+        <div class="nedaa-horizon__row site-stores" data-rise>
           {
-            stores.map((s, i) => (
+            stores.map((s) => (
               <a
-                class:list={['nedaa-button nedaa-button--lg', i > 0 && 'nedaa-button--outline']}
+                class="nedaa-button nedaa-button--lg nedaa-button--outline"
                 href={s.href}
                 rel="noopener noreferrer"
                 data-store={s.id}
