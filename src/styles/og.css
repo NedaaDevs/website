@@ -1,0 +1,115 @@
+/*
+ * Nedaa social preview (OG) image, "Horizon", 1200 x 630.
+ * Needs @nedaa/design-system/tokens.css and the Plex font faces.
+ * Raw numbers are only the canvas, fixed by the OG format.
+ */
+
+.og {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  inline-size: 1200px;
+  block-size: 630px;
+  overflow: hidden;
+  padding: var(--nedaa-space-gutter-wide);
+  background: var(--nedaa-sky-wide-plain);
+  color: var(--nedaa-color-ink);
+  font-family: var(--nedaa-font-family);
+  letter-spacing: var(--nedaa-font-letter-spacing);
+}
+
+.og *,
+.og *::before,
+.og *::after {
+  box-sizing: border-box;
+}
+
+.og__head {
+  display: flex;
+  align-items: center;
+  gap: var(--nedaa-space-stack);
+}
+
+.og__icon {
+  inline-size: var(--nedaa-size-target);
+  block-size: var(--nedaa-size-target);
+  border-radius: var(--nedaa-radius-control);
+  box-shadow: var(--nedaa-shadow-contact);
+}
+
+.og__name {
+  margin: 0;
+  font-size: var(--nedaa-type-heading-size);
+  font-weight: var(--nedaa-type-heading-weight);
+  line-height: var(--nedaa-line-height-heading);
+}
+
+.og__site {
+  margin-inline-start: auto;
+  color: var(--nedaa-color-ink-muted-on-sky);
+  font-size: var(--nedaa-type-headline-size);
+  font-weight: var(--nedaa-type-label-weight);
+  line-height: var(--nedaa-line-height-headline);
+}
+
+.og__copy {
+  max-inline-size: var(--nedaa-size-page);
+  margin-block-start: var(--nedaa-space-gutter-wide);
+}
+
+.og__section {
+  margin: 0 0 var(--nedaa-space-stack);
+  color: var(--nedaa-color-accent-text);
+  font-size: var(--nedaa-type-headline-size);
+  font-weight: var(--nedaa-type-label-weight);
+  line-height: var(--nedaa-line-height-headline);
+}
+
+.og__title {
+  margin: 0;
+  font-size: var(--nedaa-type-page-title-size);
+  font-weight: var(--nedaa-type-page-title-weight);
+  line-height: var(--nedaa-line-height-page-title);
+  text-wrap: pretty;
+}
+
+.og__title-2 {
+  display: block;
+  color: var(--nedaa-color-accent-text);
+}
+
+/* A title past og-fit.ts's limit steps down to display size, four lines. */
+.og[data-fit="m"] .og__title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  overflow: hidden;
+  font-size: var(--nedaa-type-display-size);
+}
+
+/* The design system's skyline, drawn solid as on the store images. */
+.og__city {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  z-index: -1;
+  inline-size: 100%;
+  block-size: auto;
+  translate: 0 12%;
+}
+
+.og__city-shape {
+  fill: var(--nedaa-color-ground);
+}
+
+.og__window {
+  fill: var(--nedaa-color-accent);
+}
+
+.og[data-theme="light"] .og__city-shape {
+  fill: var(--nedaa-color-ink);
+}
+
+.og[data-theme="light"] .og__window {
+  display: none;
+}

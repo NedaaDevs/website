@@ -1,93 +1,92 @@
-// Single source of truth for OG images. Consumed by:
-//   1. src/pages/og-render/[...slug].astro — dev-only HTML page per entry
-//   2. scripts/gen-og.ts                   — Playwright screenshots → public/og/
-//   3. src/layouts/Layout.astro            — looks up og:image URL for current route
+// One list drives og-render, gen-og.ts and the og:image lookup in Layout.astro.
 
+import { readdirSync, readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import en from '@/i18n/en';
 import ar from '@/i18n/ar';
+import ms from '@/i18n/ms';
+import ur from '@/i18n/ur';
 
 export type OgTheme = 'light' | 'dark';
+export type OgLocale = 'en' | 'ar' | 'ms' | 'ur';
 
 export type OgEntry = {
-  // Path key (no leading slash) → output file path/og/<slug>.png
-  // and lookup key for Layout.astro.
+  // Also the output path: public/og/<slug>.png.
   slug: string;
-  locale: 'en' | 'ar';
+  locale: OgLocale;
   theme: OgTheme;
-  title?: string;
+  section?: string;
+  title: string;
   subtitle?: string;
 };
 
-type PageDef = {
-  slug: string;
-  theme: OgTheme;
-  en?: { title?: keyof typeof en; subtitle?: keyof typeof en };
-  ar?: { title?: keyof typeof ar; subtitle?: keyof typeof ar };
-};
+type Key = keyof typeof en;
+const STRINGS: Record<OgLocale, Record<string, string>> = { en, ar, ms, ur };
+const LOCALES: OgLocale[] = ['en', 'ar', 'ms', 'ur'];
 
+type PageDef = { slug: string; theme: OgTheme; section?: Key; title: Key; subtitle?: Key };
+
+// Pages every locale has. Keys are the page's own h1, so the image matches it.
 const PAGES: PageDef[] = [
-  // Home — dark, brand showcase
-  {
-    slug: 'index',
-    theme: 'dark',
-    en: { title: 'hero.title', subtitle: 'hero.title2' },
-    ar: { title: 'pp.title', subtitle: 'pp.title2' },
-  },
-  {
-    slug: 'download',
-    theme: 'light',
-    en: { title: 'dl.title', subtitle: 'dl.title2' },
-    ar: { title: 'dl.title', subtitle: 'dl.title2' },
-  },
-  {
-    slug: 'open',
-    theme: 'dark',
-    en: { title: 'os.title' },
-    ar: { title: 'os.title' },
-  },
-  {
-    slug: 'privacy-stance',
-    theme: 'dark',
-    en: { title: 'pp.title', subtitle: 'pp.title2' },
-    ar: { title: 'pp.title', subtitle: 'pp.title2' },
-  },
-  {
-    slug: 'privacy',
-    theme: 'light',
-    en: { title: 'priv.title' },
-    ar: { title: 'priv.title' },
-  },
+  { slug: 'index', theme: 'dark', title: 'home.hero.line1', subtitle: 'home.hero.line2' },
+  { slug: 'download', theme: 'light', section: 'nav.download', title: 'dl.title', subtitle: 'dl.title2' },
+  { slug: 'open', theme: 'dark', section: 'nav.open', title: 'stub.open.title' },
+  { slug: 'privacy-stance', theme: 'dark', section: 'nav.stance', title: 'pp.title', subtitle: 'pp.title2' },
 ];
 
-const buildEntries = (): OgEntry[] => {
-  const out: OgEntry[] = [];
-  for (const p of PAGES) {
-    out.push({
-      slug: `en/${p.slug}`,
-      locale: 'en',
-      theme: p.theme,
-      title: p.en?.title ? (en[p.en.title] as string) : undefined,
-      subtitle: p.en?.subtitle ? (en[p.en.subtitle] as string) : undefined,
-    });
-    out.push({
-      slug: `ar/${p.slug}`,
-      locale: 'ar',
-      theme: p.theme,
-      title: p.ar?.title ? (ar[p.ar.title] as string) : undefined,
-      subtitle: p.ar?.subtitle ? (ar[p.ar.subtitle] as string) : undefined,
-    });
+// The privacy policy's h1 lives in its page, not in i18n.
+const PRIVACY: Partial<Record<OgLocale, string>> = { en: 'Privacy Policy', ar: 'سياسة الخصوصية' };
+
+// gen-og.ts runs outside Astro, so docs titles come from the files.
+const DOCS_DIR = resolve(process.cwd(), 'src/content/docs');
+const frontmatter = (file: string, field: string): string | undefined => {
+  const head = readFileSync(file, 'utf8').split(/^---$/m)[1] ?? '';
+  const raw = head.match(new RegExp(`^${field}:\\s*(.+)$`, 'm'))?.[1]?.trim();
+  return raw?.replace(/^(["'])(.*)\1$/, '$2');
+};
+const docs = (locale: OgLocale): OgEntry[] => {
+  let files: string[];
+  try {
+    files = readdirSync(resolve(DOCS_DIR, locale)).filter((f) => f.endsWith('.md'));
+  } catch {
+    return [];
   }
-  return out;
+  return files.flatMap((f) => {
+    const file = resolve(DOCS_DIR, locale, f);
+    const title = frontmatter(file, 'title');
+    if (!title || frontmatter(file, 'published') === 'false') return [];
+    return [{
+      slug: `${locale}/docs/${f.replace(/\.md$/, '')}`,
+      locale,
+      theme: 'light' as const,
+      section: STRINGS[locale]['nav.docs'],
+      title,
+    }];
+  });
 };
 
-export const OG_MANIFEST: OgEntry[] = buildEntries();
+const buildEntries = (): OgEntry[] =>
+  LOCALES.flatMap((locale) => {
+    const t = STRINGS[locale];
+    const pages: OgEntry[] = PAGES.map((p) => ({
+      slug: `${locale}/${p.slug}`,
+      locale,
+      theme: p.theme,
+      section: p.section && t[p.section],
+      title: t[p.title],
+      subtitle: p.subtitle && t[p.subtitle],
+    }));
+    const privacy = PRIVACY[locale];
+    if (privacy) pages.push({ slug: `${locale}/privacy`, locale, theme: 'light', title: privacy });
+    return [...pages, ...docs(locale)];
+  });
 
-// Look up the public OG path for a given site path. Falls back to /og/en/index.png.
-export const ogPathFor = (sitePath: string, locale: 'en' | 'ar' | 'ms' | 'ur'): string => {
-  const lang: 'en' | 'ar' = locale === 'ar' ? 'ar' : 'en';
+export const OG_MANIFEST: OgEntry[] = buildEntries();
+const SLUGS = new Set(OG_MANIFEST.map((e) => e.slug));
+
+// The public OG path for a site path, falling back to the locale's home image.
+export const ogPathFor = (sitePath: string, locale: OgLocale): string => {
   const cleaned = sitePath.replace(/^\/(ar|ms|ur)\//, '/').replace(/\/$/, '').replace(/^\//, '');
-  const slug = cleaned === '' ? 'index' : cleaned;
-  const key = `${lang}/${slug}`;
-  const exists = OG_MANIFEST.some((e) => e.slug === key);
-  return `/og/${exists ? key : `${lang}/index`}.png`;
+  const key = `${locale}/${cleaned === '' ? 'index' : cleaned}`;
+  return `/og/${SLUGS.has(key) ? key : `${locale}/index`}.png`;
 };
