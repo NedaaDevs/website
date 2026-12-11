@@ -6,6 +6,7 @@ export const APP_NAME = 'Nedaa';
 export const APP_NAME_AR = 'نِداء';
 
 const REPO = 'https://github.com/NedaaDevs/nedaa';
+const WIKIDATA = 'https://www.wikidata.org/wiki/Q139713362';
 
 // The store URL without the region and query the iTunes lookup adds.
 export const appStore = `https://apps.apple.com/app/id${release.trackId}`;
@@ -27,5 +28,17 @@ export const appIdentity = {
   operatingSystem: 'iOS, Android',
   inLanguage: ['en', 'ar', 'ms', 'ur'],
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  sameAs: [REPO, appStore, release.androidUrl, release.huaweiUrl],
+  sameAs: [REPO, WIKIDATA, appStore, release.androidUrl, release.huaweiUrl],
+};
+
+export const ORG_ID = `${SITE}/#organization`;
+
+export const organization = {
+  '@type': 'Organization',
+  '@id': ORG_ID,
+  name: 'NedaaDevs',
+  url: `${SITE}/`,
+  logo: `${SITE}/logo.png`,
+  email: 'support@nedaa.app',
+  sameAs: ['https://github.com/NedaaDevs'],
 };
