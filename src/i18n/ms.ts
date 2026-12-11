@@ -87,6 +87,7 @@ export default {
     "Bulan-bulan Hijrah, dengan penukar tarikh di dalamnya.",
   "home.get.title": "Dapatkan Nedaa.",
   "home.get.facts": "Percuma · tanpa iklan · tanpa akaun · sumber terbuka",
+  "home.get.compare": "Menggunakan Muslim Pro? Lihat perbandingannya dengan Nedaa.",
   "nav.skip": "Langkau ke kandungan",
   "nav.site": "Laman",
   "theme.night": "Mod malam",

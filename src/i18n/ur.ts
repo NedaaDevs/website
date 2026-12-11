@@ -85,6 +85,7 @@ export default {
   "home.also.hijri.note": "ہجری مہینے، اور ساتھ تاریخ بدلنے کی سہولت۔",
   "home.get.title": "نِداء حاصل کریں۔",
   "home.get.facts": "مفت · اشتہار نہیں · اکاؤنٹ نہیں · اوپن سورس",
+  "home.get.compare": "Muslim Pro استعمال کرتے ہیں؟ دیکھیں یہ نِداء سے کیسے مختلف ہے۔",
   "nav.skip": "مواد پر جائیں",
   "nav.site": "سائٹ",
   "theme.night": "نائٹ موڈ",
