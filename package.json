@@ -6,8 +6,9 @@
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
-    "build": "bun run fetch && astro check && astro build && bun run md:gen",
+    "build": "bun run fetch && astro check && astro build && bun run check:jsonld && bun run md:gen",
     "md:gen": "bun run scripts/gen-markdown.ts",
+    "check:jsonld": "bun run scripts/check-jsonld.ts",
     "fetch": "bun run fetch:release && bun run fetch:github && bun run fetch:crowdin && bun run fetch:stats",
     "fetch:release": "bun run scripts/fetch-release.ts",
     "fetch:github": "bun run scripts/fetch-github.ts",
