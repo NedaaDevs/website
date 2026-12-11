@@ -82,6 +82,18 @@ const tidy = (md: string): string =>
     .replace(/\n{3,}/g, '\n\n')
     .trim();
 
+// The home pages lead with a slogan. Agents get a plain-words heading and a
+// "Why Nedaa" summary instead, and the slogan follows as the first line.
+const AGENT_INTROS: Record<string, string> = { 'index.html': 'en', 'ar/index.html': 'ar' };
+
+const withIntro = async (file: string, body: string): Promise<string> => {
+  const lang = AGENT_INTROS[relative(DIST, file)];
+  if (!lang) return body;
+  const intro = (await readFile(`src/data/agent/home.${lang}.md`, 'utf8')).trim();
+  const [heading, ...rest] = intro.split('\n');
+  return body.replace(/^# (.+)$/m, (_, slogan: string) => `${heading}\n\n${slogan}\n\n${rest.join('\n').trim()}`);
+};
+
 const files = await walkHtml(DIST);
 let count = 0;
 for (const file of files) {
@@ -90,7 +102,7 @@ for (const file of files) {
   if (!main) continue; // e.g. utility pages without article content
   const head = headOf(html);
   const origin = head.url ? new URL(head.url).origin : '';
-  const body = tidy(NodeHtmlMarkdown.translate(prepare(main, origin)));
+  const body = await withIntro(file, tidy(NodeHtmlMarkdown.translate(prepare(main, origin))));
   const heading = /^# /m.test(body) ? '' : `# ${head.title}\n\n`;
   const out = file.replace(/\.html$/, '.md');
   await writeFile(out, `${frontmatter(head)}\n\n${heading}${body}\n`, 'utf8');
