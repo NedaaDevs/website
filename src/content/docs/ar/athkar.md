@@ -86,10 +86,10 @@ description: أذكار الصباح والمساء في نِداء من كتا�
 
 ## حمّل نِداء
 
-- **آيفون:** App Store، `dev.nedaa.app`
-- **أندرويد (Google Play):** `dev.nedaa.android`
-- **أندرويد (Huawei AppGallery):** الحزمة نفسها، بنسخة `production-hms` مستقلة لا تعتمد على خدمات قوقل
-- **الشيفرة المصدرية:** github.com/NedaaDevs/nedaa
+- **آيفون:** [App Store](https://apps.apple.com/app/id6740703900)، `dev.nedaa.app`
+- **أندرويد:** [Google Play](https://play.google.com/store/apps/details?id=dev.nedaa.android)، `dev.nedaa.android`
+- **هواوي:** [AppGallery](https://appgallery.huawei.com/app/C114573733)، الحزمة نفسها، بنسخة `production-hms` مستقلة لا تعتمد على خدمات قوقل
+- **الشيفرة المصدرية:** [github.com/NedaaDevs/nedaa](https://github.com/NedaaDevs/nedaa)
 - **الدعم:** support [at] nedaa.app
 
 ## شكر وتقدير
