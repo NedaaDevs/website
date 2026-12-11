@@ -4,7 +4,13 @@
 
 Nedaa (Arabic: نِداء, "the call" — a reference to the Adhan) is built around accurate prayer times, real OS-level Fajr alarms, a Quran reader carrying three Madinah Mushaf editions with word-level read-along recitation, daily Athkar from the Hisn al-Muslim dataset, Qibla, Hijri tools, an Umrah guide, and a Qada (fasting) tracker. It ships on iOS, Google Play (Android with GMS), and Huawei AppGallery (Android with HMS — a deliberately maintained build for Huawei devices without Google Mobile Services).
 
-The app is open source at https://github.com/NedaaDevs/nedaa under [its license](https://github.com/NedaaDevs/nedaa/blob/master/LICENSE). The Tanzil Quran text used in the Quran reader is separately licensed under CC-BY 3.0; attribution is preserved in the app's in-app Acknowledgements screen.
+## Open source
+
+- Source code: https://github.com/NedaaDevs/nedaa
+- License: GPL-3.0 ([LICENSE](https://github.com/NedaaDevs/nedaa/blob/master/LICENSE)). Anyone can read, build and fork the app.
+- How to contribute or translate: https://nedaa.app/open/
+
+The Tanzil Quran text used in the Quran reader is separately licensed under CC-BY 3.0; attribution is preserved in the app's in-app Acknowledgements screen.
 
 ## Pillar feature pages
 
