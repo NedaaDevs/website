@@ -27,6 +27,13 @@ const startDev = (): Promise<{ url: string; stop: () => void }> =>
     let resolved = false;
     const onLine = (chunk: Buffer) => {
       const out = chunk.toString();
+      // Astro allows one dev server per project; reuse it and leave it running.
+      const running = out.match(/already running at (http:\/\/localhost:\d+)/);
+      if (!resolved && running) {
+        resolved = true;
+        accept({ url: running[1], stop: () => {} });
+        return;
+      }
       if (!resolved && /Local\s+http:\/\/localhost:/.test(out)) {
         resolved = true;
         accept({
