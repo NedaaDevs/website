@@ -12,6 +12,7 @@ import quranReader from './quran-reader';
 import islamicTypography from './islamic-typography';
 import buildingAQuranApp from './building-a-quran-app';
 import accessibility from './accessibility';
+import ramadan from './ramadan';
 import arPrayerTimes from './ar/prayer-times';
 import arPrayerAlarm from './ar/prayer-alarm';
 import arAthkar from './ar/athkar';
@@ -24,6 +25,7 @@ import arQuranReader from './ar/quran-reader';
 import arIslamicTypography from './ar/islamic-typography';
 import arBuildingAQuranApp from './ar/building-a-quran-app';
 import arAccessibility from './ar/accessibility';
+import arRamadan from './ar/ramadan';
 
 // Structured data has to describe what the reader sees, so each block belongs
 // to the language it was written in. A page with no block in its own language
@@ -42,6 +44,7 @@ export const jsonLdBySlug: Partial<Record<Locale, Record<string, unknown>>> = {
     'islamic-typography': islamicTypography,
     'building-a-quran-app': buildingAQuranApp,
     accessibility,
+    ramadan,
   },
   ar: {
     'prayer-times': arPrayerTimes,
@@ -56,6 +59,7 @@ export const jsonLdBySlug: Partial<Record<Locale, Record<string, unknown>>> = {
     'islamic-typography': arIslamicTypography,
     'building-a-quran-app': arBuildingAQuranApp,
     accessibility: arAccessibility,
+    ramadan: arRamadan,
   },
 };
 
