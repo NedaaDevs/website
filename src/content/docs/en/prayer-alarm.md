@@ -2,7 +2,7 @@
 title: "A prayer alarm that actually wakes you: Fajr and Jummah alarms in Nedaa"
 locale: en
 published: true
-last_updated: 2026-05-10
+last_updated: 2026-12-12
 description: "Nedaa's Fajr and Jummah alarms use real OS-level alarms instead of notifications: Apple AlarmKit on iOS 26+ and a native foreground alarm service on Android. Wake-up tasks, custom Athan sounds, Huawei build for non-GMS devices."
 ---
 
@@ -70,7 +70,7 @@ Tasks are off by default. You set one per alarm in the Fajr or Jummah alarm sett
 
 Two alarm types ship in the app:
 
-- **Fajr.** The main one. Nedaa anchors it to your computed Fajr time and updates it when your calculation method, latitude adjustment, or location changes.
+- **Fajr.** The main one. Nedaa anchors it to your computed Fajr time and updates it when your calculation method, latitude adjustment, or location changes. In Ramadan it wakes you for the prayer if you sleep after suhoor; see [Nedaa in Ramadan](/docs/ramadan/).
 - **Jummah.** A separate weekly alarm, so you don't miss Friday prayer when your routine changes.
 
 Each type has its own sound, task, and dismiss/snooze configuration.
