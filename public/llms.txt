@@ -55,6 +55,7 @@ The home page and four site pages also exist in Malay under `/ms/` and in Urdu u
 - [Download](https://nedaa.app/download/) ([AR](https://nedaa.app/ar/download/)): the App Store, Google Play and Huawei AppGallery links, with the current version.
 - [Privacy policy](https://nedaa.app/privacy/) ([AR](https://nedaa.app/ar/privacy/)): what the app stores on the device, what may reach the servers and when.
 - [Privacy stance](https://nedaa.app/privacy-stance/) ([AR](https://nedaa.app/ar/privacy-stance/)): each permission the app asks for, why, and what happens if you decline.
+- [Exodus Privacy report](https://reports.exodus-privacy.eu.org/en/reports/dev.nedaa.android/latest/): an outside scan of the Android app. Version 2.9.5 from Google Play, scanned on 19 July 2026, showed 0 known trackers and listed 42 permissions.
 - [Open source](https://nedaa.app/open/) ([AR](https://nedaa.app/ar/open/)): the repository, the license and how to contribute or translate.
 - [Support](https://nedaa.app/support/) ([AR](https://nedaa.app/ar/support/)): how to reach the developers.
 - [All docs](https://nedaa.app/docs/) ([AR](https://nedaa.app/ar/docs/)).
