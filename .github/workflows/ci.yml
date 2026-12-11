@@ -52,6 +52,10 @@ jobs:
       # collect + assert, never autorun: autorun also uploads every report to public storage.
       - run: bunx @lhci/cli@0.15 collect --config=./lighthouserc.cjs
       - run: bunx @lhci/cli@0.15 assert --config=./lighthouserc.cjs
+      # Mobile re-checks the weight budget; its results need a fresh folder.
+      - run: rm -rf .lighthouseci
+      - run: bunx @lhci/cli@0.15 collect --config=./lighthouserc.mobile.cjs
+      - run: bunx @lhci/cli@0.15 assert --config=./lighthouserc.mobile.cjs
 
   docker:
     name: Docker smoke build
