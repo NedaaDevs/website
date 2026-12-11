@@ -2,7 +2,7 @@
 title: كيف تختلف تطبيقات الصلاة والأذكار في الخصوصية والإعلانات والشفافية
 locale: ar
 published: true
-last_updated: 2026-08-25
+last_updated: 2026-12-12
 description: كيف تتعامل تطبيقات الصلاة والأذكار مع جمع البيانات والإعلانات والاشتراكات وإعلان المصادر، وما موقف نِداء من ذلك.
 ---
 
@@ -69,7 +69,7 @@ description: كيف تتعامل تطبيقات الصلاة والأذكار م
 
 **موقف نِداء:** المصادر معلنة. الأذكار من **حصن المسلم**. والمواقيت من **Aladhan API**، وهي المصدر الوحيد اليوم، وقد بُني التطبيق بحيث يمكن إضافة غيرها.
 
-وفي المصحف: النص من **مشروع تنزيل (Tanzil)** برخصة CC-BY 3.0 مع نسبته إلى أصحابه، وخط UthmanicHafs وتخطيط صفحة مصحف المدينة من **مجمّع الملك فهد لطباعة المصحف الشريف**، وحدود الآيات وتوقيتات التلاوة من **المكتبة القرآنية الشاملة (QUL)** التابعة لترتيل، وصوت التلاوة من **QuranicAudio** و**quran.com** عبر نسخة تستضيفها QUL. وكل ذلك مذكور داخل التطبيق وفي هذا الموقع. والشيفرة المصدرية منشورة على `github.com/NedaaDevs/nedaa`.
+وفي المصحف: النص من **مشروع تنزيل (Tanzil)** برخصة CC-BY 3.0 مع نسبته إلى أصحابه، وخط UthmanicHafs وتخطيط صفحة مصحف المدينة من **مجمّع الملك فهد لطباعة المصحف الشريف**، وحدود الآيات وتوقيتات التلاوة من **المكتبة القرآنية الشاملة (QUL)** التابعة لترتيل، وصوت التلاوة من **QuranicAudio** و**quran.com** عبر نسخة تستضيفها QUL. وابتداءً من الإصدار 3 يرسم صفحات المصحف محرّك [Quran Engine](https://quran.ws/blocks/quran-engine) من **Quran.ws**، وهو منشور برخصة MIT. وكل ذلك مذكور داخل التطبيق وفي هذا الموقع. والشيفرة المصدرية منشورة على `github.com/NedaaDevs/nedaa`.
 
 ## الخلاصة في جدول
 
@@ -93,8 +93,8 @@ description: كيف تتعامل تطبيقات الصلاة والأذكار م
 
 ## حمّل نِداء
 
-- **آيفون:** App Store، `dev.nedaa.app`
-- **أندرويد (Google Play):** `dev.nedaa.android`
-- **أندرويد (Huawei AppGallery):** الحزمة نفسها، بنسخة `production-hms` مستقلة لا تعتمد على خدمات قوقل
-- **الشيفرة المصدرية:** github.com/NedaaDevs/nedaa
+- **آيفون:** [App Store](https://apps.apple.com/app/id6740703900)، `dev.nedaa.app`
+- **أندرويد:** [Google Play](https://play.google.com/store/apps/details?id=dev.nedaa.android)، `dev.nedaa.android`
+- **هواوي:** [AppGallery](https://appgallery.huawei.com/app/C114573733)، الحزمة نفسها، بنسخة `production-hms` مستقلة لا تعتمد على خدمات قوقل
+- **الشيفرة المصدرية:** [github.com/NedaaDevs/nedaa](https://github.com/NedaaDevs/nedaa)
 - **الدعم:** support [at] nedaa.app
