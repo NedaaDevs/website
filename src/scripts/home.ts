@@ -1,6 +1,7 @@
 import { animate } from 'motion/mini';
 import { inView, stagger } from 'motion';
 import { ms, token } from './tokens';
+import { detectStore } from '@/lib/store';
 
 const root = document.documentElement;
 const moving = 'motion' in root.dataset;
@@ -39,14 +40,7 @@ for (const horizon of document.querySelectorAll<HTMLElement>('[data-night]')) {
 }
 
 // The visitor's own store leads the last screen.
-const ua = navigator.userAgent;
-const store = /iPad|iPhone|iPod/.test(ua)
-  ? 'ios'
-  : /HuaweiBrowser|HMSCore|HONOR/i.test(ua) || ua.includes('; HMS')
-    ? 'huawei'
-    : /Android/i.test(ua)
-      ? 'android'
-      : null;
+const store = detectStore();
 if (store) {
   for (const a of document.querySelectorAll<HTMLElement>('[data-store]')) {
     a.classList.toggle('nedaa-button--outline', a.dataset.store !== store);
