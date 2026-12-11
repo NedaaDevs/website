@@ -24,6 +24,8 @@ const t = useTranslations(lang);
 </div>
 
 <script>
+  import { detectStore } from '@/lib/store';
+
   const el = document.getElementById('store-redirect');
   // A scripted redirect is not a link click, so Rybbit's outbound tracking misses it.
   // The tracker sends with keepalive, so the event survives the navigation.
@@ -32,10 +34,7 @@ const t = useTranslations(lang);
     (window as Window & { rybbit?: Rybbit }).rybbit?.event(name, { store });
 
   if (el) {
-    const ua = navigator.userAgent;
-    const isIOS = /iPad|iPhone|iPod/.test(ua) || (ua.includes('Mac') && 'ontouchend' in document);
-    const isHuawei = /HuaweiBrowser|HMSCore|HONOR/i.test(ua) || ua.includes('; HMS');
-    const store = isIOS ? 'ios' : isHuawei ? 'huawei' : /Android/i.test(ua) ? 'android' : null;
+    const store = detectStore();
 
     const url = store && el.dataset[`${store}Url`];
     const msg = el.querySelector<HTMLElement>('[data-role="msg"]');
