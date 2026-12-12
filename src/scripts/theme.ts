@@ -85,10 +85,15 @@ set(current());
 let turning = false;
 const turn = async (next: Theme) => {
   if (turning || next === current()) return;
-  if (calm || !layer('l-asr')) return set(next);
+  if (calm) return set(next);
   turning = true;
   try {
-    await lapse[next]();
+    // Pages without the sky's hours still fade from one theme to the other.
+    if (layer('l-asr')) await lapse[next]();
+    else {
+      root.dataset.lapse = 'fade';
+      await cross(() => set(next));
+    }
   } finally {
     delete root.dataset.lapse;
     turning = false;
