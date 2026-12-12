@@ -718,12 +718,12 @@ html {
   margin-inline-start: calc(var(--nedaa-link-padding-inline) * -1);
 }
 
-/* On a phone the three store buttons stack at full width, so none of them
-   wraps onto a line by itself. */
+/* On a phone the three store badges stack, so none of them wraps onto a
+   line by itself. */
 @media (max-width: 40rem) {
   .site-stores {
     flex-direction: column;
-    align-items: stretch;
+    align-items: flex-start;
   }
 }
 

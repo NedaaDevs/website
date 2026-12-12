@@ -6,6 +6,7 @@ import Stars from '@/components/home/Stars.astro';
 import Feature from '@/components/home/Feature.astro';
 import LanguageList from '@/components/LanguageList.astro';
 import release from '@/data/release.json';
+import { storeBadge } from '@/lib/badges';
 import homeJsonLd from '@/data/jsonld/home';
 import { siteLocale, useTranslations, useTranslatedPath } from '@/i18n/utils';
 
@@ -26,9 +27,9 @@ const access = (['motion', 'contrast', 'web'] as const).map((k) => ({
 }));
 
 const stores = [
-  { id: 'ios', label: t('dl.ios.cta'), href: release.iosUrl },
-  { id: 'android', label: t('dl.gp.cta'), href: release.androidUrl },
-  { id: 'huawei', label: t('dl.hw.cta'), href: release.huaweiUrl },
+  { id: 'ios', label: t('dl.ios.cta'), href: release.iosUrl, badge: storeBadge('ios', lang) },
+  { id: 'android', label: t('dl.gp.cta'), href: release.androidUrl, badge: storeBadge('android', lang) },
+  { id: 'huawei', label: t('dl.hw.cta'), href: release.huaweiUrl, badge: storeBadge('huawei', lang) },
 ];
 ---
 
@@ -174,13 +175,8 @@ const stores = [
         <div class="nedaa-horizon__row site-stores" data-rise>
           {
             stores.map((s) => (
-              <a
-                class="nedaa-button nedaa-button--lg nedaa-button--outline"
-                href={s.href}
-                rel="noopener noreferrer"
-                data-store={s.id}
-              >
-                {s.label}
+              <a class="site-badge" href={s.href} rel="noopener noreferrer" data-store={s.id}>
+                <img src={s.badge.src} alt={s.label} width={s.badge.w} height={s.badge.h} />
               </a>
             ))
           }

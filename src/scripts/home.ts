@@ -1,7 +1,6 @@
 import { animate } from 'motion/mini';
 import { inView, stagger } from 'motion';
 import { ms, token } from './tokens';
-import { detectStore } from '@/lib/store';
 
 const root = document.documentElement;
 const moving = 'motion' in root.dataset;
@@ -37,15 +36,6 @@ if (lit) {
 // Night falls over a horizon once it is in view.
 for (const horizon of document.querySelectorAll<HTMLElement>('[data-night]')) {
   inView(horizon, () => horizon.setAttribute('data-lit', ''), { amount: 0.3 });
-}
-
-// The visitor's own store leads the last screen.
-const store = detectStore();
-if (store) {
-  for (const a of document.querySelectorAll<HTMLElement>('[data-store]')) {
-    a.classList.toggle('nedaa-button--outline', a.dataset.store !== store);
-    if (a.dataset.store === store) a.parentElement?.prepend(a);
-  }
 }
 
 // Content is visible until this runs, so a failed script hides nothing.
