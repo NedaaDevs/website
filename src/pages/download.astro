@@ -1,6 +1,5 @@
 ---
 import Layout from '@/layouts/Layout.astro';
-import StorePrimary from '@/components/StorePrimary.astro';
 import StoreRedirect from '@/components/StoreRedirect.astro';
 import release from '@/data/release.json';
 import { siteLocale, pageTitle, useTranslations, useTranslatedPath } from '@/i18n/utils';
@@ -9,12 +8,21 @@ const lang = siteLocale(Astro.currentLocale);
 const t = useTranslations(lang);
 const path = useTranslatedPath(lang);
 
+// The stores' own badges, in this page's language. Each store forbids
+// recolouring or rewording them, and Apple's goes first.
+const appStore = { ur: [112, 41] } as Record<string, [number, number]>;
+const play = { ms: [646, 192] } as Record<string, [number, number]>;
+// Huawei ships no Urdu badge, and its English one only as PNG.
+const appGallery: Record<string, string> = { ar: 'appgallery-ar.svg', ms: 'appgallery-ms.svg' };
+const badge = (file: string, [w, h]: [number, number]) => ({ src: `/badges/${file}`, w, h });
+
 const stores = [
   {
     id: 'ios',
     name: t('dl.ios.name'),
     cta: t('dl.ios.cta'),
     href: release.iosUrl,
+    badge: badge(`app-store-${lang}.svg`, appStore[lang] ?? [120, 40]),
     req: `${t('dl.ios.req')} · iOS ${release.minimumOsVersion}+`,
     bullets: [t('dl.ios.b1'), t('dl.ios.b2'), t('dl.ios.b3')],
   },
@@ -23,6 +31,7 @@ const stores = [
     name: t('dl.gp.name'),
     cta: t('dl.gp.cta'),
     href: release.androidUrl,
+    badge: badge(`google-play-${lang}.png`, play[lang] ?? [564, 168]),
     req: t('dl.gp.req'),
     bullets: [t('dl.gp.b1'), t('dl.gp.b2'), t('dl.gp.b3')],
   },
@@ -31,6 +40,7 @@ const stores = [
     name: t('dl.hw.name'),
     cta: t('dl.hw.cta'),
     href: release.huaweiUrl,
+    badge: badge(appGallery[lang] ?? 'appgallery-en.png', [320, 96]),
     req: t('dl.hw.req'),
     bullets: [t('dl.hw.b1'), t('dl.hw.b2'), t('dl.hw.b3')],
   },
@@ -53,8 +63,8 @@ const stores = [
             <ul>
               {s.bullets.map((b) => <li>{b}</li>)}
             </ul>
-            <a class="nedaa-button nedaa-button--outline" href={s.href} rel="noopener noreferrer" data-store={s.id}>
-              {s.cta}
+            <a class="site-badge" href={s.href} rel="noopener noreferrer" data-store={s.id}>
+              <img src={s.badge.src} alt={s.cta} width={s.badge.w} height={s.badge.h} />
             </a>
           </li>
         ))
@@ -69,5 +79,4 @@ const stores = [
       <a class="nedaa-link" href={path('/docs/muslim-pro-alternative')}>{t('home.get.compare')}</a>
     </p>
   </main>
-  <StorePrimary />
 </Layout>

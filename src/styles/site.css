@@ -726,3 +726,20 @@ html {
     align-items: stretch;
   }
 }
+
+/* Store badges: one height for all, so Google's is never the smaller one. */
+.site-badge {
+  display: inline-block;
+  border-radius: var(--nedaa-radius-chip);
+}
+
+.site-badge img {
+  display: block;
+  inline-size: auto;
+  block-size: 48px;
+}
+
+.site-badge:focus-visible {
+  outline: var(--nedaa-link-focus-width) solid var(--nedaa-link-focus-ring);
+  outline-offset: 3px;
+}
