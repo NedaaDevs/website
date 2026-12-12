@@ -90,6 +90,7 @@ export default {
   "home.get.compare": "Menggunakan Muslim Pro? Lihat perbandingannya dengan Nedaa.",
   "nav.skip": "Langkau ke kandungan",
   "nav.site": "Laman",
+  "nav.language": "Bahasa",
   "theme.night": "Mod malam",
   "footer.credit":
     "Halaman dan fon Mushaf: Kompleks Percetakan al-Quran Raja Fahd.",

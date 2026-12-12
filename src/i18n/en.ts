@@ -87,6 +87,7 @@ export default {
   "home.get.compare": "Using Muslim Pro? See how it compares with Nedaa.",
   "nav.skip": "Skip to content",
   "nav.site": "Site",
+  "nav.language": "Language",
   "theme.night": "Night mode",
   "footer.credit":
     "Mushaf pages and typeface: King Fahd Glorious Qur'an Printing Complex.",

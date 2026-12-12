@@ -72,6 +72,114 @@ html {
   }
 }
 
+/* The 2026 mark beside the name. Drawn as a mask so it takes the header's
+   ink in either theme; the file's own teal would vanish on the night sky. */
+.nedaa-header__brand {
+  gap: 0.45em;
+}
+
+.site-mark {
+  inline-size: 1.3em;
+  block-size: 1.3em;
+  flex: none;
+  background: currentColor;
+  mask: url('/icon.svg') center / contain no-repeat;
+}
+
+/* Theme button: an icon in the links' ink, no box at rest. */
+.site-icon-button {
+  display: inline-grid;
+  place-items: center;
+  inline-size: var(--nedaa-size-target);
+  block-size: var(--nedaa-size-target);
+  padding: 0;
+  border: 0;
+  border-radius: var(--nedaa-radius-chip);
+  background: none;
+  color: var(--nedaa-link-ink-quiet);
+  cursor: pointer;
+}
+
+.site-icon-button svg {
+  inline-size: 22px;
+  block-size: 22px;
+}
+
+.site-icon-button:hover {
+  background: var(--nedaa-color-pressed);
+}
+
+.site-icon-button:focus-visible {
+  outline: var(--nedaa-link-focus-width) solid var(--nedaa-link-focus-ring);
+  outline-offset: 0;
+}
+
+/* Language menu: the current language opens the list of all of them. */
+.site-lang {
+  position: relative;
+}
+
+.site-lang__current {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  list-style: none;
+  cursor: pointer;
+}
+
+.site-lang__current::-webkit-details-marker {
+  display: none;
+}
+
+.site-lang__current svg {
+  inline-size: 1em;
+  block-size: 1em;
+  transition: rotate var(--nedaa-motion-press) ease-out;
+}
+
+.site-lang[open] .site-lang__current svg {
+  rotate: 180deg;
+}
+
+.site-lang__list {
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline-end: 0;
+  z-index: 3;
+  min-inline-size: 11rem;
+  margin: 0;
+  padding: 0.35rem;
+  list-style: none;
+  border-radius: var(--nedaa-radius-card);
+  background: var(--nedaa-color-surface-raised);
+  box-shadow:
+    inset 0 0 0 1px var(--nedaa-header-edge),
+    0 8px 24px rgb(8 29 54 / 0.18);
+}
+
+.site-lang__list .nedaa-link {
+  display: flex;
+  align-items: center;
+  /* Each name carries its own dir; keep them all on the page's start edge. */
+  justify-content: var(--site-lang-align, flex-start);
+  border-radius: var(--nedaa-radius-chip);
+}
+
+[dir='rtl'] .site-lang__list [dir='ltr'],
+[dir='ltr'] .site-lang__list [dir='rtl'] {
+  --site-lang-align: flex-end;
+}
+
+.site-lang__list .nedaa-link:hover {
+  background: var(--nedaa-color-pressed);
+}
+
+.site-lang__list [aria-current] {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
 /* The first screen's copy lifts in with CSS alone, so it never waits on a
    script. Lower screens are entered by the page's own script. */
 @keyframes site-rise {

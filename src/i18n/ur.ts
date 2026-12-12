@@ -88,6 +88,7 @@ export default {
   "home.get.compare": "Muslim Pro استعمال کرتے ہیں؟ دیکھیں یہ نِداء سے کیسے مختلف ہے۔",
   "nav.skip": "مواد پر جائیں",
   "nav.site": "سائٹ",
+  "nav.language": "زبان",
   "theme.night": "نائٹ موڈ",
   "footer.credit":
     "مصحف کے صفحات اور فونٹ: شاہ فہد قرآن کریم پرنٹنگ کمپلیکس۔",

@@ -80,6 +80,7 @@ export default {
   "home.get.compare": "هل تستخدم Muslim Pro؟ اطّلع على المقارنة بينه وبين نِداء.",
   "nav.skip": "الانتقال إلى المحتوى",
   "nav.site": "الموقع",
+  "nav.language": "اللغة",
   "theme.night": "الوضع الليلي",
   "footer.credit": "صفحات المصحف وخطّه من مجمع الملك فهد لطباعة المصحف الشريف.",
   "notfound.title": "هذه الصفحة غير موجودة.",
