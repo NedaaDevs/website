@@ -72,8 +72,7 @@ html {
   }
 }
 
-/* The 2026 mark beside the name. Drawn as a mask so it takes the header's
-   ink in either theme; the file's own teal would vanish on the night sky. */
+/* The mask lets the mark take its colour from the active theme. */
 .nedaa-header__brand {
   gap: 0.45em;
 }
@@ -82,7 +81,7 @@ html {
   inline-size: 1.3em;
   block-size: 1.3em;
   flex: none;
-  background: currentColor;
+  background: var(--nedaa-color-brand-mark);
   mask: url('/icon.svg') center / contain no-repeat;
 }
 
