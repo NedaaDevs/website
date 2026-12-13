@@ -176,7 +176,7 @@ const stores = [
           {
             stores.map((s) => (
               <a class="site-badge" href={s.href} rel="noopener noreferrer" data-store={s.id}>
-                <img src={s.badge.src} alt={s.label} width={s.badge.w} height={s.badge.h} />
+                <img src={s.badge.src} alt={s.label} width={s.badge.w} height={s.badge.h} loading="lazy" />
               </a>
             ))
           }
