@@ -2,8 +2,8 @@
 title: "A prayer alarm that actually wakes you: Fajr and Jummah alarms in Nedaa"
 locale: en
 published: true
-last_updated: 2026-12-12
-description: "Nedaa's Fajr and Jummah alarms use real OS-level alarms instead of notifications: Apple AlarmKit on iOS 26+ and a native foreground alarm service on Android. Wake-up tasks, custom Athan sounds, Huawei build for non-GMS devices."
+last_updated: 2026-12-19
+description: "Nedaa's Fajr and Jummah alarms use real OS-level alarms instead of notifications: Apple AlarmKit on iOS 26.1+ and a native foreground alarm service on Android. Wake-up tasks, custom Athan sounds, Huawei build for non-GMS devices."
 ---
 
 # A prayer alarm that actually wakes you
@@ -16,9 +16,9 @@ Nedaa schedules real alarms instead: the same OS-level mechanism your system Clo
 
 ## How it works on each platform
 
-### iOS 26+: Apple AlarmKit
+### iOS 26.1+: Apple AlarmKit
 
-On iPhones running iOS 26 or later, Nedaa uses Apple AlarmKit, the system framework Apple introduced for third-party alarm apps. AlarmKit alarms:
+On iPhones running iOS 26.1 or later, Nedaa uses Apple AlarmKit, the system framework Apple introduced for third-party alarm apps. AlarmKit alarms:
 
 - Ring even when the device is silenced or in Do Not Disturb / Focus modes.
 - Show on the lock screen as a system-style alarm UI, not a banner notification.
@@ -27,7 +27,7 @@ On iPhones running iOS 26 or later, Nedaa uses Apple AlarmKit, the system framew
 
 When a wake-up task is on, Nedaa adds a second layer on top of AlarmKit. The system stop button opens the task in Nedaa instead of ending the alarm. If you leave without solving it, a backup alarm rings about 15 seconds later.
 
-Nedaa requests AlarmKit authorization on first use of the alarm feature. On iOS versions earlier than 26, the alarm feature is not available; prayer notifications (a separate feature) work on all iOS versions.
+Nedaa requests AlarmKit authorization on first use of the alarm feature. On iOS versions earlier than 26.1, the alarm feature is not available; prayer notifications (a separate feature) work on all iOS versions.
 
 ### Android: native foreground alarm service
 
@@ -93,7 +93,7 @@ Most prayer apps schedule **notifications**, not alarms. Notifications respect y
 
 ### What is AlarmKit and what iOS version do I need?
 
-AlarmKit is the iOS system framework, **introduced in iOS 26**, that lets third-party apps schedule real alarms. AlarmKit-scheduled alarms behave like the system Clock app's alarms. Nedaa's alarm feature requires iOS 26.
+AlarmKit is the iOS system framework, **introduced in iOS 26**, that lets third-party apps schedule real alarms. AlarmKit-scheduled alarms behave like the system Clock app's alarms. Nedaa's alarm feature requires iOS 26.1 or later.
 
 ### Does the alarm work if I close Nedaa?
 

@@ -21,7 +21,7 @@ export default {
           name: 'What is AlarmKit and what iOS version do I need?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: "AlarmKit is the iOS system framework, introduced in iOS 26, that lets third-party apps schedule real alarms. AlarmKit-scheduled alarms behave like the system Clock app's alarms. Nedaa's alarm feature requires iOS 26.",
+            text: "AlarmKit is the iOS system framework, introduced in iOS 26, that lets third-party apps schedule real alarms. AlarmKit-scheduled alarms behave like the system Clock app's alarms. Nedaa's alarm feature requires iOS 26.1 or later.",
           },
         },
         {

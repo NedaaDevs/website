@@ -37,7 +37,7 @@ export default {
           name: 'Can Nedaa wake me for Fajr after suhoor?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'Yes. The Fajr alarm is a system alarm, so it rings through Do Not Disturb. On iPhone it needs iOS 26 or later.',
+            text: 'Yes. The Fajr alarm is a system alarm, so it rings through Do Not Disturb. On iPhone it needs iOS 26.1 or later.',
           },
         },
         {

@@ -23,7 +23,7 @@ export default {
   "home.alarm.text":
     "Ia berbunyi seperti penggera jam anda dan terus berbunyi sehingga anda menghentikannya.",
   "home.alarm.f1":
-    "Ditetapkan melalui sistem penggera telefon itu sendiri. iPhone memerlukan iOS 26 atau lebih baharu.",
+    "Ditetapkan melalui sistem penggera telefon itu sendiri. iPhone memerlukan iOS 26.1 atau lebih baharu.",
   "home.alarm.f2":
     "Cabaran bangun tidur jika anda mahu: ketikan, kira-kira, corak atau zikir",
   "home.alarm.f3": "Tunda sehingga tiga kali, atau matikan tundaan",

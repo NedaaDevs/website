@@ -23,7 +23,7 @@ export default {
   "home.alarm.text":
     "It rings like your clock alarm and keeps ringing until you stop it.",
   "home.alarm.f1":
-    "Set through the phone's own alarm system. iPhone needs iOS 26 or later.",
+    "Set through the phone's own alarm system. iPhone needs iOS 26.1 or later.",
   "home.alarm.f2":
     "Wake-up tasks if you want them: taps, a sum, a pattern or a dhikr",
   "home.alarm.f3": "Snooze up to three times, or switch snooze off",

@@ -5,7 +5,7 @@ Nedaa (نِداء, "the call") is a free, open-source Islamic app for iPhone, An
 ## Why Nedaa
 
 - **Free, with nothing held back** — no ads, no subscription and no premium features. The code is on [GitHub](https://github.com/NedaaDevs/nedaa) under GPL-3.0.
-- **A Fajr alarm that rings like an alarm** — it uses the phone's own alarm system (AlarmKit on iOS 26 and later, a native alarm service on Android) and keeps ringing until you stop it. It can ask for taps, a sum, a pattern or a dhikr first.
+- **A Fajr alarm that rings like an alarm** — it uses the phone's own alarm system (AlarmKit on iOS 26.1 and later, a native alarm service on Android) and keeps ringing until you stop it. It can ask for taps, a sum, a pattern or a dhikr first.
 - **Accurate prayer times** — 23 calculation methods plus a custom one, Hanafi or standard Asr, and high-latitude adjustment. It works offline after the first sync, and you can pick a city instead of sharing your location.
 - **The Madinah Mushaf** — three editions from the King Fahd Complex (1405, 1420, and 1439 with tajweed colours) and a text mode. Recitation highlights each verse or word as it plays, and works offline once downloaded.
 - **Athkar you can listen to** — morning, evening and occasion athkar from Hisn al-Muslim, read by several reciters, plus your own.
