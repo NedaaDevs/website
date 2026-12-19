@@ -1,0 +1,44 @@
+---
+interface Props {
+  text: string;
+}
+
+const { text } = Astro.props;
+
+// Midnight in Makkah. Remove this component and `home.release.note` after that.
+const until = Date.parse('2027-01-01T00:00:00+03:00');
+---
+
+{
+  Date.now() < until && (
+    <>
+      <p class="home-release" role="note">{text}</p>
+      {/* Runs before paint, so the note never flashes once the date has passed. */}
+      <script is:inline define:vars={{ until }}>
+        if (Date.now() >= until) document.currentScript.previousElementSibling.remove();
+      </script>
+    </>
+  )
+}
+
+<style>
+  .home-release {
+    margin: var(--nedaa-space-group) 0 0;
+    max-inline-size: 46ch;
+    color: var(--nedaa-color-ink);
+    font-size: var(--nedaa-linklist-note-size);
+    line-height: 1.6;
+    text-wrap: pretty;
+  }
+</style>
+
+<style is:global>
+  /* The note makes the opening copy taller: keep it under the header, and on a phone under the moon. */
+  #main > .nedaa-horizon:first-child > .nedaa-horizon__copy:has(.home-release) {
+    padding-block-start: 6rem;
+
+    @media (max-width: 30rem) {
+      padding-block: 8.5rem 9rem;
+    }
+  }
+</style>

@@ -19,6 +19,8 @@ export default {
     "Nedaa tidak memerlukan akaun dan tidak memaparkan iklan. Lihat data yang dikumpul dan yang tidak, sebab setiap kebenaran diminta, dan apa yang berlaku jika anda menolak.",
   "home.cta": "Dapatkan Nedaa",
   "home.hero.facts": "Sumber terbuka. Tanpa iklan, tanpa akaun.",
+  "home.release.note":
+    "Halaman ini memaparkan Nedaa 3, yang akan keluar pada 1\u00a0Januari\u00a02027, insya-\u2060Allah. Sehingga itu, gedung aplikasi masih menawarkan versi\u00a02.",
   "home.alarm.title": "Penggera sebenar. Bukan pemberitahuan.",
   "home.alarm.text":
     "Ia berbunyi seperti penggera jam anda dan terus berbunyi sehingga anda menghentikannya.",
