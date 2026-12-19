@@ -31,7 +31,7 @@ export default {
   "home.alarm.f3": "Snooze up to three times, or switch snooze off",
   "home.alarm.link": "How the alarm works",
   "home.alarm.alt":
-    "The Fajr alarm ringing, with a task to complete before it stops",
+    "A wake-up task in the alarm: choose the word that completes the dhikr",
   "home.times.title": "On time, where you are.",
   "home.times.text":
     "Nedaa shows the five prayer times for your location and counts down to the next one.",
@@ -56,7 +56,16 @@ export default {
   "home.athkar.f1": "Download a reciter and listen offline",
   "home.athkar.f2": "Make your own groups, or pick from Hisn al-Muslim",
   "home.athkar.link": "More about athkar",
-  "home.athkar.alt": "The athkar screen with an audio player",
+  "home.athkar.alt": "Morning athkar playing aloud, with the repeat count at 3 of 7",
+  "home.screens.title": "Fits your screen, small or large.",
+  "home.screens.text":
+    "On an iPad, an Android tablet or an open foldable, Nedaa shows two panes side by side: a list on one side, the page you open from it on the other. When the panes would be too narrow to read, it goes back to one.",
+  "home.screens.f1": "Two panes when both fit, one when they don't",
+  "home.screens.f2": "On a foldable, the gap between them sits on the fold",
+  "home.screens.f3": "Turn an Android tablet on its side and Nedaa turns with it",
+  "home.screens.alt":
+    "Nedaa on a phone, an open foldable and an iPad. On the foldable, the surah list sits beside the player.",
+  "home.screens.tablet.alt": "Nedaa on an Android tablet, showing the Umrah guide",
   "home.access.title": "Heard, enlarged, or kept still.",
   "home.access.text": "Nedaa works with your screen reader and follows Reduce Motion and Reduce Transparency on your phone. The guide lists what it supports and what it does not do yet.",
   "home.access.sr": "Screen readers",

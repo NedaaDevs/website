@@ -31,7 +31,7 @@ export default {
   "home.alarm.f3": "Tunda sehingga tiga kali, atau matikan tundaan",
   "home.alarm.link": "Cara penggera berfungsi",
   "home.alarm.alt":
-    "Penggera Subuh sedang berbunyi, dengan cabaran yang perlu diselesaikan sebelum ia berhenti",
+    "Cabaran bangun tidur pada penggera: pilih perkataan yang melengkapkan zikir",
   "home.times.title": "Tepat pada waktunya, di tempat anda.",
   "home.times.text":
     "Nedaa memaparkan lima waktu solat bagi lokasi anda dan mengira detik ke solat seterusnya.",
@@ -58,7 +58,16 @@ export default {
   "home.athkar.f2":
     "Cipta kumpulan zikir sendiri, atau pilih daripada Hisnul Muslim",
   "home.athkar.link": "Lagi tentang azkar",
-  "home.athkar.alt": "Skrin azkar dengan pemain audio",
+  "home.athkar.alt": "Azkar pagi sedang dibacakan, dengan kiraan ulangan 3 daripada 7",
+  "home.screens.title": "Muat pada skrin anda, kecil atau besar.",
+  "home.screens.text":
+    "Pada iPad, tablet Android atau telefon boleh lipat yang dibuka, Nedaa memaparkan dua panel bersebelahan: senarai di satu sisi, halaman yang anda buka daripadanya di sisi lain. Jika panel terlalu sempit untuk dibaca, ia kembali kepada satu panel.",
+  "home.screens.f1": "Dua panel apabila muat, satu apabila tidak",
+  "home.screens.f2": "Pada telefon boleh lipat, ruang antara panel jatuh tepat pada lipatan",
+  "home.screens.f3": "Pusingkan tablet Android ke sisi dan Nedaa ikut berpusing",
+  "home.screens.alt":
+    "Nedaa pada telefon, telefon boleh lipat yang dibuka dan iPad. Pada telefon boleh lipat, senarai surah berada di sebelah pemain.",
+  "home.screens.tablet.alt": "Nedaa pada tablet Android, memaparkan panduan Umrah",
   "home.access.title": "Didengar, dibesarkan, atau tanpa gerakan.",
   "home.access.text": "Nedaa berfungsi dengan pembaca skrin anda dan mengikut tetapan Kurangkan Gerakan dan Kurangkan Ketelusan pada telefon anda. Panduannya menyenaraikan apa yang disokong dan apa yang belum.",
   "home.access.sr": "Pembaca skrin",

@@ -5,6 +5,7 @@ import Skyline from '@/components/home/Skyline.astro';
 import Stars from '@/components/home/Stars.astro';
 import ReleaseNote from '@/components/home/ReleaseNote.astro';
 import Feature from '@/components/home/Feature.astro';
+import Screens from '@/components/home/Screens.astro';
 import LanguageList from '@/components/LanguageList.astro';
 import release from '@/data/release.json';
 import { storeBadge } from '@/lib/badges';
@@ -101,6 +102,14 @@ const stores = [
       link={{ href: path('/docs/athkar'), label: t('home.athkar.link') }}
       shot="athkar-with-audio"
       alt={t('home.athkar.alt')}
+      locale={lang}
+    />
+    <Screens
+      headline={t('home.screens.title')}
+      text={t('home.screens.text')}
+      facts={[t('home.screens.f1'), t('home.screens.f2'), t('home.screens.f3')]}
+      alt={t('home.screens.alt')}
+      tabletAlt={t('home.screens.tablet.alt')}
       locale={lang}
     />
 
