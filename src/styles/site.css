@@ -67,6 +67,12 @@ html {
 }
 
 @media (max-width: 30rem) {
+  /* Keeps the longest language name, Bahasa Melayu, on the brand's line. */
+  .nedaa-header--plain,
+  .nedaa-header--plain .nedaa-header__nav {
+    column-gap: var(--nedaa-space-tight);
+  }
+
   .site-nav-wide {
     display: none;
   }
